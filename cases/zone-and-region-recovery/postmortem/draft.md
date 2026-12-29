@@ -82,7 +82,7 @@ elements:
   - {id: b, kind: container, label: "Checkout, zone B", technology: "Running", description: "Takes traffic", at: [0, 1]}
   - {id: c, kind: container, label: "Checkout, zone C", technology: "Running", description: "Takes traffic", at: [0, 2]}
   - {id: nat, kind: container, label: "NAT gateway", technology: "Zone A only", description: "Down", at: [1, 0]}
-  - {id: pay, kind: system, external: true, label: "Payment provider", description: "Internet", at: [2, 1]}
+  - {id: pay, kind: system, external: true, label: "Payment provider", description: "Internet", at: [1, 3]}
 nodes:
   - {id: region, label: "Primary EU region", technology: "Production spoke", contains: [a, b, c, nat]}
 relations:
