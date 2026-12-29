@@ -49,7 +49,7 @@ The services run in three zones of the primary region, and the database has a st
 Chosen option: "Warm standby: database replica and scaled-down services in the second region", because it is the cheapest topology that the spike showed can meet the 4-hour tolerance with room for the decision and the checks, and it keeps the write path in one region.
 
 - **Database.** An asynchronous replica in the second region, fed over the peering between the transit hubs; the spike measured lag well below the 5-minute recovery point [@opd-handbook-10-2] [@opd-handbook-16-4].
-- **Services.** The same manifests deployed to the production cluster of the second region, running at reduced replica counts and scaled up on failover [@opd-handbook-16-2].
+- **Services.** The same manifests deployed to the production cluster of the second region. Warm standby allows that cluster to run at reduced size and scale up on failover [@opd-handbook-16-2]; in the first year it runs at full production size, until the first peak has shown what it needs [@opd-assumptions].
 - **Static content and catalogue reads.** Served through the edge provider, which can use the second region as an origin [@opd-assumptions].
 - **Traffic.** Public DNS records changed by the runbook to the second region's load balancer [@opd-assumptions].
 
@@ -79,7 +79,7 @@ relations:
 
 - Good, because no order waits for the second region; the write path stays inside one region.
 - Good, because the services and data are already in the second region, so recovery is promotion, scaling and traffic, not a restore [@opd-handbook-16-2].
-- Bad, because the standby cluster and the replica cost money every month; the standby starts at full production size until the first peak has shown what it needs [@opd-assumptions].
+- Bad, because the standby cluster and the replica cost money every month, and most while the standby runs at full size in the first year [@opd-assumptions].
 - Bad, because up to the replication lag of orders can be lost, and they must be found again from the payment provider and the channels [@opd-handbook-16-4].
 - Bad, because recovery depends on manual steps until the first full test shows which to automate [@opd-assumptions].
 - Neutral, because the managed services must exist in both regions; the message service was changed for that reason [@opd-handbook-3-2].

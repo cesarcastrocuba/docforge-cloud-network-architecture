@@ -75,7 +75,7 @@ The scenarios are written for the infrastructure. The order services' own behavi
 | Scenario | Target | Result | Met |
 | :--- | :--- | :--- | :--- |
 | QS-06 Loss of the primary region | Ordering back within 4 hours | 5 hours 40 minutes in the first production test, February 2027: three manual steps and an expired certificate [@opd-handbook-1-6] | **No** |
-| QS-06, second test | Same | 1 hour 50 minutes from the decision, August 2027, after the runbook steps were automated and a global entry replaced the DNS change; moving all checkout traffic at once caused 12 minutes of errors for about a fifth of customers [@opd-handbook-12-6] [@opd-handbook-16-6] | Yes |
+| QS-06, second test | Same | 1 hour 50 minutes from the decision, August 2027, after the runbook steps were automated and a global entry replaced the DNS change; moving all checkout traffic at once caused 12 minutes of errors for about a fifth of customers [@opd-handbook-12-6] [@opd-handbook-16-5] | Yes |
 | QS-01 Availability | 99.9 % a month | Met every month; the eviction of checkout pods in March 2027 (25 minutes) and the zone incident of May 2027 used most of their months' error budgets [@opd-assumptions] | Yes |
 | QS-04 Loss of one zone | Checkout back within 5 minutes | Card payments failed for 38 minutes in the zone incident of May 2027: payment egress used a NAT gateway in one zone [@opd-assumptions] | **No** |
 | QS-02 Checkout at the peak | 800 ms | 1.4 seconds at the December 2027 peak [@opd-handbook-4-6] | **No** |

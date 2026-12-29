@@ -1,7 +1,7 @@
 id,action,type,priority,owner,due,status,ticket
-AG-01,"Agent identity removed from the platform engineers' group; it keeps only its own role in each environment; verified by listing its effective permissions",prevent,p0,Platform team lead,2028-02-24,done,PLT-901
+AG-01,Agent identity removed from the platform engineers' group; it keeps only its own role in each environment; verified by listing its effective permissions,prevent,p0,Platform team lead,2028-02-24,done,PLT-901
 AG-02,"Deny rules for network policies, identities, keys and landing zone resources attached to every agent identity, not only to the agent's role; verified by a denied test request from each agent identity",prevent,p0,Security architecture,2028-02-24,done,SEC-544
 AG-03,"Pipeline check rejects any agent identity in a human group, in every account and directory; verified by a test identity added to a group",prevent,p0,Platform team lead,2028-03-02,done,PLT-904
-AG-04,"Alert on any write by an agent identity that does not come from the actions service; verified by a test write in staging",detect,p1,Detection team lead,2028-03-10,done,DET-318
-AG-05,"Agent closes an alert only after its check stays healthy for 15 minutes, so that a reverted change reopens it before closure",mitigate,p1,AI platform team lead,2028-03-17,done,AIP-122
-AG-06,"Set-up runbook for agent identities created from code with their role only; no manual group changes",process,p2,Platform team lead,2028-03-31,done,PLT-910
+AG-04,Alert on any write by an agent identity that does not come from the actions service; verified by a test write in staging,detect,p1,Detection team lead,2028-03-10,done,DET-318
+AG-05,"Agent closes an alert only after its check stays healthy for 15 minutes, so that a reverted change reopens it before closure",mitigate,p1,AI platform team lead,2028-03-17,open,AIP-122
+AG-06,Set-up runbook for agent identities created from code with their role only; no manual group changes,process,p2,Platform team lead,2028-03-31,open,PLT-910

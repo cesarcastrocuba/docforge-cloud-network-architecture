@@ -8,5 +8,5 @@ N-06,Inventory namespace,replatform,2,X-01,medium,Inventory team lead,"4 service
 N-07,Basket and checkout namespace,replatform,3,N-04,high,Checkout team lead,"6 services in strict mutual TLS; layer 7 routing for canary releases"
 N-08,Payment namespace,replatform,3,N-07,high,Payment team lead,"3 services in strict mutual TLS; egress to the payment provider unchanged"
 X-01,Stock reconciliation export from the data platform's cluster,replatform,2,,medium,Data platform lead,"Calls through the mesh gateway with its own mesh identity"
-X-02,Reporting component on virtual machines,retain,3,,medium,Orders team lead,"Exception with an end date; closed when the component moved to containers"
+X-02,Finance reconciliation job on virtual machines,retain,3,,medium,Finance systems lead,"Exception with an end date; closed when the job read order events through the integration platform"
 X-03,Warehouse system callback from colocation,retain,3,,medium,Supply chain architect,"Exception with an end date; closed when the callback came through the hub's egress gateway"

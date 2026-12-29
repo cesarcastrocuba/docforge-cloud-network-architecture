@@ -287,7 +287,7 @@ The services run in all three zones and two zones carry the December peak, so th
 
 1. The incident commander decides to fail over; the runbook names the decision as its first step.
 2. The replica in the second region is promoted. Replication is asynchronous, with lag below 20 seconds in normal running, so the 5-minute recovery point holds [@opd-handbook-7-5] [@opd-handbook-16-4].
-3. The standby services in the second region are scaled to production size, and the session cache starts empty: customers sign in again.
+3. The standby services in the second region, already at production size in the first year, take the traffic, and the session cache starts empty: customers sign in again.
 4. Sign-in works from the second region, where the identity service now runs too (decision record 0002).
 5. Operators change the public DNS records for the web shop and the APIs to the second region's load balancer.
 6. Checks confirm checkout, accounts and APIs from outside, then the incident commander declares the platform running.
@@ -382,7 +382,7 @@ Dashboards start with checkout success and latency by country, then the gateway,
 
 ## Cost {#sec-concept_cost}
 
-Every resource carries the platform's tags, and the four accounts belong to it alone, so cost per order is reported from the first month of production [@opd-handbook-2-1]. Requests and limits of containers start from load tests and are revised from measured use after three months of production [@opd-assumptions].
+Every resource carries the platform's tags and the four accounts belong to it alone; its share of the shared clusters is allocated by namespace requests, so cost per order is reported from the first month of production [@opd-handbook-2-1] [@opd-handbook-18-2]. Requests and limits of containers start from load tests and are revised from measured use after three months of production [@opd-assumptions].
 
 # Architecture Decisions {#sec-architecture_decisions}
 
@@ -411,10 +411,10 @@ The 14 targets of the requirements page each have a test: three run before every
 
 | Id | Stimulus | Response measure | Test |
 | :--- | :--- | :--- | :--- |
-| QS-01 | December peak hour, about four times the yearly average | Checkout below 800 ms at the 95th percentile | Load test before every peak |
+| QS-02 | December peak hour, about four times the yearly average | Checkout below 800 ms at the 95th percentile | Load test before every peak |
 | QS-04 | Loss of one zone | No data loss, minutes of interruption | Monthly zone test in staging |
+| QS-05 | Corruption of the order database | Restored within 1 hour, at most 5 minutes lost | Monthly restore test |
 | QS-06 | Loss of the primary region | Ordering back within 4 hours; at most 5 minutes of data lost | Regional failover test twice a year |
-| QS-08 | Corruption of the order database | Restored within 1 hour, at most 5 minutes lost | Monthly restore test |
 
 : Main quality scenarios {#tbl-quality-scenarios}
 
@@ -434,7 +434,7 @@ The 14 targets of the requirements page each have a test: three run before every
 
 | Term | Meaning |
 | :--- | :--- |
-| Warm standby | A copy of the services and data in the second region, running at reduced size, scaled up on failover |
+| Warm standby | A copy of the services and data in the second region that can run at reduced size and scale up on failover; full size in the first year |
 | Production spoke | The production virtual network of the platform in one region, attached to the landing zone's transit hub |
 | Non-routed pod range | Pod addresses that are not advertised beyond the cluster; traffic reaches pods through load balancers |
 | Latency budget | The share of the end-to-end target given to each part of the path |

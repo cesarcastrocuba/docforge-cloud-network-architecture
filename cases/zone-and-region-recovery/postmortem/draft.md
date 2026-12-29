@@ -10,7 +10,7 @@ authors:
   - "Cloud and network architect, order platform"
   - "Platform team lead"
   - "Checkout team lead"
-date: "2027-06-04"
+date: "2027-08-06"
 started: "2027-05-18T14:07:00+02:00"
 detected: "2027-05-18T14:07:00+02:00"
 mitigated: "2027-05-18T14:45:00+02:00"
@@ -68,7 +68,7 @@ This review names roles and never people.
 
 : The dependency trace of the checkout path [@zrr-handbook-15-6] {#tbl-trace}
 
-The design, the network design and the hand-drawn network diagram all showed one NAT gateway per zone. The infrastructure code created one, in zone A, and pointed the route tables of all three zones at it [@zrr-assumptions]. The first design review had listed 14 dependencies of the platform; the trace after the incident, from flows and configuration, found 22, including the NAT gateways and the registry [@zrr-handbook-15-3].
+The network design and the hand-drawn network diagram showed one NAT gateway per zone; the solution architecture document drew a single NAT gateway without zones, which nobody read as a single zone. The infrastructure code created one, in zone A, and pointed the route tables of all three zones at it [@zrr-assumptions]. The first design review had listed 14 dependencies of the platform; the trace after the incident, from flows and configuration, found 22, including the NAT gateways and the registry [@zrr-handbook-15-3].
 
 ```diagram
 type: deployment
@@ -95,7 +95,7 @@ relations:
 
 **A single zone behind redundancy.** The services were spread over three zones; the path they all used to leave the network was not. Redundancy of the compute hid a single point in the network [@zrr-handbook-15-3].
 
-**The documents described the intent, not the build.** Every document showed a NAT gateway per zone. Nothing compared them with what the code created, and the zone test in staging removed nodes and endpoints, not gateways [@zrr-assumptions].
+**The documents described the intent, not the build.** The network design showed a NAT gateway per zone, and no document showed one zone. Nothing compared them with what the code created, and the zone test in staging removed nodes and endpoints, not gateways [@zrr-assumptions].
 
 **A dependency list from memory.** The design review listed what the architects knew. A trace of flows and configuration is what found the eight others [@zrr-handbook-15-3].
 
@@ -125,14 +125,14 @@ The payment error alert fired at 14:07. Finding the cause took 24 minutes: the p
 
 ## What went wrong {#sec-went_wrong}
 
-- Payment egress and the session cache sat in one zone, against every document.
+- Payment egress and the session cache sat in one zone, against the network design.
 - The zone test did not remove the resources that failed.
 - Routes were changed by hand under pressure.
 
 ## Where we got lucky {#sec-got_lucky}
 
 - It was a Tuesday afternoon in May, not the December peak.
-- The database's primary was in zone A and failed over cleanly; the replica path to the second region was never needed.
+- The batch scheduler's only virtual machine ran in zone B, not zone A; nightly replenishment would otherwise have stopped too.
 
 # Timeline {#sec-timeline}
 

@@ -1,7 +1,7 @@
 id,action,type,priority,owner,due,status,ticket
 EV-01,"Admission policy rejects workloads without CPU and memory requests and limits, or from unapproved registries, in every cluster; verified by a test deployment in each cluster",prevent,p0,Platform team lead,2027-03-24,done,PLT-412
-EV-02,"Every namespace has a resource quota; quotas set from the last 30 days of use plus headroom; verified by a pipeline check on namespace creation",prevent,p0,Platform team lead,2027-03-24,done,PLT-413
-EV-03,"Priority classes: customer-facing tier 1 services above batch and reports; verified in the next zone test by evicting a batch pod first",mitigate,p1,Platform team lead,2027-04-30,done,PLT-418
-EV-04,"Checkout and basket requests set from measured use at the December peak instead of the averages used at go-live",mitigate,p1,Checkout team lead,2027-04-30,done,CHK-207
-EV-05,"Monthly and yearly reports belong on the data platform's cluster; the onboarding guide says where each kind of workload runs",process,p1,Platform team lead,2027-04-16,done,PLT-420
-EV-06,"Alert on memory pressure per node pool and on memory use per namespace above its quota's 85 %",detect,p2,Platform team lead,2027-05-31,open,PLT-425
+EV-02,Every namespace has a resource quota; quotas set from the last 30 days of use plus headroom; verified by a pipeline check on namespace creation,prevent,p0,Platform team lead,2027-03-24,done,PLT-413
+EV-03,Priority classes: customer-facing tier 1 services above batch and reports; verified in the next zone test by evicting a batch pod first,mitigate,p1,Platform team lead,2027-04-30,open,PLT-418
+EV-04,Checkout and basket requests set from measured use at the December peak instead of the averages used at go-live,mitigate,p1,Checkout team lead,2027-04-30,open,CHK-207
+EV-05,Monthly and yearly reports belong on the data platform's cluster; the onboarding guide says where each kind of workload runs,process,p1,Platform team lead,2027-04-16,open,PLT-420
+EV-06,Alert on memory pressure per node pool and on memory use per namespace above its quota's 85 %,detect,p2,Platform team lead,2027-05-31,open,PLT-425

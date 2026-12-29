@@ -15,7 +15,7 @@ assumptions:
     why: "The handbook gives 38 services from eight teams; the split by namespace and the waves are illustrative."
     status: proposed
   - id: outside-callers
-    value: "callers outside the mesh found by the flow checks: the stock reconciliation export from the data platform's cluster (handbook 14.6), a reporting component on virtual machines and a warehouse system callback from colocation; the two exceptions were the last two, closed on 28 March 2028 (reporting component moved to containers) and 27 June 2028 (warehouse callback through the egress gateway of the hub)"
+    value: "callers outside the mesh found by the flow checks: the stock reconciliation export from the data platform's cluster (handbook 14.6), a finance reconciliation job on virtual machines and a warehouse system callback from colocation; the two exceptions were the last two, closed on 28 March 2028 (finance job moved to order events through the integration platform) and 27 June 2028 (warehouse callback through the egress gateway of the hub)"
     used_in: [migration-plan, case]
     why: "The handbook gives the export job and two exceptions closed in year 3, not which callers they were."
     status: proposed
@@ -40,7 +40,7 @@ assumptions:
     why: "The handbook gives the failed health check after a network policy change, the deletion, the passing check and the group membership; the hours, the GitOps restore and the limit are illustrative."
     status: proposed
   - id: agent-figures
-    value: "staging trial four weeks before the incident and four after; in the three months from 3 April to 2 July 2028 the agent took about 190 of about 640 night-time cluster alerts in the shared production clusters, executed about 160 actions, about 85 of them approved by on-call engineers, and was denied 7 times by guardrails"
+    value: "staging trial about two weeks before the incident and about six after it; in the three months from 3 April to 2 July 2028 the agent took about 190 of about 640 night-time cluster alerts in the shared production clusters, executed about 160 actions, about 85 of them approved by on-call engineers, and was denied 7 times by guardrails"
     used_in: [adr, postmortem]
     why: "The handbook gives about 30 % of night-time cluster alerts and about one approval per night; the counts are illustrative and consistent with them."
     status: proposed

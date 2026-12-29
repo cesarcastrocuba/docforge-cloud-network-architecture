@@ -84,7 +84,7 @@ Before wave 3, the architects ran six representative workloads through the metho
 
 : The six calibration workloads [@sc-handbook-5-6] {#tbl-calibration}
 
-The six choices used five platforms: virtual machines twice, once on dedicated hosts and once on spot capacity, the managed Kubernetes platform, its sandboxed runtime, serverless containers and functions [@sc-handbook-5-6]. The supplier portal's plugin runner received the sandboxed runtime because suppliers upload their own scripts; it is the second question, not the first, that decided it [@sc-handbook-5-6].
+The six choices used five of the approved platforms, counting the sandboxed runtime as its own catalogue entry (CMP-07) although it is a runtime class of the managed Kubernetes platform: virtual machines twice, once on dedicated hosts and once on spot capacity, the managed Kubernetes platform, its sandboxed runtime, serverless containers and functions [@sc-handbook-5-6]. The supplier portal's plugin runner received the sandboxed runtime because suppliers upload their own scripts; it is the second question, not the first, that decided it [@sc-handbook-5-6].
 
 ## Results of wave 3 {#sec-results}
 

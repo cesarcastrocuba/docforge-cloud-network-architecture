@@ -66,7 +66,7 @@ The load model comes from year 2 telemetry and the marketing plan: about nine se
 
 Last December exposed a database query regression [@pt-handbook-17-6]. This year the database runs on a larger instance for the month, catalogue reads go to a read replica, and a query plan check guards the ten heaviest queries in the pipeline [@pt-handbook-17-6] [@pt-assumptions].
 
-Autoscaling covers what the plan does not foresee. Pods scale on requests per second and workers on queue depth, but a new node takes about seven minutes, too slow for the first hour of the sale [@pt-handbook-17-2]. Known peaks are met by scaling in advance; capacity goes up at 18:00 on Thursday 23 November for a start at midnight [@pt-handbook-17-6] [@pt-assumptions]. Topology-aware routing keeps a minimum number of pods per zone and falls back to all zones when a zone holds too few, the lesson of July 2027 [@pt-handbook-18-6].
+Autoscaling covers what the plan does not foresee. Pods scale on requests per second and workers on queue depth, but a new node takes about seven minutes, too slow for the first hour of the sale [@pt-handbook-17-2]. Known peaks are met by scaling in advance; capacity goes up at 18:00 on Thursday 23 November for a start at midnight [@pt-handbook-17-6] [@pt-assumptions]. Topology-aware routing keeps a minimum number of pods per zone and falls back to all zones when a zone holds too few, the lesson of February 2028 [@pt-handbook-18-6].
 
 ## The load test {#sec-load-test}
 

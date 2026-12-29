@@ -11,7 +11,7 @@ version: "1.1.0"
 status: "Approved"
 owner: "Cloud and network architect, order platform"
 language: "en"
-date: "2027-10-15"
+date: "2028-05-12"
 data:
   objectives: "data/objectives.yaml"
   csfs: "data/csfs.yaml"
@@ -30,20 +30,20 @@ document_control:
     - "Head of digital commerce"
   history:
     - version: "1.0.0"
-      date: "2027-04-23"
+      date: "2027-09-17"
       author: "Cloud and network architect, order platform"
       changes: "Flows with volumes and charges, four options, appraisal and recommendation; approved"
     - version: "1.1.0"
-      date: "2027-10-15"
+      date: "2028-05-12"
       author: "Cloud and network architect, order platform"
-      changes: "Review after the changes: about EUR 19,000 a month in September 2027; the zone overload of 26 July and its fixes. The cases of version 1.0 are unchanged"
+      changes: "Review after the changes: about EUR 19,000 a month in April 2028; the zone overload of 21 February and its fixes. The cases of version 1.0 are unchanged"
 ---
 
 # Executive Summary {#sec-executive_summary}
 
 The order platform and the data platform pay about **EUR 41,000 a month** in data transfer and processing charges. That is the third-largest cost of the order platform, after cluster nodes and the managed database, and nobody could say which flows caused it [@pt-handbook-18-6] [@pt-handbook-18-1].
 
-The architect added volumes and charges to the main data flows in the network view. Five flows explain the whole amount, and three of them about 78 % of it [@pt-handbook-18-6]. This case recommends changing those three, and enabling compression on replication to the second region while leaving that replication otherwise as recovery needs it [@pt-handbook-18-6]. The changes cost about EUR 60,000 of engineering effort once and about EUR 1,000 a month in nodes; they are expected to bring the charges to about EUR 20,000 a month, a saving of about EUR 250,000 a year [@pt-assumptions].
+The architecture review of July 2027 raised it as a finding. The architect added volumes and charges to the main data flows in the network view. Five flows explain the whole amount, and three of them about 78 % of it [@pt-handbook-18-6]. This case recommends changing those three, and enabling compression on replication to the second region while leaving that replication otherwise as recovery needs it [@pt-handbook-18-6]. The changes cost about EUR 60,000 of engineering effort once and about EUR 1,000 a month in nodes; they are expected to bring the charges to about EUR 20,000 a month, a saving of about EUR 250,000 a year [@pt-assumptions].
 
 <!-- standards -->
 
@@ -60,7 +60,7 @@ The order platform's unit cost is cost per order. Tagging and account rules allo
 | Other | Telemetry, partner APIs, internet egress | About 3,000 | No change |
 | **Total** | | **About 41,000** | |
 
-: Transfer and processing charges by flow, March 2027, in EUR [@pt-handbook-18-6] {#tbl-flows}
+: Transfer and processing charges by flow, June 2027, in EUR [@pt-handbook-18-6] {#tbl-flows}
 
 ```diagram
 type: c4-container
@@ -92,7 +92,7 @@ The figure is the network view as the architect redrew it: the same components a
 
 <!-- options-longlist -->
 
-**How benefits and costs are counted.** No change is the baseline, with no cost or benefit of its own. Benefits are the expected monthly savings against March 2027, counted from the first year after the changes: about EUR 12,000 a month for the gateway endpoint alone and about EUR 21,000 a month for the three flows with compression [@pt-assumptions]. Costs are the engineering effort in year 0, about EUR 10,000 for the gateway endpoint alone and about EUR 60,000 for the full change, and about EUR 1,000 a month of nodes for balanced and minimum pods per zone [@pt-assumptions]. Growth in order volume would raise every option's savings alike and is left out.
+**How benefits and costs are counted.** No change is the baseline, with no cost or benefit of its own. Benefits are the expected monthly savings against June 2027, counted from the first year after the changes: about EUR 12,000 a month for the gateway endpoint alone and about EUR 21,000 a month for the three flows with compression [@pt-assumptions]. Costs are the engineering effort in year 0, about EUR 10,000 for the gateway endpoint alone and about EUR 60,000 for the full change, and about EUR 1,000 a month of nodes for balanced and minimum pods per zone [@pt-assumptions]. Growth in order volume would raise every option's savings alike and is left out.
 
 <!-- economic-appraisal -->
 
@@ -139,22 +139,22 @@ The cloud and network architect owns the case; the finance partner checks the sa
 
 | Milestone | Date | Evidence |
 | :--- | :--- | :--- |
-| Gateway endpoint for archive reads | May 2027 | NAT processed gigabytes before and after |
-| Zone-local reads from broker replicas | June 2027 | Broker cross-zone gigabytes |
-| Topology-aware routing with balanced pods per zone | July 2027 | Cross-zone gigabytes of service calls; pods per zone |
-| Compression on replication | August 2027 | Replicated gigabytes per order |
-| Fitness function on storage traffic through NAT | September 2027 | A warning in a test pull request |
-| Review on the bill | October 2027 | September's charges by flow |
+| Gateway endpoint for archive reads | October 2027 | NAT processed gigabytes before and after |
+| Zone-local reads from broker replicas | January 2028 | Broker cross-zone gigabytes |
+| Topology-aware routing with balanced pods per zone | February 2028 | Cross-zone gigabytes of service calls; pods per zone |
+| Compression on replication | March 2028 | Replicated gigabytes per order |
+| Fitness function on storage traffic through NAT | March 2028 | A warning in a test pull request |
+| Review on the bill | May 2028 | April's charges by flow |
 
 : Delivery plan [@pt-assumptions] {#tbl-delivery}
 
-The changes were planned before the peak season of month 22 so that none of them would meet its first December untested [@pt-assumptions].
+The gateway endpoint goes in before the peak season of month 22, October 2027, because it changes one route for one reader. The routing changes wait until after the peak, so that none of them meets its first December untested [@pt-assumptions].
 
-## Review after the changes, October 2027 {#sec-review}
+## Review after the changes, May 2028 {#sec-review}
 
-The changes went in as planned: the gateway endpoint on 17 May, zone-local reads on 14 June, topology-aware routing on 12 July and compression on 9 August 2027 [@pt-assumptions]. In September, the first full month at the new level, transfer and processing charges were about **EUR 19,000**, against the EUR 20,000 the case expected [@pt-handbook-18-6] [@pt-assumptions].
+The changes went in as planned: the gateway endpoint on 4 October 2027, zone-local reads on 17 January 2028, topology-aware routing on 7 February and compression on 6 March 2028 [@pt-assumptions]. In April 2028, the first full month at the new level, transfer and processing charges were about **EUR 19,000**, against the EUR 20,000 the case expected [@pt-handbook-18-6] [@pt-assumptions].
 
-| Flow | Before | September 2027 |
+| Flow | Before | April 2028 |
 | :--- | ---: | ---: |
 | Archive reads | About 14,000 | About 2,000 |
 | Broker replication and consumers | About 11,000 | About 4,000 |
@@ -165,6 +165,6 @@ The changes went in as planned: the gateway endpoint on 17 May, zone-local reads
 
 : Charges by flow before and after, in EUR a month [@pt-handbook-18-6] [@pt-assumptions] {#tbl-after}
 
-The saving had a price. On 26 July, two weeks after topology-aware routing was enabled, a node replacement left one zone with fewer pods of the inventory service. Routing kept sending that zone's traffic to its own pods, which overloaded, and inventory latency in that zone rose to three seconds for 20 minutes [@pt-handbook-18-6] [@pt-assumptions]. The service gained a minimum number of pods per zone, and routing now falls back to all zones when instances are unbalanced [@pt-handbook-18-6]. The fallback costs some of the cross-zone saving, which is why service calls ended at about EUR 4,000 rather than lower [@pt-assumptions].
+The saving had a price. On 21 February 2028, two weeks after topology-aware routing was enabled, a node replacement left one zone with fewer pods of the inventory service. Routing kept sending that zone's traffic to its own pods, which overloaded, and inventory latency in that zone rose to three seconds for 20 minutes [@pt-handbook-18-6] [@pt-assumptions]. The service gained a minimum number of pods per zone, and routing now falls back to all zones when instances are unbalanced [@pt-handbook-18-6]. The fallback costs some of the cross-zone saving, which is why service calls ended at about EUR 4,000 rather than lower [@pt-assumptions].
 
 Two things now keep the saving. The flow volumes are part of the network view, and every design review sees them. A fitness function warns in any pull request that adds storage traffic through NAT [@pt-handbook-18-6] [@pt-handbook-18-5]. The review kept the case closed; the next look at transfer charges is part of the yearly cost review [@pt-assumptions].

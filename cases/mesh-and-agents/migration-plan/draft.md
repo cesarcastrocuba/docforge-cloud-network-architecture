@@ -147,7 +147,7 @@ Three callers reached order platform services from outside the mesh. None of the
 | Caller | Calls | Plan |
 | :--- | :--- | :--- |
 | Stock reconciliation export, data platform's cluster | Inventory services, once a month | Mesh gateway at the cluster edge; the job calls the gateway with its own identity |
-| Reporting component on virtual machines | Orders services, nightly | Exception with an end date; closes when the component moves to containers |
+| Finance reconciliation job on virtual machines | Orders services, nightly | Exception with an end date; closes when the job reads order events through the integration platform |
 | Warehouse system callback from colocation | Orders and fulfilment services, continuously | Exception with an end date; closes when the callback comes through the hub's egress gateway |
 
 : Callers outside the mesh [@mag-handbook-14-6] [@mag-assumptions] {#tbl-outside}
@@ -158,14 +158,14 @@ Only the first was known in version 1.0. The other two appeared in the flow chec
 type: deployment
 id: fig-outside
 title: "Callers outside the mesh and how they reach it"
-alt: "The shared production cluster of the primary region holds the order platform's namespaces in the mesh and a mesh gateway. The stock reconciliation export in the data platform's cluster calls the inventory namespace through the gateway with its own identity. The reporting component on virtual machines and the warehouse system in colocation call the orders namespace under exceptions with end dates."
+alt: "The shared production cluster of the primary region holds the order platform's namespaces in the mesh and a mesh gateway. The stock reconciliation export in the data platform's cluster calls the inventory namespace through the gateway with its own identity. The finance reconciliation job on virtual machines and the warehouse system in colocation call the orders namespace under exceptions with end dates."
 relation_labels: technology
 elements:
   - {id: gw, kind: container, label: "Mesh gateway", technology: "Mesh", description: "Identity for outside callers", at: [0, 1]}
   - {id: inv, kind: container, label: "Inventory", technology: "Namespace", description: "4 services, strict", at: [0, 2]}
   - {id: ord, kind: container, label: "Orders and fulfilment", technology: "Namespace", description: "6 services, strict", at: [1, 2]}
   - {id: exp, kind: container, label: "Stock export job", technology: "Data platform cluster", description: "Monthly", at: [0, 0]}
-  - {id: rep, kind: container, label: "Reporting component", technology: "Virtual machines", description: "Exception to March 2028", at: [1, 0]}
+  - {id: rep, kind: container, label: "Finance reconciliation", technology: "Virtual machines", description: "Exception to March 2028", at: [1, 0]}
   - {id: wh, kind: container, label: "Warehouse system", technology: "Colocation", description: "Exception to June 2028", at: [1, 3]}
 nodes:
   - {id: prod, label: "Shared production cluster", technology: "Primary EU region", contains: [gw, inv, ord]}
@@ -260,7 +260,7 @@ The longer window moved the plan by seven weeks. Wave 1's namespaces were checke
 
 ## What the mesh cost {#sec-v12}
 
-Version 1.2 closes the plan. Permissive mode added about 1 ms at the median per call and about 3 % CPU on the general pool nodes; strict mode added nothing measurable beyond that [@mag-assumptions]. With nine calls per order, the mesh used about 9 ms of a checkout whose budget had room for it [@mag-handbook-14-1] [@mag-assumptions]. The two exceptions closed in year 3: the reporting component moved to containers on 28 March 2028 and the warehouse callback moved to the hub's egress gateway on 27 June 2028 [@mag-handbook-14-6] [@mag-assumptions]. Layer 7 routing serves the checkout and payment services' canary releases and nothing else [@mag-handbook-14-6].
+Version 1.2 closes the plan. Permissive mode added about 1 ms at the median per call and about 3 % CPU on the general pool nodes; strict mode added nothing measurable beyond that [@mag-assumptions]. With nine calls per order, the mesh used about 9 ms of a checkout whose budget had room for it [@mag-handbook-14-1] [@mag-assumptions]. The two exceptions closed in year 3: the finance reconciliation job moved to order events through the integration platform on 28 March 2028 and the warehouse callback moved to the hub's egress gateway on 27 June 2028 [@mag-handbook-14-6] [@mag-assumptions]. Layer 7 routing serves the checkout and payment services' canary releases and nothing else [@mag-handbook-14-6].
 
 # Risks {#sec-risks}
 

@@ -17,7 +17,7 @@ named in brackets; figures marked *(assumed)* are illustrative and listed in `as
 Quillmere Retail Group sells in nine countries through about 180 own stores, the 40 stores of the
 acquired Vantmoor chain, a web shop, a mobile app and marketplaces. Online orders average about
 38,000 a day and reach about 190,000 on Black Friday; the peak hour in December is about four times
-the yearly average *(handbook 2.6, 4.6; A.4)*.
+the yearly average *(handbook 17.1, 4.6; A.4)*.
 
 In year 1, 2026, the retailer named cloud and network architects for its four largest solutions: the
 order platform, the store edge platform, the data platform and the integration platform *(handbook
@@ -48,7 +48,7 @@ entry, recovery, identity and cost.
 | Online order service | Virtual machines in the primary region; one region; recovery by rebuild from images *(handbook 1.6; recovery assumed)* |
 | Order data | In the ERP and the order management system until the September cutover *(assumed)* |
 | Landing zone | Accounts by environment, guardrails as code, transit hub per region *(handbook 1.3, 10.6)* |
-| Enterprise network | Two colocation hubs, each with two 10 Gbit/s interconnects to two provider locations *(handbook 10.6; A.4)* |
+| Enterprise network | Two colocation hubs, each with two 10 Gbit/s interconnects to two provider locations *(handbook 11.5; A.4)* |
 | Customer identity | Customer identity service run by the digital team in the primary region *(handbook 1.6)* |
 | Architecture practice | No owner of infrastructure design per solution before year 1 *(handbook 1.1)* |
 

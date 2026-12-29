@@ -27,13 +27,13 @@ diagram_style: classic
 
 The order platform's first regional failover test, on 13 February 2027, took 5 hours 40 minutes against a 4-hour tolerance [@trn-handbook-12-6] [@trn-assumptions]. Three manual steps and an expired certificate caused the delay [@trn-handbook-1-6]. One of the manual steps was a change of the public DNS records for the web shop and the APIs, which then waited for resolvers and clients to forget the old answer.
 
-The platform runs a smaller standby in the second region to save cost, and checkout writes to the database, so checkout traffic can move only after the replica in the second region is promoted [@trn-handbook-12-6]. How should traffic enter the platform, and how should each kind of traffic move between regions?
+The standby cluster in the second region runs at full production size today, and the platform team means to shrink it to save cost; checkout writes to the database, so checkout traffic can move only after the replica in the second region is promoted [@trn-handbook-12-6]. How should traffic enter the platform, and how should each kind of traffic move between regions?
 
 <!-- standards -->
 
 # Decision Drivers {#sec-drivers}
 
-- The 4-hour tolerance, with the decision and the database promotion already taking most of it [@trn-handbook-12-6].
+- The 4-hour tolerance, which must hold the decision, the database promotion and the move of traffic [@trn-handbook-12-6].
 - No dependence on DNS caches during a failover.
 - Checkout writes must not reach the second region before its database accepts writes [@trn-handbook-12-6].
 - Static pages and catalogue reads do not depend on the database's primary and can move at once.
@@ -66,7 +66,7 @@ Chosen option: "A global anycast balancer, with automatic failover for reads and
 type: sequence
 id: fig-shift
 title: "Moving checkout to the second region"
-alt: "The operator promotes the database replica in the second region. When promotion is confirmed, the operator scales the standby cluster, then sets checkout weights at the global balancer to 10 % for the second region, checks errors and latency, then 50 %, checks again, then 100 %."
+alt: "The operator promotes the database replica in the second region. When promotion is confirmed, the operator sets checkout weights at the global balancer to 10 % for the second region, checks errors and latency, then 50 %, checks again, then 100 %, and the standby cluster serves checkout."
 participants:
   - id: op
     kind: person
@@ -89,9 +89,6 @@ messages:
     label: Accepting writes
     kind: reply
   - from: op
-    to: standby
-    label: Scale to full size (added in September)
-  - from: op
     to: glb
     label: Checkout weight 10 %
   - from: op
@@ -100,6 +97,9 @@ messages:
   - from: op
     to: glb
     label: 100 % after checks
+  - from: glb
+    to: standby
+    label: Checkout traffic
 ```
 
 ## Consequences {#sec-consequences}
@@ -107,7 +107,7 @@ messages:
 - Good, because no failover waits for DNS caches.
 - Good, because static pages, images and catalogue reads move without a person, so customers can browse while the database is promoted.
 - Bad, because checkout and the APIs still need an operator and a database promotion; the decision and the promotion stay on the critical path [@trn-handbook-12-6].
-- Bad, because the steps send traffic to a standby a third of the primary's size; it must be large enough for each step [@trn-handbook-12-6].
+- Bad, because a smaller standby, once the platform team shrinks it, must be large enough for each step before traffic reaches it [@trn-handbook-12-6].
 - Neutral, because the global balancer is one more service of the primary provider in the entry path, present in both regions by design.
 
 ## Confirmation {#sec-confirmation}

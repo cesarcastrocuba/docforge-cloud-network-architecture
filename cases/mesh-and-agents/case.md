@@ -41,7 +41,7 @@ configuration since year 2 *(handbook 19.5)*.
 | Services | 38 services from eight teams in eight namespaces *(handbook 14.6; namespaces assumed)* |
 | East-west traffic | Allowed between every pod; about nine service calls and four database writes per order *(handbook 14.1)* |
 | Flow data | eBPF plugin flow logs in the shared clusters *(handbook 14.3)* |
-| Callers from outside | A stock reconciliation export from the data platform's cluster, a reporting component on virtual machines and a warehouse system in colocation *(handbook 14.6; the last two assumed)* |
+| Callers from outside | A stock reconciliation export from the data platform's cluster, a finance reconciliation job on virtual machines and a warehouse system in colocation *(handbook 14.6; the last two assumed)* |
 | Roles | Pipeline, operator, read-only and break-glass, plus one workload role per service; production changes through the pipeline *(handbook 19.2)* |
 | Agents | One read-only diagnostic agent *(handbook 19.5)* |
 

@@ -92,7 +92,7 @@ relations:
 - Good, because every team gets the same platform services, policies and telemetry.
 - Bad, because tenancy is soft: a workload that ignores its limits can take resources from another team's pods on the same nodes. Quotas, requests and admission policies must carry the isolation that separate clusters would give [@sc-handbook-6-3].
 - Bad, because an upgrade or a misconfiguration of a shared cluster reaches every team in it; the rings limit the reach to one environment or one region at a time.
-- Neutral, because the order platform's teams joined first, before the tenancy policies were complete.
+- Neutral, because the order platform's teams join first, and they may arrive before every tenancy policy is in place.
 
 ## Confirmation {#sec-confirmation}
 

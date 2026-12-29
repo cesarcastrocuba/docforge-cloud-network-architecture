@@ -136,11 +136,15 @@ Restores are tested monthly, failover twice a year and the rebuild yearly [@zrr-
 | Zone incident, not a test | May 2027 | Card payments failed for 38 minutes: NAT gateway in one zone [@zrr-handbook-15-6] |
 | Regional failover | August 2027 | 1 hour 50 minutes from the decision [@zrr-handbook-16-5] |
 | First zone isolation game day | October 2027 | Found one more zonal resource, a log forwarder [@zrr-handbook-15-6] |
-| Zone incident, not a test | June 2028 | No customer impact [@zrr-handbook-15-6] [@zrr-assumptions] |
+| Regional failover | March 2028 | Within tolerance; the standby scaled before traffic moved [@zrr-assumptions] |
 | First rebuild from the vault | March 2028 | 34 hours [@zrr-handbook-16-6] |
+| Zone incident, not a test | June 2028 | No customer impact [@zrr-handbook-15-6] [@zrr-assumptions] |
 | Second rebuild from the vault | September 2028 | 22 hours [@zrr-handbook-16-6] |
+| Regional failover and production zone game day | 30 September 2028 | Within tolerance; no zonal resource found; the last test of every service in the table above [@zrr-assumptions] |
 
 : Tests and real events {#tbl-tests}
+
+For checkout, the order database and the partner APIs the recovery objective equals the impact tolerance, 4 hours. It is therefore measured from the start of the disruption, decision included, not from the decision; the August 2027 test used 1 hour 50 minutes after the decision, which leaves the decision about two hours [@zrr-handbook-16-1] [@zrr-handbook-16-5].
 
 <!-- bcdr-tests -->
 

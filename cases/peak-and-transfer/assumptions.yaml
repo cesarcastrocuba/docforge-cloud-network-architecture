@@ -5,7 +5,7 @@
 case: peak-and-transfer
 assumptions:
   - id: calendar
-    value: "year 2 = 2027, year 3 = 2028; business case 1.0 on 23 April 2027 and 1.1 on 15 October 2027; gateway endpoint on 17 May 2027; zone-local reads from broker replicas on 14 June 2027; topology-aware routing on 12 July 2027; inventory zone overload on Monday 26 July 2027; compression on replication on 9 August 2027; September 2027 the first full month at the new level; readiness review 14 November 2028; Black Friday Friday 24 November 2028; postmortem 8 December 2028; regional outage on Saturday 25 November 2028 with failback on 29 November (from the enterprise cloud strategy cases)"
+    value: "year 2 = 2027, year 3 = 2028; charges by flow measured on the June 2027 bill; business case 1.0 on 17 September 2027 and 1.1 on 12 May 2028; gateway endpoint on 4 October 2027; zone-local reads from broker replicas on 17 January 2028; topology-aware routing on 7 February 2028; inventory zone overload on Monday 21 February 2028; compression on replication and the fitness function on 6 March 2028; April 2028 the first full month at the new level; readiness review 14 November 2028; Black Friday Friday 24 November 2028; postmortem 8 December 2028; regional outage on Saturday 25 November 2028 with failback on 29 November (from the enterprise cloud strategy cases)"
     used_in: [case, business-case, readiness, postmortem]
     why: "The handbook gives year 2, two weeks between routing and the overload, and year 3's Black Friday; the calendar agreed for the cloud cases puts Black Friday 2028 on 24 November and the regional outage on the 25th."
     status: proposed
@@ -15,12 +15,12 @@ assumptions:
     why: "The handbook gives the charges before by flow and the total after; the split after is illustrative and adds up to it."
     status: proposed
   - id: change-costs
-    value: "engineering effort about EUR 60,000 once (about 14 person-weeks of platform, data platform and order teams); balanced pods per zone and minimum pods per zone add about EUR 1,000 a month of nodes; the business case's estimate before the work was about EUR 20,000 a month after the changes; savings counted for three years at a discount rate of 8 %"
+    value: "engineering effort about EUR 60,000 once (about EUR 10,000 for the gateway endpoint alone) (about 14 person-weeks of platform, data platform and order teams); balanced pods per zone and minimum pods per zone add about EUR 1,000 a month of nodes; the business case's estimate before the work was about EUR 20,000 a month after the changes; savings counted for three years at a discount rate of 8 %"
     used_in: [business-case]
     why: "The handbook gives no cost for the changes."
     status: proposed
   - id: zone-overload
-    value: "node replacement in zone B left 2 of 6 inventory pods there; inventory p95 in zone B about 3 s from 11:20 to 11:40; about 1,100 basket and checkout requests in zone B slow, about 180 abandoned; fixed by a minimum of 2 pods per zone and a fallback to all zones when a zone holds less than half its share"
+    value: "node replacement in zone B left 1 of 6 inventory pods there; inventory p95 in zone B about 3 s from 11:20 to 11:40; about 1,100 basket and checkout requests in zone B slow, about 180 abandoned; fixed by a minimum of 2 pods per zone and a fallback to all zones when a zone holds less than half its share"
     used_in: [business-case]
     why: "The handbook gives three seconds, 20 minutes, the node replacement and both fixes; the hours, counts and thresholds are illustrative."
     status: proposed

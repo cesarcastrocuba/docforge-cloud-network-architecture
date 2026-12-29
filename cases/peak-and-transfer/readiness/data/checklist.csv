@@ -6,7 +6,7 @@ OE-04,operational-excellence,Is the change freeze from 20 November to 4 December
 SE-01,security,"Are bots limited at the edge, with rules tested against last year's bot traffic?",met,high,Edge rules replayed against the year 2 Black Friday logs,Security architecture,
 SE-02,security,Do the raised quotas and larger instances keep the guardrails and private endpoints of the landing zone?,met,medium,Guardrail report after the changes of 12 October,Platform team,
 RE-01,reliability,"Did the load test pass with one zone removed, at 1.5 times the planned peak?",met,high,Load test report of 31 October: checkout p95 540 ms with zone B drained,Cloud and network architect,
-RE-02,reliability,"Do services keep a minimum number of pods per zone, so that topology-aware routing never overloads a zone?",met,high,Policy check on every deployment since August 2027,Platform team,
+RE-02,reliability,"Do services keep a minimum number of pods per zone, so that topology-aware routing never overloads a zone?",met,high,Policy check on every deployment since March 2028,Platform team,
 RE-03,reliability,Is the second region's standby cluster pre-scaled for the peak week?,partial,high,Standby cluster at a third of the primary; pre-scale to half planned for 23 November,Platform team,2028-11-23
 RE-04,reliability,"Are external calls on the checkout path tested at peak rate, including the payment provider?",partial,low,"Provider stubbed in the load test because its test environment cannot take the peak rate; the provider confirmed capacity in writing",Payment team lead,2028-11-22
 RE-05,reliability,Do confirmation e-mails go to a queue that can lag by an hour without harm?,met,medium,Queue lag test in the load test,Orders team,
