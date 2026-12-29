@@ -1,0 +1,5 @@
+summary: "The order platform's production network in each region: a /20 split by tier and zone, a load test that ran out of pod addresses at 75 % of peak, and the non-routed pod range that replaced them."
+section: "10.6, 10.3, 10.5"
+shows:
+  - "One infrastructure model drawn as a transition view: routable pods retired, a non-routed range added"
+  - "Requirements traced to design elements and tests from a CSV file"

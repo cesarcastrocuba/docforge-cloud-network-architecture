@@ -1,0 +1,36 @@
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
+case: two-region-network
+assumptions:
+  - id: calendar
+    value: "year 1 = 2026, month N = N months after December 2025; network design 1.0 on 12 June 2026; peak load test on 18 August 2026; clusters rebuilt by 4 September 2026; go-live 3 November 2026; first regional failover test on Saturday 13 February 2027 (month 14); global entry live on 20 April 2027; first spring promotion in the week of 12 April 2027; model gateway fallback tests on 8 June and 22 June 2027; first drill with the global entry on Saturday 21 August 2027 (month 20); second drill on Saturday 18 September 2027"
+    used_in: [case, lld, reference-arch, adr]
+    why: "The handbook gives year 1 for the network, month 14 and month 20 for the failover test and the first drill, and year 2 for the spring promotion and the model fallback tests; the calendar agreed for the cloud cases puts month 0 in December 2025."
+    status: proposed
+  - id: document-versions
+    value: "low-level design 1.0.0 on 12 June 2026 and 1.1.0 on 4 September 2026; reference architecture 1.0.0 on 26 January 2027 and 1.1.0 on 28 September 2027; decision record 0001 on 9 March 2027, appended on 24 September 2027"
+    used_in: [lld, reference-arch, adr]
+    why: "The handbook gives the content of the designs, not when the documents were issued."
+    status: proposed
+  - id: address-sizing
+    value: "30 pod addresses reserved per node at start in version 1.0; about 1,520 usable addresses in three /23 node subnets; about 49 nodes possible against about 64 general nodes needed at the planned Black Friday capacity; about 128 nodes of room after the change"
+    used_in: [lld]
+    why: "The handbook gives the subnet sizes, the stop at about 75 % of the planned capacity, the rebuild and the room for twice the peak, not the per-node reservation or node counts; these were chosen to be consistent with them."
+    status: proposed
+  - id: egress-design
+    value: "payment egress from the spoke through one NAT gateway per zone in the design, with a route table per zone and an allow-list of the payment provider's names, as a recorded exception to the hub's central internet path"
+    used_in: [lld]
+    why: "The handbook says payment egress went through a NAT gateway, found in month 17 to exist in one zone only, while the hand-drawn diagrams showed one per zone; the design's wording and the exception are illustrative."
+    status: proposed
+  - id: reference-blocks
+    value: "the building blocks REF-01 to REF-10 and SBB-01 to SBB-09, their owners and lifecycle; the resolver design; the review dates"
+    used_in: [reference-arch]
+    why: "The handbook gives the route tables, private endpoints, shared endpoints, DNS zones, edge controls, image design, remote access and partner links, not a building block catalogue."
+    status: proposed
+  - id: drill-details
+    value: "the global entry's health check on the regional balancers; the runbook command for checkout weights; standby scale-up taking about 9 minutes before the first step in the second drill; the 15-minute shift made of the scale-up and three steps with five-minute checks"
+    used_in: [adr]
+    why: "The handbook gives the anycast entry, the automatic and operator-triggered paths, the 10/50/100 % steps, the 12 minutes of errors for about a fifth of customers and the 15-minute shift; the timings inside it are illustrative."
+    status: proposed

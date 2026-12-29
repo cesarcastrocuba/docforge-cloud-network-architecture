@@ -1,0 +1,5 @@
+summary: "The paths every solution needs, private endpoints, shared endpoints, names, protected entry, edge delivery and model access, and two year-2 lessons: a DNS zone linked in one region and a cache key full of tracking tags."
+section: "11.2, 11.6, 13.4, 13.6"
+shows:
+  - "Architecture and solution building blocks with their coverage generated from a CSV file"
+  - "A reference design revised from a failed fallback test and a promotion"
