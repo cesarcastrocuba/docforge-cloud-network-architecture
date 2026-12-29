@@ -29,7 +29,7 @@ document_control:
 
 # Summary and Decision {#sec-summary_and_decision}
 
-The panel recommends **go with conditions**. Marketing expects 10 % more orders than last year, about 210,000 on Black Friday, with a peak hour about 4.5 times the yearly average; checkout must stay below 800 ms at the 95th percentile [@pt-handbook-17-6]. The load test of 31 October passed at 1.5 times the planned peak with one zone removed [@pt-handbook-17-6] [@pt-assumptions]. Capacity goes up in advance, six hours before the start, to plan plus 50 % headroom [@pt-handbook-17-6].
+The panel recommends **go with conditions**. Marketing expects 10 % more orders than last year, about 210,000 on Black Friday, with a peak hour about 12 times the yearly average hour; checkout must stay below 800 ms at the 95th percentile [@pt-handbook-17-6]. The load test of 31 October passed at 1.5 times the planned peak with one zone removed [@pt-handbook-17-6] [@pt-assumptions]. Capacity goes up in advance, six hours before the start, to plan plus 50 % headroom [@pt-handbook-17-6].
 
 Two conditions remain: the Saturday night database engineer on the rota and the pre-scaling of the second region's standby cluster. Both have owners and dates before the start. The statuses of the items beyond the handbook's plan are illustrative [@pt-assumptions].
 
@@ -49,7 +49,7 @@ The review covers the order platform as the peak week exercises it: the edge and
 
 | Item | Plan |
 | :--- | :--- |
-| Peak orders | About 210,000 on Black Friday, peak hour about 4.5 times the yearly average [@pt-handbook-17-6] |
+| Peak orders | About 210,000 on Black Friday; peak hour about 12 times the yearly average hour, three times a normal December peak hour [@pt-handbook-17-6] |
 | Checkout services | Scaled in advance to plan plus 50 % headroom, six hours before the start [@pt-handbook-17-6] |
 | Database | Larger instance for the month; read replica for catalogue reads [@pt-handbook-17-6] |
 | Search and quotas | Quotas raised six weeks before [@pt-handbook-17-6] |

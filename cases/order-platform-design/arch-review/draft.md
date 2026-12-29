@@ -3,7 +3,7 @@ title: "Architecture Review: Checkout on the Order Platform"
 subtitle: "Well-architected review after the first months of production"
 doc_type: "arch-review"
 system: "Checkout and its infrastructure on the order platform"
-review_date: "2027-06-15"
+review_date: "2027-07-06"
 reviewers:
   - "Data platform cloud and network architect (facilitator)"
   - "Order platform cloud and network architect"
@@ -29,7 +29,7 @@ document_control:
     - "Design authority"
   history:
     - version: "1.0.0"
-      date: "2027-06-15"
+      date: "2027-07-06"
       author: "Data platform cloud and network architect"
       changes: "One-day review; 24 findings, four high"
     - version: "1.1.0"
@@ -40,19 +40,19 @@ document_control:
 
 # Executive Summary {#sec-executive_summary}
 
-Checkout has run on the new order platform since November 2026. It takes about 38,000 orders on a normal day and took about 190,000 on Black Friday, and it supports online ordering, whose impact tolerance is 4 hours [@opd-handbook-4-6]. In its first months it went through a regional failover test that took 5 hours 40 minutes, an eviction of checkout pods and a zone incident in which card payments failed for 38 minutes [@opd-handbook-1-6] [@opd-assumptions].
+Checkout has run on the new order platform since October 2026. It takes about 38,000 orders on a normal day and took about 190,000 on Black Friday, and it supports online ordering, whose impact tolerance is 4 hours [@opd-handbook-4-6]. In its first months it went through a regional failover test that took 5 hours 40 minutes, an eviction of checkout pods and a zone incident in which card payments failed for 38 minutes [@opd-handbook-1-6] [@opd-assumptions].
 
 The review used the primary provider's well-architected framework, its serverless lens for the notification functions and the enterprise's 18 questions [@opd-handbook-4-6]. It found **24 findings, four of them high**: a payment callback endpoint in one zone, a zone test that missed eight of checkout's dependencies, two workload roles that could write every order table, and failover steps still done by hand.
 
-**Verdict: fit for the next peak once the four high findings are fixed.** By 30 July 2027 two high findings were closed and two were mitigated with dates before the peak season, which starts in October. Three findings became fitness functions. The standby cluster now runs at a third of the primary's size, which cuts checkout's recovery capacity cost by about half [@opd-handbook-4-6].
+**Verdict: fit for the next peak once the four high findings are fixed.** By 30 July 2027 two high findings were closed and two were mitigated. Failover automation is to be verified in the August test. The zone isolation game day first runs in mid-October, at the start of the peak season. Three findings became fitness functions. The standby cluster now runs at a third of the primary's size. That cuts its node cost by two thirds; the database replica does not shrink, so checkout's recovery capacity cost falls by about half [@opd-handbook-4-6].
 
-One medium finding deserves the sponsor's attention: database queries per checkout have grown from 6 to 11 in seven months, against a budget built on 6 [@opd-handbook-4-6]. The order team accepted it for next year's plan.
+One medium finding deserves the sponsor's attention: database queries per checkout have grown from 6 to 11 in eight months, against a budget built on 6 [@opd-handbook-4-6]. The order team accepted it for next year's plan.
 
 | Question the sponsor asked | Answer |
 | :--- | :--- |
 | Will checkout hold the December peak? | Yes, if the four high findings are closed and the query growth does not continue |
 | Is the regional failover now within tolerance? | Not yet proven: the runbook is being automated; the next test is in August |
-| Is the platform paying for what it needs? | Mostly; the recovery cluster was not, and transfer charges are not understood |
+| Is the platform paying for what it needs? | Mostly. The recovery cluster ran at full production size all year (AR-11), and data transfer, the third-largest cost, is not attributed to flows (AR-12) |
 
 : Answers to the sponsor {#tbl-answers}
 
@@ -62,7 +62,7 @@ One medium finding deserves the sponsor's attention: database queries per checko
 
 **Scope.** Checkout from the entry point to the payment session, the order database and its replicas, the payment egress and callback paths, the recovery topology in the second region, and the operations around them. Search, catalogue and the partner APIs were out of scope, except where checkout depends on them.
 
-**Evidence.** Sent to participants a week ahead: the six views of the architecture document, the 31 decision records, the incidents and cost reports since the order data cutover, and the old service's last year of incidents [@opd-handbook-4-6] [@opd-assumptions].
+**Evidence.** Sent to participants a week ahead: the six views of the architecture document, the 31 decision records, the eight months of incidents and cost reports since go-live, and the old service's last year of incidents [@opd-handbook-4-6] [@opd-assumptions].
 
 **Method.** The primary provider's framework, with its six pillars, its serverless lens for the notification functions, and the 18 enterprise questions that every important-service application answers [@opd-handbook-4-2] [@opd-handbook-4-6]. Each pillar had an owner who prepared answers and evidence in about half a day. The workshop took one day. A peer architect from the data platform facilitated, so that the design's author was a participant, not the judge [@opd-handbook-4-3].
 
@@ -139,7 +139,7 @@ The workshop walked through three scenarios in depth.
 
 # Sensitivity Points and Trade-offs {#sec-sensitivity_points_and_trade_offs}
 
-- **Standby size** is a trade-off between cost and recovery time. A third of the primary's nodes saves about half of the recovery capacity cost; the runbook must scale it before traffic moves [@opd-handbook-4-6].
+- **Standby size** is a trade-off between cost and recovery time. A third of the primary's nodes cuts the standby cluster's node cost by two thirds; the database replica does not shrink, so checkout's recovery capacity cost falls by about half. The runbook must scale the standby before traffic moves [@opd-handbook-4-6].
 - **Queries per checkout** are a sensitivity point for latency: at the peak, each query adds load to one primary database whose step has a 150 ms budget [@opd-handbook-2-3].
 
 # Recommendations {#sec-recommendations}

@@ -30,7 +30,7 @@ document_control:
     - version: "1.1.0"
       date: "2028-01-21"
       author: "Cloud and network architect, order platform"
-      changes: "Results of the first year; QS-03 measured in production after the December 2027 regression; QS-04 tested with the full dependency trace; QS-06 measured from the decision"
+      changes: "Results of the first year, QS-12 included; QS-03 measured in production after the December 2027 regression; QS-04 tested with the full dependency trace; QS-06 measured from the decision"
 ---
 
 # Business Drivers {#sec-business_drivers}
@@ -81,7 +81,8 @@ The scenarios are written for the infrastructure. The order services' own behavi
 | QS-02 Checkout at the peak | 800 ms | 1.4 seconds at the December 2027 peak [@opd-handbook-4-6] | **No** |
 | QS-03 Database step | 150 ms, 6 queries | 380 ms; queries per checkout had grown from 6 to 11 [@opd-handbook-4-6] | **No** |
 | QS-05 Corrupted database | 1 hour | Met in each monthly restore test [@opd-assumptions] | Yes |
-| QS-11 Sign-in from the second region | Every 5 minutes | Met; sign-in worked in both regional tests [@opd-assumptions] | Yes |
+| QS-11 Sign-in from the second region | Sign-in succeeds from the second region | Met: no failed synthetic sign-in outside the tests; sign-in worked in both regional tests [@opd-assumptions] | Yes |
+| QS-12 Cost per order | Below EUR 0.40 | EUR 0.43 at the yearly average volume, with 96 % of cost allocated; the full-size standby cluster (AR-11) and unattributed transfer charges (AR-12) explain most of the gap [@opd-assumptions] | **No** |
 
 : Results of the first year [@opd-assumptions] {#tbl-results}
 
@@ -89,7 +90,7 @@ Two of the misses were found by events rather than tests. The zone incident and 
 
 ## Why QS-03 missed {#sec-qs03}
 
-The review of June 2027 found that queries per checkout had grown from 6 to 11, rated it medium and left it for the following year [@opd-handbook-4-6]. Each new query came from a different team's release, and each release test passed, because the test measured the checkout service alone at normal load. At the December peak the database step took 380 ms against its 150 ms budget, and checkout rose to 1.4 seconds [@opd-handbook-4-6]. The query work was moved forward, and query count per checkout became an operational fitness function, measured in production from version 1.1 [@opd-handbook-4-6].
+The review of July 2027 found that queries per checkout had grown from 6 to 11, rated it medium and left it for the following year [@opd-handbook-4-6]. Each new query came from a different team's release, and each release test passed, because the test measured the checkout service alone at normal load. At the December peak the database step took 380 ms against its 150 ms budget, and checkout rose to 1.4 seconds [@opd-handbook-4-6]. The query work was moved forward, and query count per checkout became an operational fitness function, measured in production from version 1.1 [@opd-handbook-4-6].
 
 # Fitness Functions {#sec-fitness_functions}
 
@@ -107,7 +108,7 @@ Three tests run before every release, five run monthly, and six are monitored co
 
 : Conflicts decided in advance {#tbl-tradeoffs}
 
-The size of the standby cluster is a **sensitivity point**. A smaller standby saves about half of checkout's recovery capacity cost, and every node it lacks must be added before traffic moves [@opd-handbook-4-6].
+The size of the standby cluster is a **sensitivity point**. A third of the primary's nodes cuts the standby cluster's node cost by two thirds. The database replica does not shrink, so checkout's recovery capacity cost falls by about half. Every node the standby lacks must be added before traffic moves [@opd-handbook-4-6].
 
 # Review and Ownership {#sec-review}
 

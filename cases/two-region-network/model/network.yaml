@@ -10,13 +10,13 @@ zones:
 elements:
   - {id: edge, kind: system, label: Edge provider, technology: CDN and WAF, description: Public entry}
   - {id: pay, kind: system, label: Payment provider, technology: Internet, description: Hosted page}
-  - {id: fw, kind: firewall, label: Central firewalls, technology: Hub inspection, description: Colocation and internet}
+  - {id: fw, kind: firewall, label: Central firewalls, technology: Hub inspection, description: Data centre and internet}
   - {id: lb, kind: load-balancer, label: Load balancer, technology: Entry /26 per zone, description: Layer 7}
   - {id: nat, kind: gateway, label: NAT gateways, technology: Entry /26 per zone, description: Payment egress}
   - {id: nodes, kind: workload, label: Cluster nodes, technology: Nodes /23 per zone, description: Three node pools}
   - {id: pods-routed, kind: workload, label: Routable pods, technology: From the node /23s, description: First design, state: retired}
   - {id: pods-overlay, kind: workload, label: Non-routed pods, technology: /16 per cluster, description: Not advertised, state: new}
-  - {id: endpoints, kind: endpoint, label: Private endpoints, technology: Data /26 per zone, description: "Database, cache, search"}
+  - {id: endpoints, kind: endpoint, label: Private endpoints, technology: Data /26 per zone, description: "Database, cache"}
 relations:
   - {from: edge, to: lb, label: Requests, technology: HTTPS}
   - {from: lb, to: nodes, label: Routes, technology: HTTPS}

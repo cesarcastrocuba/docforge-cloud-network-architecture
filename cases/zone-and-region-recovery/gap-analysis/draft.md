@@ -81,7 +81,7 @@ A rebuild that pulls nothing from production: every image, base image and build 
 
 # Stakeholder Concerns and Impact {#sec-impact}
 
-- **Security architecture.** Signed images in the vault also allow production clusters to admit only signed images from the order platform's registries [@zrr-handbook-19-3].
+- **Security architecture.** Production clusters have admitted only signed images since year 2. Signed copies in the vault also let them admit images only from approved registries [@zrr-handbook-19-3].
 - **Service teams.** Manifests change once, for the registry setting; releases do not change.
 - **Stores and warehouses.** The rebuild meets 24 hours, not the stores' two hours offline or online ordering's four; bridges cover the gap [@zrr-handbook-16-6].
 

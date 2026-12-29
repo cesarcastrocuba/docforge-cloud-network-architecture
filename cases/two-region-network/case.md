@@ -16,12 +16,15 @@ Architecture Handbook* named in brackets; figures marked *(assumed)* are illustr
 ## 1. Enterprise and background
 
 Quillmere Retail Group's order platform runs in two EU regions of its primary provider, active in the
-first with a warm standby in the second, and goes live in November 2026 *(handbook 1.6; date
-assumed)*. Each region has a transit hub of the landing zone; two colocation hubs connect to both
-regions, each with two 10 Gbit/s interconnects to two provider locations *(handbook 10.6, 11.5)*. The
-web shop serves nine countries from one domain *(handbook 13.6)*. In year 2 the AI platform's model
-gateway runs in both regions, calling models in the provider's catalogue and one external developer's
-service *(handbook 11.6)*.
+first with a warm standby in the second. It takes over in September and October 2026, and the old
+service is switched off on 3 November 2026 *(handbook 1.6; dates assumed)*. Each region has a
+transit hub of the landing zone. In year 1 the data centre still holds the network hub, with a
+single 1 Gbit/s interconnect. Two colocation hubs, each with two 10 Gbit/s interconnects to two
+provider locations, replace it by month 24 *(handbook 10.6, 11.5)*. The web shop serves nine
+countries from one domain *(handbook 13.6)*. In year 2 the AI platform's model gateway runs in both
+regions, calling models in the provider's catalogue and one external developer's service. The
+December quota event of year 2 adds a fallback route to the same model in the second region
+*(handbook 11.6)*.
 
 ## 2. Business context and drivers
 
@@ -40,7 +43,7 @@ service *(handbook 11.6)*.
 | --- | --- |
 | Landing zone network | A transit hub per region; three route tables; central firewalls to colocation and internet *(handbook 10.2, 11.1)* |
 | Address allocation | A /20 per region for large production accounts, a /23 for small ones *(handbook 10.5)* |
-| Colocation | Two hubs, each a fabric of two spines and four leaves with EVPN and VXLAN *(handbook 10.4)* |
+| Colocation | The existing site, with a second added by month 24; each hub a fabric of two spines and four leaves with EVPN and VXLAN *(handbook 10.4, 10.6)* |
 | Public entry | Edge provider with web firewall and DDoS protection; regional load balancers *(handbook 13.4, 12.1)* |
 | Remote access | About 2,100 remote users moving to zero trust access; a VPN for 40 administrators *(handbook 11.4)* |
 
@@ -128,9 +131,9 @@ dates and versions of the documents are illustrative; `assumptions.yaml` lists t
 - **Out of pod addresses.** In the peak load test the cluster stopped adding pods at about 75 % of
   the planned Black Friday capacity; rebuilt with a non-routed /16, it passed with room for twice the
   peak *(handbook 10.6)*.
-- **A DNS zone in one region.** In the first fallback test of the model gateway, the second region
-  resolved the model service to its public address, where public access was off; every call failed
-  *(handbook 11.6)*.
+- **A DNS zone in one region.** The model gateway's first fallback test came early in year 3. The
+  second region resolved the model service to its public address, where public access was off;
+  every call failed *(handbook 11.6)*.
 - **Tracking tags in the cache key.** At the first spring promotion the image hit ratio fell to 61 %
   and storage throttled; a lean cache key brought it to 96 % *(handbook 13.6)*.
 - **All at once.** In the first drill with the global entry, all checkout traffic moved at once to a
@@ -139,8 +142,8 @@ dates and versions of the documents are illustrative; `assumptions.yaml` lists t
 
 ## Provenance
 
-The facts come from Sections 10.1 to 10.6, 11.1 to 11.6, 12.1 to 12.6 and 13.1 to 13.6 of the *Cloud
-and Network Architecture Handbook*.
+The facts come from Sections 3.6, 10.1 to 10.6, 11.1 to 11.6, 12.1 to 12.6 and 13.1 to 13.6 of the
+*Cloud and Network Architecture Handbook*.
 
 ## Related cases in the library
 

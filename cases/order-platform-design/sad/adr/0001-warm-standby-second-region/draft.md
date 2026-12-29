@@ -3,7 +3,7 @@ title: "The Order Platform Recovers in the Second EU Region from a Warm Standby"
 doc_type: "adr"
 adr_id: 1
 status: "accepted"
-date: "2026-04-09"
+date: "2026-04-14"
 decision_makers:
   - "Cloud and network architect, order platform"
   - "Design authority"
@@ -57,13 +57,13 @@ Chosen option: "Warm standby: database replica and scaled-down services in the s
 type: deployment
 id: fig-standby
 title: "What the second region holds"
-alt: "Customers reach the edge provider, which sends traffic to the order services in the primary region. The services write orders to the primary database, which replicates asynchronously to the replica in the second region. Scaled-down standby services in the second region wait for a failover and would use the promoted replica."
+alt: "Customers reach the edge provider, which sends traffic to the order services in the primary region. The services write orders to the primary database, which replicates asynchronously to the replica in the second region. Standby services in the second region, at full size in the first year, wait for a failover and would use the promoted replica."
 relation_labels: technology
 elements:
   - {id: edge, kind: system, external: true, label: "Edge provider", description: "Delivery, web protection", at: [0, 0]}
   - {id: svc1, kind: container, label: "Order services", technology: "Three zones", description: "Full size", at: [0, 1]}
   - {id: db1, kind: database, label: "Order database", technology: "Managed PostgreSQL", description: "Standby in other zone", at: [0, 2]}
-  - {id: svc2, kind: container, label: "Standby services", technology: "Same manifests", description: "Scaled down", at: [1, 1]}
+  - {id: svc2, kind: container, label: "Standby services", technology: "Same manifests", description: "Full size in year 1", at: [1, 1]}
   - {id: db2, kind: database, label: "Replica", technology: "Managed PostgreSQL", description: "Asynchronous", at: [1, 2]}
 nodes:
   - {id: r1, label: "Primary EU region", technology: "Production account", contains: [svc1, db1]}
@@ -109,4 +109,4 @@ relations:
 
 # More Information {#sec-more}
 
-The recovery view of the architecture document shows the topology. The order database's own recovery design, its replica lag and the reconciliation of the last orders, belong to the data architecture of the order platform.
+Proposed on 9 April 2026 and accepted by the design authority on 14 April 2026. The recovery view of the architecture document shows the topology. The order database's own recovery design, its replica lag and the reconciliation of the last orders, belong to the data architecture of the order platform.

@@ -45,7 +45,7 @@ To let the network team, the platform team and the order platform's teams build 
 
 ## Scope {#sec-scope}
 
-The production spokes of the order platform in both EU regions, and their attachment to the transit hubs. The transit hubs, the colocation fabrics and the interconnects belong to the network team and appear here only as interfaces [@trn-handbook-10-2] [@trn-handbook-10-4]. Staging and development follow the same plan in smaller ranges.
+The production spokes of the order platform in both EU regions, and their attachment to the transit hubs. The transit hubs, the data centre and colocation networks and the interconnects belong to the network team and appear here only as interfaces [@trn-handbook-10-2] [@trn-handbook-10-4]. Staging and development follow the same plan in smaller ranges.
 
 ## References {#sec-references}
 
@@ -67,7 +67,7 @@ The production spokes of the order platform in both EU regions, and their attach
 
 # Context {#sec-context}
 
-Each region has a transit hub of the landing zone, and both colocation hubs connect to both regions through interconnects [@trn-handbook-10-6]. Each colocation hub runs a small fabric of two spines and four leaves with EVPN and VXLAN; its border leaves connect the SD-WAN hubs, the partner exchange links and two 10 Gbit/s interconnects to the primary provider [@trn-handbook-10-4]. The order platform uses managed Kubernetes in three zones, a managed relational database, a cache and a search service [@trn-handbook-10-6].
+Each region has a transit hub of the landing zone. In year 1 the data centre still holds the enterprise network hub, with a single 1 Gbit/s interconnect to the primary provider [@trn-handbook-10-6]. The strategy moves the hub to two colocation sites by the end of 2027. Each colocation hub will run a small fabric of two spines and four leaves with EVPN and VXLAN; its border leaves connect the SD-WAN hubs, the partner exchange links and two 10 Gbit/s interconnects to the primary provider [@trn-handbook-10-4]. The order platform uses managed Kubernetes in three zones, a managed relational database and a cache. Search runs on a self-run cluster of 12 virtual machines [@trn-handbook-10-6] [@trn-handbook-3-6].
 
 # Composition {#sec-composition}
 
@@ -77,7 +77,7 @@ The landing zone gives each large production account a /20 per region and each s
 | :--- | :--- | :--- |
 | Entry | /26 | Regional load balancers, gateways and the zone's NAT gateway |
 | Application (nodes) | /23 | Cluster nodes |
-| Data | /26 | Private endpoints to database, cache and search |
+| Data | /26 | Private endpoints to database and cache; the search cluster's virtual machines |
 | Pods (version 1.0) | /23 shared with nodes | Routable pod addresses |
 | Pods (version 1.1) | Non-routed /16 per cluster | Pod addresses not advertised |
 
@@ -91,14 +91,14 @@ The landing zone gives each large production account a /20 per region and each s
 type: c4-component
 id: fig-spoke
 title: "Production spoke of the order platform"
-alt: "The production spoke holds three tiers in each of three zones. The entry subnets hold the regional load balancer and the zone's NAT gateway; the application subnets hold the cluster nodes, whose pods take addresses from a non-routed range; the data subnets hold the private endpoints of the database, the cache and search. The load balancer routes to the nodes, pods call the private endpoints and leave through the NAT gateway to the payment provider."
+alt: "The production spoke holds three tiers in each of three zones. The entry subnets hold the regional load balancer and the zone's NAT gateway; the application subnets hold the cluster nodes, whose pods take addresses from a non-routed range; the data subnets hold the private endpoints of the database and the cache, and the search cluster's virtual machines. The load balancer routes to the nodes, pods call the private endpoints and leave through the NAT gateway to the payment provider."
 relation_labels: technology
 elements:
   - {id: lb, kind: component, label: "Load balancer", technology: "Entry /26 x 3", description: "Layer 7, three zones", at: [0, 0]}
   - {id: nodes, kind: component, label: "Cluster nodes", technology: "Nodes /23 x 3", description: "Three node pools", at: [0, 1]}
   - {id: pods, kind: component, label: "Pods", technology: "Non-routed /16", description: "Not advertised", at: [0, 2]}
   - {id: nat, kind: component, label: "NAT gateways", technology: "Entry /26 x 3", description: "One per zone", at: [1, 0]}
-  - {id: pe, kind: component, label: "Private endpoints", technology: "Data /26 x 3", description: "Database, cache, search", at: [1, 2]}
+  - {id: pe, kind: component, label: "Private endpoints", technology: "Data /26 x 3", description: "Database, cache", at: [1, 2]}
   - {id: pay, kind: system, external: true, label: "Payment provider", description: "Internet", at: [2, 0]}
 boundaries:
   - {id: spoke, label: "Production spoke /20", contains: [lb, nodes, pods, nat, pe]}
@@ -114,7 +114,7 @@ Security rules reference groups, not addresses, and are deployed from code [@trn
 
 # Logical Structure {#sec-logical_structure}
 
-The spoke has three tiers, each in three zones. The **entry tier** holds what the outside world and the hub reach: the regional layer 7 balancer with backends in three zones, and the gateways [@trn-handbook-12-1]. The **application tier** holds the nodes of the production cluster. The **data tier** holds only private endpoints; the managed services themselves live in the provider's network [@trn-handbook-11-2]. Pods sit outside all three: their addresses exist only inside the cluster.
+The spoke has three tiers, each in three zones. The **entry tier** holds what the outside world and the hub reach: the regional layer 7 balancer with backends in three zones, and the gateways [@trn-handbook-12-1]. The **application tier** holds the nodes of the production cluster. The **data tier** holds the private endpoints of the database and the cache, whose managed services live in the provider's network [@trn-handbook-11-2]. It also holds the virtual machines of the self-run search cluster, with no public addresses [@trn-handbook-3-6]. Pods sit outside all three: their addresses exist only inside the cluster.
 
 @fig-network-change shows the change of version 1.1 in the primary region: routable pods retired, a non-routed range added, everything else as built.
 
@@ -122,7 +122,7 @@ The spoke has three tiers, each in three zones. The **entry tier** holds what th
 type: deployment
 id: fig-network-change
 title: "The primary region's production network, version 1.0 to 1.1"
-alt: "The edge provider sends requests to the load balancer in the entry subnets of the production spoke, which routes to the cluster nodes. In version 1.0 the nodes hosted routable pods with addresses from the node subnets; version 1.1 retires them and hosts non-routed pods from a /16 per cluster. Pods reach the private endpoints of the database, cache and search, and call the payment provider through the NAT gateways. Warehouse calls pass the central firewalls of the transit hub and reach the load balancer over the peering."
+alt: "The edge provider sends requests to the load balancer in the entry subnets of the production spoke, which routes to the cluster nodes. In version 1.0 the nodes hosted routable pods with addresses from the node subnets; version 1.1 retires them and hosts non-routed pods from a /16 per cluster. Pods reach the private endpoints of the database and cache and the search cluster, and call the payment provider through the NAT gateways. Warehouse calls pass the central firewalls of the transit hub and reach the load balancer over the peering."
 orientation: landscape
 spacing: compact
 relation_labels: technology
@@ -134,10 +134,10 @@ view: {level: 3, transition: true}
 
 | Interface | Peer | Design |
 | :--- | :--- | :--- |
-| Hub attachment | Regional transit hub | Production route table: reaches shared services and colocation, not non-production spokes [@trn-handbook-11-1] |
+| Hub attachment | Regional transit hub | Production route table: reaches shared services, the data centre and colocation, not non-production spokes [@trn-handbook-11-1] |
 | Public entry | Edge provider | Balancer accepts only the edge provider's ranges and checks a secret header [@trn-handbook-13-4] |
 | Payment egress | Payment provider on the internet | One NAT gateway per zone; each zone's application subnet routes to its own; allow-list of the provider's names [@trn-assumptions] |
-| Colocation | Warehouse systems | Interconnects to the hub, inspected by the central firewalls [@trn-handbook-11-5] |
+| Data centre, later colocation | Warehouse systems | The data centre's interconnect to the hub, then the colocation interconnects; inspected by the central firewalls [@trn-handbook-11-5] |
 | Second region | Database replica | Peering between the two transit hubs [@trn-handbook-10-2] |
 
 : Interfaces of the spoke {#tbl-interfaces}
@@ -158,7 +158,7 @@ The pod range can repeat in every cluster because it is never advertised: no rou
 
 # Interaction {#sec-interaction}
 
-A checkout request enters through the edge provider, reaches the regional balancer in the entry subnet of any zone and is routed to a pod on a node in any zone. The pod writes through the database proxy's private endpoint in the data subnet, and calls the payment provider through its own zone's NAT gateway [@trn-assumptions]. Warehouse systems in colocation reach the platform's internal API through the interconnects, the hub's firewalls and the peering to the spoke [@trn-handbook-11-5]. The database replicates to the second region over the peering between the transit hubs, at about 40 Mbit/s at peak [@trn-handbook-10-2].
+A checkout request enters through the edge provider, reaches the regional balancer in the entry subnet of any zone and is routed to a pod on a node in any zone. The pod writes through the database proxy's private endpoint in the data subnet, and calls the payment provider through its own zone's NAT gateway [@trn-assumptions]. Warehouse systems in the data centre reach the platform's internal API through its interconnect, the hub's firewalls and the peering to the spoke [@trn-handbook-11-5]. The database replicates to the second region over the peering between the transit hubs, at about 40 Mbit/s at peak [@trn-handbook-10-2].
 
 
 ```diagram
@@ -228,8 +228,8 @@ Each zone's application subnet has its own route table, whose default route poin
 | :--- | :--- | :--- |
 | One zone lost | Its nodes, balancer backends, endpoints and NAT gateway go | Balancer health checks; other zones' routes unaffected |
 | Address use near the limit | New nodes cannot start | Alarm at 80 % of each subnet |
-| Hub firewall failure | Colocation paths fail | Network team's firewall pair; the public path is unaffected |
-| Interconnect lost | Warehouse calls use the other colocation hub | Two hubs, each with two interconnects to two provider locations [@trn-handbook-11-5] |
+| Hub firewall failure | Paths to the data centre and colocation fail | Network team's firewall pair; the public path is unaffected |
+| Interconnect lost | In year 1, warehouse calls stop: the data centre has one interconnect | A recorded risk until the two colocation hubs, each with two interconnects to two provider locations, take over [@trn-handbook-10-6] [@trn-handbook-11-5] |
 
 : Failures and their handling {#tbl-errors}
 
@@ -241,7 +241,7 @@ All of it is code: the spoke, its subnets, route tables, security groups, NAT ga
 
 - **Capacity.** A peak load test at twice the planned capacity before each peak; address use per subnet alarmed at 80 %.
 - **Zones.** A monthly zone test in staging that removes one zone's nodes and private endpoints.
-- **Paths.** Connection tests from the edge, from each colocation hub and from outside the edge ranges after every network change.
+- **Paths.** Connection tests after every network change: from the edge, from outside the edge ranges, and from the data centre, later from each colocation hub.
 - **Names.** Resolution checks from both regions in every failover test.
 
 # Traceability {#sec-traceability}

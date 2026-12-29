@@ -5,12 +5,12 @@
 case: two-region-network
 assumptions:
   - id: calendar
-    value: "year 1 = 2026, month N = N months after December 2025; network design 1.0 on 12 June 2026; peak load test on 18 August 2026; clusters rebuilt by 4 September 2026; go-live 3 November 2026; first regional failover test on Saturday 13 February 2027 (month 14); global entry live on 20 April 2027; first spring promotion in the week of 12 April 2027; model gateway fallback tests on 8 June and 22 June 2027; first drill with the global entry on Saturday 21 August 2027 (month 20); second drill on Saturday 18 September 2027"
+    value: "year 1 = 2026, month N = N months after December 2025; network design 1.0 on 12 June 2026; peak load test on 18 August 2026; clusters rebuilt by 4 September 2026; web shop and checkout moved in October 2026 and old service switched off on 3 November 2026; first regional failover test on Saturday 13 February 2027 (month 14); global entry live on 20 April 2027; first spring promotion in the week of 12 April 2027; model gateway fallback route added after the quota event of the second week of December 2027; model gateway fallback tests on Tuesday 25 January and Tuesday 8 February 2028; first drill with the global entry on Saturday 21 August 2027 (month 20); second drill on Saturday 18 September 2027"
     used_in: [case, lld, reference-arch, adr]
-    why: "The handbook gives year 1 for the network, month 14 and month 20 for the failover test and the first drill, and year 2 for the spring promotion and the model fallback tests; the calendar agreed for the cloud cases puts month 0 in December 2025."
+    why: "The handbook gives year 1 for the network, month 14 and month 20 for the failover test and the first drill, year 2 for the spring promotion, the December quota event of year 2 for the model fallback route and the following quarter for its tests; the calendar agreed for the cloud cases puts month 0 in December 2025."
     status: proposed
   - id: document-versions
-    value: "low-level design 1.0.0 on 12 June 2026 and 1.1.0 on 4 September 2026; reference architecture 1.0.0 on 26 January 2027 and 1.1.0 on 28 September 2027; decision record 0001 on 9 March 2027, appended on 24 September 2027"
+    value: "low-level design 1.0.0 on 12 June 2026 and 1.1.0 on 4 September 2026; reference architecture 1.0.0 on 26 January 2027, 1.1.0 on 28 September 2027 and 1.2.0 on 29 February 2028; decision record 0001 on 9 March 2027, appended on 24 September 2027"
     used_in: [lld, reference-arch, adr]
     why: "The handbook gives the content of the designs, not when the documents were issued."
     status: proposed

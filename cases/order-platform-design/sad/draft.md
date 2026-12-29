@@ -28,7 +28,7 @@ document_control:
     - version: "1.1.0"
       date: "2026-10-20"
       author: "Cloud and network architect, order platform"
-      changes: "Conditions met: sign-in from both regions, staging recovery rehearsal, owners for every task; non-routed pod ranges after the August load test; quotas of the second region"
+      changes: "Conditions met or scheduled: sign-in from both regions, a staging recovery rehearsal before the move and the first regional failover test planned for February 2027, owners for every task; non-routed pod ranges after the August load test; quotas of the second region"
 ---
 
 # Introduction and Goals {#sec-introduction_and_goals}
@@ -147,7 +147,7 @@ relations:
 | Partner and mobile APIs | HTTPS through the edge provider to the platform's gateway | API calls |
 | Payment provider | HTTPS from the checkout services to the internet through a NAT gateway | Payment sessions and results; callbacks come back through the public entry |
 | Integration platform | Private connectivity through the transit hub | Order and stock events |
-| Warehouse systems in colocation | Interconnects to the transit hub, then the spoke | Fulfilment calls |
+| Warehouse systems in the data centre | The data centre's interconnect to the transit hub, then the spoke | Fulfilment calls |
 | Operations | Pipelines and the operator role; no direct access from laptops | Deployments, elevated incident access |
 
 : Technical context {#tbl-technical-context}
@@ -164,7 +164,7 @@ relations:
 
 : Solution strategy {#tbl-strategy}
 
-The platform uses four service models. Order services run on managed Kubernetes, the database is a managed relational service, notifications are serverless functions, and payment is a SaaS provider [@opd-handbook-3-1]. One reporting component stays on two virtual machines until year 2, because its library is licensed per server [@opd-assumptions].
+The platform uses four service models. Order services run on managed Kubernetes, the database is a managed relational service, notifications are serverless functions, and payment is a SaaS provider [@opd-handbook-3-1]. Some components stay on virtual machines. Product search runs on a self-run cluster of 12 virtual machines [@opd-handbook-3-6]. Two virtual machines generate invoice documents with a library licensed per server, and two run the carriers' file transfer server, a recorded exception to private-by-default; both are retired in a later year [@opd-handbook-23-6]. The batch scheduler runs on one virtual machine [@opd-handbook-15-6].
 
 | Alternative | Why it was not chosen |
 | :--- | :--- |
@@ -179,38 +179,40 @@ The platform uses four service models. Order services run on managed Kubernetes,
 
 ## Whitebox Overall System (Level 1) {#sec-building_blocks_level_1}
 
-@fig-containers shows the containers and their owners. Customer identity and the payment provider are outside the platform and appear in the context view.
+@fig-containers shows the containers and their owners. The edge provider, customer identity and the payment provider are outside the platform and appear in the context view.
 
 ```diagram
 type: c4-container
 id: fig-containers
 title: "Order platform"
 orientation: landscape
-alt: "The edge provider sends requests to the regional load balancer, which routes web shop and API traffic to the order services on the managed Kubernetes cluster. The order services read and write the order database through a database proxy, keep sessions in the cache, query the search service and publish order events to the message service. Notification functions consume order events and send emails. A reporting component on two virtual machines reads the database replica."
+alt: "The regional load balancer, behind the edge provider, routes web shop and API traffic to the order services on the managed Kubernetes cluster. The order services read and write the order database through a database proxy, keep sessions in the cache, query the self-run search cluster and publish order events to the event streaming service. Notification functions consume order events and send emails. Invoice generation runs on two virtual machines and the carriers' file transfer server on two more; the batch scheduler runs nightly jobs against the database from one."
 relation_labels: technology
 elements:
-  - {id: edge, kind: system, external: true, label: "Edge provider", description: "Delivery, web protection", at: [0, 0]}
   - {id: lb, kind: container, label: "Regional load balancer", technology: "Managed layer 7", description: "Three zones", at: [0, 1]}
   - {id: services, kind: container, label: "Order services", technology: "Managed Kubernetes", description: "Web shop, checkout, accounts, APIs", at: [0, 2]}
   - {id: proxy, kind: container, label: "Database proxy", technology: "Managed proxy", description: "Pools connections", at: [0, 3]}
   - {id: db, kind: database, label: "Order database", technology: "Managed PostgreSQL", description: "Orders, accounts", at: [1, 3]}
   - {id: cache, kind: database, label: "Session cache", technology: "Managed cache", description: "Sessions, baskets", at: [1, 2]}
-  - {id: queue, kind: queue, label: "Message service", technology: "Managed messaging", description: "Order events", at: [2, 2]}
+  - {id: queue, kind: queue, label: "Event streaming", technology: "Managed streaming (Kafka protocol)", description: "Order events", at: [2, 2]}
   - {id: notify, kind: container, label: "Notifications", technology: "Functions", description: "Order emails", at: [2, 1]}
-  - {id: search, kind: database, label: "Search", technology: "Search service", description: "Product search", at: [1, 1]}
-  - {id: reports, kind: container, label: "Reporting", technology: "Two virtual machines", description: "Until year 2", at: [2, 3]}
+  - {id: search, kind: database, label: "Search", technology: "12 virtual machines", description: "Self-run cluster", at: [1, 1]}
+  - {id: invoices, kind: container, label: "Invoice generation", technology: "Two virtual machines", description: "Licensed per server", at: [2, 3]}
+  - {id: transfer, kind: container, label: "Carrier file transfer", technology: "Two virtual machines", description: "Recorded exception", at: [1, 0]}
+  - {id: batch, kind: container, label: "Batch scheduler", technology: "One virtual machine", description: "Nightly order jobs", at: [2, 0]}
 boundaries:
-  - {id: platform, label: "Order platform", contains: [lb, services, proxy, db, cache, queue, notify, search, reports]}
+  - {id: platform, label: "Order platform", contains: [lb, services, proxy, db, cache, queue, notify, search, invoices, transfer, batch]}
 relations:
-  - {from: edge, to: lb, label: "Requests", technology: "HTTPS"}
   - {from: lb, to: services, label: "Routes", technology: "HTTPS"}
   - {from: services, to: proxy, label: "Queries", technology: "SQL"}
   - {from: proxy, to: db, label: "Pooled", technology: "TLS"}
   - {from: services, to: cache, label: "Sessions", technology: "TLS"}
   - {from: services, to: search, label: "Queries", technology: "HTTPS"}
-  - {from: services, to: queue, label: "Events", technology: "AMQP"}
+  - {from: services, to: queue, label: "Events", technology: "Kafka protocol"}
   - {from: queue, to: notify, label: "Triggers", technology: "Events"}
-  - {from: reports, to: db, label: "Reads replica", technology: "SQL"}
+  - {from: invoices, to: db, label: "Reads replica", technology: "SQL"}
+  - {from: batch, to: db, label: "Nightly jobs", technology: "SQL"}
+  - {from: services, to: transfer, label: "Manifests", technology: "SFTP"}
 ```
 
 | Building block | Responsibility | Owner |
@@ -220,14 +222,16 @@ relations:
 | Database proxy | Pools connections so the database stays under its connection limit at peak; layer 4, TLS to the database | Platform team |
 | Order database | Orders, accounts and baskets saved at checkout; standby in another zone; read replica in the region; replica in the second region | Data architect, order platform |
 | Session cache | Sessions and live baskets | Checkout team |
-| Search | Product search index, rebuilt from the catalogue | Catalogue team |
-| Message service | Order events for notifications and the integration platform | Order team |
+| Search | Product search index on a self-run cluster of 12 virtual machines, rebuilt from the catalogue | Catalogue team |
+| Event streaming | Order events for notifications and the integration platform, on a managed streaming service with the Kafka protocol of the enterprise event backbone | Order team |
 | Notifications | Order confirmation and dispatch emails, about 120,000 messages a day | Order team |
-| Reporting | Order reports from the replica; licensed per server | Order team |
+| Invoice generation | Invoice documents from the replica; two virtual machines, library licensed per server | Order team |
+| Carrier file transfer | Nightly shipping manifests for carriers; two virtual machines, a recorded exception to private-by-default | Order team |
+| Batch scheduler | Nightly order jobs | Order team; one virtual machine (single zone, accepted until year 2) |
 
 : Building blocks {#tbl-blocks}
 
-The database proxies work at layer 4 and keep TLS to the database [@opd-handbook-12-1] [@opd-handbook-17-3]. A read replica in the region feeds order search and reporting, which keeps about 60 % of reads off the primary [@opd-handbook-7-4].
+The database proxies work at layer 4 and keep TLS to the database [@opd-handbook-12-1] [@opd-handbook-17-3]. A read replica in the region feeds order search, invoices and reports, which keeps about 60 % of reads off the primary [@opd-handbook-7-4].
 
 # Runtime View {#sec-runtime_view}
 
@@ -292,7 +296,7 @@ The services run in all three zones and two zones carry the December peak, so th
 5. Operators change the public DNS records for the web shop and the APIs to the second region's load balancer.
 6. Checks confirm checkout, accounts and APIs from outside, then the incident commander declares the platform running.
 
-The runbook has manual steps: the promotion command, the scaling, the DNS change and the checks. The first full regional failover test is planned for February 2027, after the peak, and the steps that can be automated will be decided from it [@opd-assumptions].
+The runbook has manual steps: the promotion command, the start of the order services against the promoted replica, the DNS change and the checks. The first full regional failover test is planned for February 2027, after the peak; the design authority asked for it within six months of go-live. The steps that can be automated will be decided from it [@opd-assumptions].
 
 ## Failure behaviour {#sec-runtime_failures}
 
@@ -301,7 +305,7 @@ The runbook has manual steps: the promotion command, the scaling, the DNS change
 | One service pod fails | Restarted by the cluster; other pods in three zones keep serving |
 | Database failover in the region | 2 to 4 minutes of failed writes; the proxy reconnects |
 | Payment provider slow | Checkout waits up to its budget, then shows a retry page; the order stays unpaid |
-| Message service unavailable | Order writes continue; events wait in the outbox and are published when it returns |
+| Event streaming unavailable | Order writes continue; events wait in the outbox and are published when it returns |
 | Search unavailable | Product pages work from the catalogue; search results show a message |
 | Region lost | Warm standby in the second region, as in @sec-runtime_region |
 
@@ -318,14 +322,14 @@ type: deployment
 id: fig-deployment
 title: "Order platform in two EU regions"
 orientation: landscape
-alt: "In the primary region, the regional load balancer routes to the order services on the production cluster in three zones, which use the order database, its standby in another zone and the session cache. A NAT gateway carries calls to the payment provider. In the second region, a warm standby cluster and the database replica wait; the replica is fed from the primary database. The transit hub in each region connects the platform to colocation and the integration platform."
+alt: "In the primary region, the regional load balancer routes to the order services on the production cluster in three zones, which use the order database, its standby in another zone and the session cache. A NAT gateway carries calls to the payment provider. In the second region, a warm standby cluster and the database replica wait; the replica is fed from the primary database. The transit hub in each region connects the platform to the data centre and the integration platform."
 relation_labels: technology
 elements:
   - {id: lb1, kind: container, label: "Load balancer", technology: "Layer 7", description: "Three zones", at: [0, 0]}
   - {id: svc1, kind: container, label: "Order services", technology: "Production cluster", description: "Three zones", at: [0, 1]}
   - {id: db1, kind: database, label: "Order database", technology: "Managed PostgreSQL", description: "Standby in other zone", at: [0, 2]}
   - {id: nat, kind: container, label: "NAT gateway", technology: "Managed NAT", description: "Payment egress", at: [1, 1]}
-  - {id: hub1, kind: container, label: "Transit hub", technology: "Landing zone", description: "Colocation, integration", at: [1, 0]}
+  - {id: hub1, kind: container, label: "Transit hub", technology: "Landing zone", description: "Data centre, integration", at: [1, 0]}
   - {id: svc2, kind: container, label: "Standby services", technology: "Production cluster", description: "Warm standby", at: [0, 3]}
   - {id: db2, kind: database, label: "Database replica", technology: "Managed PostgreSQL", description: "Asynchronous", at: [1, 3]}
   - {id: pay, kind: system, external: true, label: "Payment provider", description: "Internet", at: [2, 1]}
@@ -349,14 +353,14 @@ The platform has four accounts: production, staging, development and shared tool
 | :--- | :--- | :--- |
 | Entry | /26 | Regional load balancer, gateways and NAT gateway |
 | Nodes | /23 | Cluster nodes |
-| Data | /26 | Private endpoints of the database, cache and search |
+| Data | /26 | Private endpoints of the database and cache; the search cluster's virtual machines |
 | Pods | Non-routed /16 per cluster | Pod addresses, not advertised outside the cluster |
 
 : Subnets of the production spoke in each region [@opd-handbook-10-6] {#tbl-subnets}
 
 The first design gave pods routable addresses from the node subnets. In the peak load test of 18 August 2026 the cluster stopped adding pods at about 75 % of the planned Black Friday capacity, because those addresses ran out. The cluster was rebuilt with a non-routed pod range, and the next test passed with room for twice the planned peak; the platform now uses about 1,400 of the 4,096 routable addresses in each region [@opd-handbook-10-6] [@opd-assumptions]. The network case of this site describes the address plan in full.
 
-The database replica in the second region is fed over the peering between the two transit hubs [@opd-handbook-10-2]. Warehouse systems in colocation reach the platform through the interconnects and the hub [@opd-handbook-11-5].
+The database replica in the second region is fed over the peering between the two transit hubs [@opd-handbook-10-2]. Warehouse systems in the data centre reach the platform through its single 1 Gbit/s interconnect and the hub; the strategy moves the network hub to two colocation sites, each with two 10 Gbit/s interconnects, by the end of 2027 [@opd-handbook-10-6] [@opd-handbook-11-5].
 
 # Cross-cutting Concepts {#sec-cross_cutting_concepts}
 
@@ -366,7 +370,7 @@ Every service uses a workload identity for every cloud service it calls; no serv
 
 ## Private by default {#sec-concept_private}
 
-The database, cache, storage and search have public access turned off by the landing zone's guardrails and are reached through private endpoints in the data subnets. Public entry is only through the edge provider and the API gateway behind it [@opd-handbook-19-3].
+The database, cache and storage have public access turned off by the landing zone's guardrails and are reached through private endpoints in the data subnets. The search cluster's virtual machines sit in the data subnets with no public addresses. Public entry is only through the edge provider and the API gateway behind it [@opd-handbook-19-3]. The carriers' file transfer server is the one recorded exception: carriers connect to it from the internet [@opd-handbook-23-6].
 
 ## Shared responsibility {#sec-concept_responsibility}
 
@@ -392,7 +396,7 @@ The design holds 31 decision records [@opd-handbook-1-4]. Two were escalated to 
 
 | Other records the design authority read | Decision |
 | :--- | :--- |
-| Message service | A managed message service available in both regions, after the first draft's choice proved missing in the second [@opd-handbook-3-2] |
+| Event streaming | A managed streaming service with the Kafka protocol, available in both regions, after the first draft's message service proved missing in the second [@opd-handbook-3-2] |
 | Pod addresses | Non-routed pod range per cluster; inbound traffic only through the load balancers [@opd-handbook-10-6] |
 | Payment card scope | Hosted payment page; no card data in the platform's accounts [@opd-handbook-2-4] |
 | Notifications | Serverless functions for about 120,000 messages a day, at a few euros a day [@opd-handbook-5-3] |
@@ -423,9 +427,11 @@ The 14 targets of the requirements page each have a test: three run before every
 | Risk or debt | Owner | Treatment |
 | :--- | :--- | :--- |
 | The regional failover runbook has manual steps, and no full failover has run in production | Cloud and network architect | First full test in February 2027; automation of the steps it shows to be slow |
-| Go-live three weeks before Black Friday leaves little time for a second peak test | Head of digital commerce | Peak load test at planned capacity on 26 October; change freeze for the platform's infrastructure from 16 November |
+| The move ends three weeks before Black Friday, which leaves little time for a second peak test | Head of digital commerce | Peak load test at planned capacity on 26 October; change freeze for the platform's infrastructure from 16 November |
 | The standby cluster in the second region is kept at full production size | Platform team lead | Reviewed after the first peak, with the cost per order |
-| The reporting component runs on two virtual machines licensed per server | Order team | Replaced by a container with another library in year 2 |
+| Four virtual machines remain: invoice generation, licensed per server, and the carriers' file transfer server, an exception to private-by-default | Order team | Retired in a later year, after a replacement for each is chosen |
+| The batch scheduler runs on one virtual machine in one zone | Order team | Accepted until year 2 |
+| Product search runs on a self-run cluster of 12 virtual machines | Catalogue team | Managed options reviewed in year 2 |
 | Second-region quotas below the primary's peak | Platform team lead | Four quotas raised before the first failover test; quota review before each peak |
 
 : Risks and technical debt {#tbl-risks}
