@@ -1,0 +1,8 @@
+id,attribute,refinement,scenario,importance,difficulty
+UT-01,Reliability,Loss of one zone,A zone of the primary region fails at peak; checkout and payment continue in the other two zones within 5 minutes,H,H
+UT-02,Reliability,Loss of the region,The primary region fails; ordering runs in the second region within 4 hours of the decision without manual configuration steps,H,H
+UT-03,Security,Least privilege,A compromised service can change only the tables it owns,H,M
+UT-04,Performance efficiency,Checkout at peak,Checkout stays below 800 ms at the 95th percentile at the December peak hour,H,M
+UT-05,Performance efficiency,Cost of recovery capacity,The recovery capacity costs no more than the recovery targets need,M,M
+UT-06,Maintainability,Operability,The on-call engineer finds the runbook and the current deployment from the alert,M,L
+UT-07,Performance efficiency,Carbon,Batch work runs when the grid's carbon intensity is low,L,L

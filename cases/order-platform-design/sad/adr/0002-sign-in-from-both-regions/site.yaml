@@ -1,0 +1,4 @@
+summary: "The resilience view showed customer sign-in running in the primary region only; the design authority made a second-region deployment a condition of go-live."
+section: "1.6, 15.3"
+shows:
+  - "A dependency found in a view before go-live, and a condition with its follow-up appended"

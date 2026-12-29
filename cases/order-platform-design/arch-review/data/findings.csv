@@ -1,0 +1,25 @@
+id,title,severity,quality_attribute,status,owner,due,recommendation,scenario
+AR-01,Payment provider callback endpoint in one zone,high,Reliability,closed,Checkout team lead,2027-07-16,Spread the callback endpoint's backends over three zones and add zone spread of every endpoint as a fitness function,UT-01
+AR-02,Zone test in staging covers 14 of the 22 dependencies of checkout,high,Reliability,mitigated,Cloud and network architect,2027-10-15,Run a zone isolation game day each quarter that removes network paths and managed service nodes as well as cluster nodes,UT-01
+AR-03,Batch scheduler on one virtual machine,medium,Reliability,closed,Order team,2027-07-30,Move the scheduler to the managed service already chosen after the zone incident,UT-01
+AR-04,Two second-region quotas below the primary's peak after growth,medium,Reliability,closed,Platform team lead,2027-08-31,Review the 23 listed limits in both regions six weeks before each peak,UT-02
+AR-05,Load balancer health checks test a static page only,low,Reliability,open,Platform team lead,2027-11-30,Check the checkout path's own dependencies in a deep health check used for regional health,UT-02
+AR-06,Certificates of the second region tracked apart from the primary's,medium,Reliability,closed,Platform team lead,2027-07-16,One certificate inventory with expiry alerts for both regions,UT-02
+AR-07,Two workload roles with write access to all order tables,high,Security,closed,Order team,2027-07-16,Scope each workload role to the tables its service owns and check role scope per table in the pipeline,UT-03
+AR-08,Break-glass accounts last tested nine months ago,medium,Security,closed,Security architecture,2027-07-30,Test break-glass access every quarter with an alert on use,UT-03
+AR-09,Container images admitted without signature checks,medium,Security,accepted,Platform team lead,2028-06-30,Sign released images and admit only signed images in production clusters,UT-03
+AR-10,Operator elevation lasts eight hours,low,Security,closed,Platform team lead,2027-07-30,Limit elevation to two hours with renewal,UT-03
+AR-11,Recovery cluster sized at full production capacity all year,medium,Performance efficiency,closed,Platform team lead,2027-07-30,Run the standby at a third of the primary's nodes and scale it on failover,UT-05
+AR-12,Data transfer is the third-largest cost with no flow attributed,medium,Performance efficiency,open,Cloud and network architect,2027-12-17,Add volumes and charges to the main flows of the network view and change the largest ones,UT-05
+AR-13,Development and staging run at night and at weekends,low,Performance efficiency,closed,Platform team lead,2027-08-31,Scale non-production node pools to zero outside working hours,UT-05
+AR-14,No commitment covers the database's steady use,low,Performance efficiency,open,Finance partner,2028-02-28,Buy a commitment for the database's measured base load at the next renewal,UT-05
+AR-15,Log volume grew 70 % in six months,low,Performance efficiency,open,Platform team lead,2027-12-17,Set retention and sampling per log class,UT-05
+AR-16,Database queries per checkout grew from 6 to 11,medium,Performance efficiency,accepted,Order team,2028-03-31,Reduce queries per checkout to the budget's 6 in next year's plan,UT-04
+AR-17,Catalogue origin never tested with a cold cache,low,Performance efficiency,open,Catalogue team,2027-11-15,Load test the origin with the cache emptied before the peak,UT-04
+AR-18,Node scale-up takes about seven minutes,low,Performance efficiency,accepted,Platform team lead,2027-11-15,Scale in advance for planned peaks; keep reactive scaling for the rest,UT-04
+AR-19,Failover runbook steps not automated,high,Maintainability,mitigated,Cloud and network architect,2027-08-31,Automate promotion; scaling and traffic steps and check them with a fitness function,UT-02
+AR-20,Runbooks not linked from the alerts that need them,medium,Maintainability,closed,Platform team lead,2027-09-30,Link each alert to its runbook and owner,UT-06
+AR-21,Deployment view drawn by hand differs from the accounts in three places,medium,Maintainability,open,Cloud and network architect,2027-12-17,Generate the deployment view from infrastructure code each week and compare it with the inventory,UT-06
+AR-22,No capacity status in the weekend on-call handover,low,Maintainability,closed,Platform team lead,2027-07-30,Add quota and capacity status to the Friday handover,UT-06
+AR-23,Batch reports run at peak grid intensity hours,medium,Performance efficiency,closed,Order team,2027-09-30,Schedule batch reports in low-intensity hours,UT-07
+AR-24,Carbon per order not reported,low,Performance efficiency,closed,Cloud and network architect,2027-09-30,Report carbon per order beside cost per order from provider reports,UT-07

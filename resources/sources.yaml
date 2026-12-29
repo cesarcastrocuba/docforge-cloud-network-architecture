@@ -1,0 +1,212 @@
+# Sources the example documents cite with [@id]. One registry for the repository,
+# with ids prefixed by case.
+sources:
+  - id: opd-handbook-1-1
+    title: "Cloud and Network Architecture Handbook, Section 1.1: What This Architect Decides"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch01-cloud-and-network-architecture-foundations.qmd"
+  - id: opd-handbook-1-2
+    title: "Cloud and Network Architecture Handbook, Section 1.2: Views of Infrastructure Architecture"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch01-cloud-and-network-architecture-foundations.qmd"
+  - id: opd-handbook-1-3
+    title: "Cloud and Network Architecture Handbook, Section 1.3: Building on the Landing Zone"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch01-cloud-and-network-architecture-foundations.qmd"
+  - id: opd-handbook-1-4
+    title: "Cloud and Network Architecture Handbook, Section 1.4: Decisions and Their Records"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch01-cloud-and-network-architecture-foundations.qmd"
+  - id: opd-handbook-1-5
+    title: "Cloud and Network Architecture Handbook, Section 1.5: The Architect's Working Method"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch01-cloud-and-network-architecture-foundations.qmd"
+  - id: opd-handbook-1-6
+    title: "Cloud and Network Architecture Handbook, Section 1.6: Worked Example — The Infrastructure Design of the New Order Platform"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch01-cloud-and-network-architecture-foundations.qmd"
+  - id: opd-handbook-2-1
+    title: "Cloud and Network Architecture Handbook, Section 2.1: Quality Attributes of Infrastructure"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch02-infrastructure-requirements.qmd"
+  - id: opd-handbook-2-2
+    title: "Cloud and Network Architecture Handbook, Section 2.2: Capacity and Growth"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch02-infrastructure-requirements.qmd"
+  - id: opd-handbook-2-3
+    title: "Cloud and Network Architecture Handbook, Section 2.3: Latency Budgets"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch02-infrastructure-requirements.qmd"
+  - id: opd-handbook-2-4
+    title: "Cloud and Network Architecture Handbook, Section 2.4: Compliance and Residency Requirements"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch02-infrastructure-requirements.qmd"
+  - id: opd-handbook-2-5
+    title: "Cloud and Network Architecture Handbook, Section 2.5: Turning Requirements into Tests"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch02-infrastructure-requirements.qmd"
+  - id: opd-handbook-3-1
+    title: "Cloud and Network Architecture Handbook, Section 3.1: IaaS, PaaS, Serverless and SaaS"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch03-cloud-service-models-and-building-blocks.qmd"
+  - id: opd-handbook-3-2
+    title: "Cloud and Network Architecture Handbook, Section 3.2: Regions, Zones and Edge Locations"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch03-cloud-service-models-and-building-blocks.qmd"
+  - id: opd-handbook-3-3
+    title: "Cloud and Network Architecture Handbook, Section 3.3: Managed Services and Shared Responsibility"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch03-cloud-service-models-and-building-blocks.qmd"
+  - id: opd-handbook-3-4
+    title: "Cloud and Network Architecture Handbook, Section 3.4: Service Limits and Quotas"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch03-cloud-service-models-and-building-blocks.qmd"
+  - id: opd-handbook-4-6
+    title: "Cloud and Network Architecture Handbook, Section 4.6: Worked Example — Reviewing the Checkout Platform"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch04-reference-architectures-and-well-architected-reviews.qmd"
+  - id: opd-handbook-5-3
+    title: "Cloud and Network Architecture Handbook, Section 5.3: Serverless Functions"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch05-choosing-compute.qmd"
+  - id: opd-handbook-7-4
+    title: "Cloud and Network Architecture Handbook, Section 7.4: Placing Data near Compute"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch07-storage-and-stateful-workloads.qmd"
+  - id: opd-handbook-7-5
+    title: "Cloud and Network Architecture Handbook, Section 7.5: State during Failover"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch07-storage-and-stateful-workloads.qmd"
+  - id: opd-handbook-10-2
+    title: "Cloud and Network Architecture Handbook, Section 10.2: Hub and Spoke and Shared Network Services"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch10-virtual-and-data-centre-network-design.qmd"
+  - id: opd-handbook-10-3
+    title: "Cloud and Network Architecture Handbook, Section 10.3: Using the Landing Zone Network"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch10-virtual-and-data-centre-network-design.qmd"
+  - id: opd-handbook-10-6
+    title: "Cloud and Network Architecture Handbook, Section 10.6: Worked Example — A Network for the Order Platform in Two Regions"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch10-virtual-and-data-centre-network-design.qmd"
+  - id: opd-handbook-11-5
+    title: "Cloud and Network Architecture Handbook, Section 11.5: Dedicated Links in Solution Designs"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch11-connectivity-patterns.qmd"
+  - id: opd-handbook-12-1
+    title: "Cloud and Network Architecture Handbook, Section 12.1: Layer 4 and Layer 7 Load Balancing"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch12-load-balancing.qmd"
+  - id: opd-handbook-15-2
+    title: "Cloud and Network Architecture Handbook, Section 15.2: Redundancy Patterns"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch15-availability-and-multi-zone.qmd"
+  - id: opd-handbook-15-3
+    title: "Cloud and Network Architecture Handbook, Section 15.3: Hidden Dependencies"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch15-availability-and-multi-zone.qmd"
+  - id: opd-handbook-16-1
+    title: "Cloud and Network Architecture Handbook, Section 16.1: Recovery Objectives in Design"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch16-disaster-recovery-and-multi-region.qmd"
+  - id: opd-handbook-16-2
+    title: "Cloud and Network Architecture Handbook, Section 16.2: Recovery Topologies"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch16-disaster-recovery-and-multi-region.qmd"
+  - id: opd-handbook-16-4
+    title: "Cloud and Network Architecture Handbook, Section 16.4: Data Replication across Regions"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch16-disaster-recovery-and-multi-region.qmd"
+  - id: opd-handbook-16-5
+    title: "Cloud and Network Architecture Handbook, Section 16.5: Testing Recovery"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch16-disaster-recovery-and-multi-region.qmd"
+  - id: opd-handbook-17-3
+    title: "Cloud and Network Architecture Handbook, Section 17.3: Network Latency and Throughput"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch17-performance-capacity-and-observability.qmd"
+  - id: opd-handbook-17-4
+    title: "Cloud and Network Architecture Handbook, Section 17.4: What to Measure in Infrastructure"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch17-performance-capacity-and-observability.qmd"
+  - id: opd-handbook-19-1
+    title: "Cloud and Network Architecture Handbook, Section 19.1: Identities of People and Workloads"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch19-identity-access-and-security.qmd"
+  - id: opd-handbook-19-2
+    title: "Cloud and Network Architecture Handbook, Section 19.2: Roles and Least Privilege in Solutions"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch19-identity-access-and-security.qmd"
+  - id: opd-handbook-19-3
+    title: "Cloud and Network Architecture Handbook, Section 19.3: Private by Default"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch19-identity-access-and-security.qmd"
+  - id: opd-handbook-22-1
+    title: "Cloud and Network Architecture Handbook, Section 22.1: Views and Diagrams for Infrastructure"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch22-documenting-infrastructure.qmd"
+  - id: opd-assumptions
+    title: "The infrastructure design of the new order platform, and a sign-in that lived in one region: illustrative assumptions (cases/order-platform-design/assumptions.yaml)"
+    publisher: "DocForge cloud and network architecture examples"
+    date: "2026-12-29"
+  - id: opd-handbook-12-6
+    title: "Cloud and Network Architecture Handbook, Section 12.6: Worked Example — Shifting Checkout Traffic between Regions"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch12-load-balancing.qmd"
+  - id: opd-handbook-16-6
+    title: "Cloud and Network Architecture Handbook, Section 16.6: Worked Example — Rebuilding Accounts and Clusters after an Attack"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch16-disaster-recovery-and-multi-region.qmd"
+  - id: opd-handbook-4-2
+    title: "Cloud and Network Architecture Handbook, Section 4.2: The Well-Architected Frameworks"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch04-reference-architectures-and-well-architected-reviews.qmd"
+  - id: opd-handbook-4-3
+    title: "Cloud and Network Architecture Handbook, Section 4.3: Running a Well-Architected Review"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch04-reference-architectures-and-well-architected-reviews.qmd"
+  - id: opd-handbook-12-2
+    title: "Cloud and Network Architecture Handbook, Section 12.2: Global Load Balancing and Failover"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch12-load-balancing.qmd"

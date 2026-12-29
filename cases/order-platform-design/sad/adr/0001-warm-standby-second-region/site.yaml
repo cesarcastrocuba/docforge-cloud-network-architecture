@@ -1,0 +1,4 @@
+summary: "Backup and restore cannot meet a 4-hour tolerance and active-active writes would slow every order: the second region holds a database replica and scaled-down services."
+section: "16.2, 16.4, 1.6"
+shows:
+  - "A recovery topology chosen against the tolerance and the cost of waiting capacity"
