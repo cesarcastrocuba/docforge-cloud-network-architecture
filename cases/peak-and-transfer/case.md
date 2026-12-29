@@ -27,7 +27,7 @@ transfer *(handbook 18.1)*.
   41,000 a month in transfer and processing charges, the third-largest cost of the order platform,
   and nobody can say which flows cause it *(handbook 18.6)*.
 - **A peak that grows.** For year 3 marketing expects 10 % more orders than the year before, about
-  210,000 on Black Friday, with a peak hour about 4.5 times the yearly average *(handbook 17.6)*.
+  210,000 on Black Friday, with a peak hour about 12 times the yearly average hour *(handbook 17.6)*.
 - **A latency promise.** Checkout must stay below 800 ms at the 95th percentile through the peak
   *(handbook 17.6)*.
 - **A December that went wrong.** The year 2 December exposed a database query regression
@@ -129,7 +129,9 @@ lists them.
 - **Twenty-five minutes.** At 09:40 on Black Friday 2028 the NAT port alert fired at 85 %, and about
   2 % of payment attempts failed for 25 minutes: the payment adapter opened a new connection for each
   call, and the load test had stubbed the provider *(handbook 17.6; date assumed)*.
-- **620 ms.** Checkout stayed at 620 ms at the 95th percentile through the peak *(handbook 17.6)*.
+- **620 ms.** Checkout stayed at 620 ms at the 95th percentile on Black Friday *(handbook 17.6)*. The
+  next day a regional outage moved checkout to the second region (the enterprise cloud strategy
+  cases).
 
 ## Provenance
 

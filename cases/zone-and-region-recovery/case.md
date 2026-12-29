@@ -16,7 +16,7 @@ Handbook* named in brackets; figures marked *(assumed)* are illustrative and lis
 ## 1. Enterprise and background
 
 Quillmere Retail Group's order platform is tier 1: three zones in the primary EU region and recovery
-in the second EU region within four hours *(handbook 15.1)*. It has run since November 2026. Its first
+in the second EU region within four hours *(handbook 15.1)*. It took over online orders in September and October 2026 *(handbook 1.6)*. Its first
 regional failover test, in February 2027, took 5 hours 40 minutes; the test of August 2027 took 1 hour
 50 minutes from the decision *(handbook 16.5; dates assumed)*. The retailer's recovery vault runs in a
 separate cloud organization, with immutable copies kept for 35 days, and production credentials have

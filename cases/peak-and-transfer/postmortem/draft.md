@@ -35,7 +35,7 @@ document_control:
 
 At 09:40 on Black Friday, Friday 24 November 2028, the NAT port alert fired at 85 %, and payment calls began timing out. About 2 % of payment attempts failed for 25 minutes [@pt-handbook-17-6] [@pt-assumptions]. The payment adapter opened a new connection for each call, and every connection to the payment provider used a port on the NAT gateway of its zone. The load test had stubbed the provider, so egress was never tested [@pt-handbook-17-6].
 
-Operators added two NAT addresses per zone, and the errors stopped. The payment adapter gained a connection pool the following week. Checkout stayed at 620 ms at the 95th percentile through the peak [@pt-handbook-17-6].
+Operators added two NAT addresses per zone, and the errors stopped. The payment adapter gained a connection pool the following week. Checkout stayed at 620 ms at the 95th percentile on Black Friday [@pt-handbook-17-6].
 
 <!-- postmortem-metrics -->
 
@@ -51,7 +51,7 @@ This review names roles and never people. The regional outage of the next day, S
 | :--- | :--- |
 | Payment attempts failed | About 2 % from 09:40 to 10:05, about 1,900 attempts [@pt-handbook-17-6] [@pt-assumptions] |
 | Recovered | About 1,500 succeeded on a retry within the hour [@pt-assumptions] |
-| Checkout latency | 620 ms at the 95th percentile through the peak, against 800 ms [@pt-handbook-17-6] |
+| Checkout latency | 620 ms at the 95th percentile on Black Friday, against 800 ms [@pt-handbook-17-6] |
 | Orders on the day | About 212,000, against about 210,000 planned [@pt-handbook-17-6] [@pt-assumptions] |
 
 : Impact {#tbl-impact}
@@ -117,7 +117,7 @@ messages:
 
 # Trigger {#sec-trigger}
 
-The payment rate of Black Friday's busiest hour, about 4.5 times the yearly average, which raised the ports in use on the payment egress path above 85 % at 09:40 [@pt-handbook-17-6] [@pt-assumptions].
+The payment rate of Black Friday's busiest hour, about 12 times the yearly average hour, which raised the ports in use on the payment egress path above 85 % at 09:40 [@pt-handbook-17-6] [@pt-assumptions].
 
 # Resolution {#sec-resolution}
 

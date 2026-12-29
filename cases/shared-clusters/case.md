@@ -36,7 +36,7 @@ with a warm standby in the second EU region *(handbook 1.6)*.
 
 | Area | Mid-2026 |
 | --- | --- |
-| Compute in the cloud | About 450 instances in 31 accounts, mostly virtual machines built by hand *(enterprise cloud strategy cases; assumed for this site)* |
+| Compute in the cloud | About 450 instances in 42 accounts, mostly virtual machines; the 31 oldest accounts were built by hand *(enterprise cloud strategy cases; assumed for this site)* |
 | Kubernetes | The order platform's clusters being built in both EU regions; no shared platform *(handbook 1.6, 6.6)* |
 | Approved platforms | None written down; teams choose case by case *(assumed)* |
 | Licences | A merchandising database cluster on core-based licences *(handbook 5.1)* |

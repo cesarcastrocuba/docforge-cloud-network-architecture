@@ -48,7 +48,7 @@ entry, recovery, identity and cost.
 | Online order service | Virtual machines in the primary region; one region; recovery by rebuild from images *(handbook 1.6; recovery assumed)* |
 | Order data | In the ERP and the order management system until the September cutover *(assumed)* |
 | Landing zone | Accounts by environment, guardrails as code, transit hub per region *(handbook 1.3, 10.6)* |
-| Enterprise network | Two colocation hubs, each with two 10 Gbit/s interconnects to two provider locations *(handbook 11.5; A.4)* |
+| Enterprise network | The data centre holds the network hub, with a single 1 Gbit/s interconnect; two colocation hubs, each with two 10 Gbit/s interconnects to two provider locations, replace it by month 24 *(handbook 10.6, 11.5; A.4)* |
 | Customer identity | Customer identity service run by the digital team in the primary region *(handbook 1.6)* |
 | Architecture practice | No owner of infrastructure design per solution before year 1 *(handbook 1.1)* |
 
@@ -141,17 +141,19 @@ review's owners and dates are illustrative; `assumptions.yaml` lists them.
 - **Sign-in in one region.** The resilience view showed customer sign-in depended on an identity
   service in the primary region only; the design authority made a second-region deployment a
   condition of go-live *(handbook 1.6)*.
-- **Live in month 11.** The platform went live in November 2026; its first regional failover test, in
-  February 2027, took 5 hours 40 minutes against the 4-hour tolerance *(handbook 1.6; dates assumed)*.
+- **Live in months 9 to 11.** Order data moved on 26 and 27 September 2026, and the web shop,
+  checkout and APIs during October. The old service was switched off on 3 November 2026. The first
+  regional failover test, in February 2027, took 5 hours 40 minutes against the 4-hour tolerance
+  *(handbook 1.6; dates assumed)*.
 - **A medium finding.** The first-year review rated a growth in database queries per checkout, from 6
   to 11, as medium. In December 2027 the database step took 380 ms against its 150 ms budget, and
   checkout rose to 1.4 seconds *(handbook 4.6)*.
 
 ## Provenance
 
-The facts come from Sections 1.1, 1.3, 1.6, 2.1 to 2.6, 3.1 to 3.4, 4.6, 10.6, 16.2 and 19.3 and
-Appendix A of the *Cloud and Network Architecture Handbook*, with figures from Chapters 2, 3, 12 and
-16 of its reference scenario.
+The facts come from Sections 1.1, 1.3, 1.6, 2.1 to 2.6, 3.1 to 3.4, 3.6, 4.6, 10.6, 15.6, 16.2,
+19.3 and 23.6 and Appendix A of the *Cloud and Network Architecture Handbook*, with figures from
+Chapters 2, 3, 12 and 16 of its reference scenario.
 
 ## Related cases in the library
 

@@ -7,7 +7,7 @@ AR-05,Load balancer health checks test a static page only,low,Reliability,open,P
 AR-06,Certificates of the second region tracked apart from the primary's,medium,Reliability,closed,Platform team lead,2027-07-16,One certificate inventory with expiry alerts for both regions,UT-02
 AR-07,Two workload roles with write access to all order tables,high,Security,closed,Order team,2027-07-16,Scope each workload role to the tables its service owns and check role scope per table in the pipeline,UT-03
 AR-08,Break-glass accounts last tested nine months ago,medium,Security,closed,Security architecture,2027-07-30,Test break-glass access every quarter with an alert on use,UT-03
-AR-09,Container images admitted without signature checks,medium,Security,accepted,Platform team lead,2028-06-30,Sign released images and admit only signed images in production clusters,UT-03
+AR-09,Container images admitted without signature checks,medium,Security,open,Platform team lead,2027-11-30,Sign released images and admit only signed images in production clusters,UT-03
 AR-10,Operator elevation lasts eight hours,low,Security,closed,Platform team lead,2027-07-30,Limit elevation to two hours with renewal,UT-03
 AR-11,Recovery cluster sized at full production capacity all year,medium,Performance efficiency,closed,Platform team lead,2027-07-30,Run the standby at a third of the primary's nodes and scale it on failover,UT-05
 AR-12,Data transfer is the third-largest cost with no flow attributed,medium,Performance efficiency,open,Cloud and network architect,2027-12-17,Add volumes and charges to the main flows of the network view and change the largest ones,UT-05

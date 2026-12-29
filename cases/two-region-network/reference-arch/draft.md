@@ -1,20 +1,20 @@
 ---
 title: "Reference Architecture: Private Connectivity and Edge Delivery for Solutions"
 doc_type: reference-arch
-subtitle: "How a solution reaches private services, model providers and its customers, and the two lessons of year 2"
+subtitle: "How a solution reaches private services, model providers and its customers, and the lessons of a promotion and a fallback test"
 name: "Solution connectivity and edge delivery"
 domain: "technology"
-version: "1.1.0"
+version: "1.2.0"
 status: approved
 owner: "Network team lead"
 review_date: "2028-09-30"
 language: en
-date: "2027-09-28"
+date: "2028-02-29"
 diagram_style: classic
 data:
   building_blocks: "data/building_blocks.csv"
 document_control:
-  version: "1.1.0"
+  version: "1.2.0"
   status: "Approved"
   owner: "Network team lead"
   reviewers:
@@ -32,7 +32,11 @@ document_control:
     - version: "1.1.0"
       date: "2027-09-28"
       author: "Network team lead"
-      changes: "Private paths to model providers; private zones linked in both regions after the first model fallback test; lean cache key after the spring promotion"
+      changes: "Private paths to model providers; lean cache key after the spring promotion"
+    - version: "1.2.0"
+      date: "2028-02-29"
+      author: "Network team lead"
+      changes: "Model fallback route to the second region after the December quota event; private zones linked in both regions after the first model fallback test"
 ---
 
 # Purpose and Scope {#sec-purpose_and_scope}
@@ -45,7 +49,7 @@ It covers private service access, shared endpoints, DNS, protected public entry,
 
 # Problem and Context {#sec-problem_and_context}
 
-The landing zone gives each solution a spoke attached to a transit hub in each region [@trn-handbook-10-3]. What the solution builds inside differs from team to team unless it is written down, and the differences show only when a path is used for the first time: in a failover, or at a promotion. In year 2 the retailer's 42 accounts each connected to the regional transit hub, production and non-production used separate route tables, and central firewalls inspected traffic to colocation and the internet [@trn-handbook-10-2].
+The landing zone gives each solution a spoke attached to a transit hub in each region [@trn-handbook-10-3]. What the solution builds inside differs from team to team unless it is written down, and the differences show only when a path is used for the first time: in a failover, or at a promotion. In years 1 and 2 every account of the retailer connected to the regional transit hub. Production and non-production used separate route tables, and central firewalls inspected traffic to colocation and the internet [@trn-handbook-10-2].
 
 # Principles Applied {#sec-principles_applied}
 
@@ -102,7 +106,7 @@ Public names live in one public zone with steered records for the web shop and t
 
 : Private paths to model providers [@trn-handbook-11-6] {#tbl-models}
 
-The model gateway runs in the AI platform account in both EU regions; its fallback route points to the private endpoint in the second region [@trn-handbook-11-6].
+The model gateway runs in the AI platform account in both EU regions. Since the December quota event of year 2, its fallback route points to the private endpoint in the second region [@trn-handbook-11-6].
 
 ## Edge delivery {#sec-edge}
 
@@ -146,9 +150,9 @@ The web shop serves nine countries from one domain with country paths; the edge 
 
 # Quality Attributes {#sec-quality_attributes}
 
-| Attribute | Target | Result in year 2 |
+| Attribute | Target | Result |
 | :--- | :--- | :--- |
-| Model failover | Under a minute | Under a minute in the second fallback test [@trn-handbook-11-6] |
+| Model failover | Under a minute | Under a minute in the second fallback test, February 2028 [@trn-handbook-11-6] |
 | Image cache hit ratio | Above 90 % | 61 % at the spring promotion; 96 % after the change [@trn-handbook-13-6] |
 | Origin load | Image storage below its request limit at the peak | Origin requests about 90 % lower after the change [@trn-handbook-13-6] |
 | Public exposure | No data service with public access | Guardrail; no exception [@trn-handbook-11-2] |
@@ -171,7 +175,9 @@ The web shop serves nine countries from one domain with country paths; the edge 
 
 A solution conforms when its data services have public access off, every private zone it creates is linked in both regions, its origins accept only the edge provider's ranges and secret header, and its cache rules pass the cache key check.
 
-**What year 2 changed (version 1.1).** In the first fallback test of the model gateway, the gateway in the second region could not reach its models: the private zone of the model service was linked only to the first region's resolvers, so the name resolved to the public address, and every call failed [@trn-handbook-11-6]. The zone was linked in both regions; the second test switched model traffic to the second region in under a minute [@trn-handbook-11-6]. At the first spring promotion, marketing emails added tracking tags to image links, and the CDN rule included every query parameter in the cache key. Each email created new cache objects, the hit ratio fell to 61 % and image storage throttled [@trn-handbook-13-6]. The key was limited to path, size and format; the hit ratio rose to 96 % and origin requests fell by about 90 % [@trn-handbook-13-6]. A fitness function now warns when a rule adds parameters to the key [@trn-handbook-13-6].
+**What the spring promotion changed (version 1.1).** At the first spring promotion, marketing emails added tracking tags to image links, and the CDN rule included every query parameter in the cache key. Each email created new cache objects, the hit ratio fell to 61 % and image storage throttled [@trn-handbook-13-6]. The key was limited to path, size and format; the hit ratio rose to 96 % and origin requests fell by about 90 % [@trn-handbook-13-6]. A fitness function now warns when a rule adds parameters to the key [@trn-handbook-13-6].
+
+**What the first model fallback test changed (version 1.2).** The December quota event of year 2 added a fallback route to the same model in the second region. In its first test, in January 2028, the gateway in the second region could not reach its models. The private zone of the model service was linked only to the first region's resolvers. The name resolved to the public address, and every call failed [@trn-handbook-11-6]. The zone was linked in both regions; the second test switched model traffic to the second region in under a minute [@trn-handbook-11-6].
 
 # Governance {#sec-governance}
 
