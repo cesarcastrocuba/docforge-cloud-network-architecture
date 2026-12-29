@@ -135,3 +135,11 @@ and people of the incident are illustrative; `assumptions.yaml` lists them.
 
 The facts come from Sections 5.1 to 5.6 and 6.1 to 6.6 of the *Cloud and Network Architecture
 Handbook*, with the order platform from Section 1.6 and the store kit from Section 2.6.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Enterprise cloud strategy cases*: [Closing the primary data centre and leaving a virtualization contract](https://cesarcastrocuba.github.io/docforge-enterprise-cloud-strategy/site/datacentre-exit/index.html)
+- *Enterprise architecture cases*: [Retiring the ERP and leaving the data centre](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/site/erp-datacentre-exit/index.html)
+- *Secure software delivery cases*: [The delivery platform as tier 0](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/site/platform-tier-zero/index.html)

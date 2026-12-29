@@ -152,3 +152,12 @@ review's owners and dates are illustrative; `assumptions.yaml` lists them.
 The facts come from Sections 1.1, 1.3, 1.6, 2.1 to 2.6, 3.1 to 3.4, 4.6, 10.6, 16.2 and 19.3 and
 Appendix A of the *Cloud and Network Architecture Handbook*, with figures from Chapters 2, 3, 12 and
 16 of its reference scenario.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Data architecture cases*: [Four stores and two regions for the order platform](https://cesarcastrocuba.github.io/docforge-data-architecture/site/order-platform-stores/index.html)
+- *Enterprise architecture cases*: [Keeping important business services within tolerance](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/site/operational-resilience/index.html)
+- *Enterprise cloud strategy cases*: [An infrastructure strategy on four pages and a place for 150 applications](https://cesarcastrocuba.github.io/docforge-enterprise-cloud-strategy/site/infrastructure-strategy/index.html)
+- *Enterprise cloud strategy cases*: [An exit plan the auditors accepted, and a region outage on a Saturday](https://cesarcastrocuba.github.io/docforge-enterprise-cloud-strategy/site/exit-region-outage/index.html)

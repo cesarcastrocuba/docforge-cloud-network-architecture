@@ -144,3 +144,11 @@ are illustrative; `assumptions.yaml` lists them.
 
 The facts come from Sections 14.1, 14.2, 14.3, 14.5, 14.6, 19.2, 19.5 and 19.6 of the *Cloud and
 Network Architecture Handbook*.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Detection and response cases*: [When the agent is the incident](https://cesarcastrocuba.github.io/docforge-detection-response/site/agent-incident/index.html)
+- *Secure software delivery cases*: [A coding agent that opens pull requests](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/site/coding-agent/index.html)
+- *Security architecture cases*: [Zero trust access for store and warehouse staff](https://cesarcastrocuba.github.io/docforge-security-architecture/site/store-zero-trust/index.html)

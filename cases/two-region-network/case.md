@@ -141,3 +141,12 @@ dates and versions of the documents are illustrative; `assumptions.yaml` lists t
 
 The facts come from Sections 10.1 to 10.6, 11.1 to 11.6, 12.1 to 12.6 and 13.1 to 13.6 of the *Cloud
 and Network Architecture Handbook*.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Enterprise cloud strategy cases*: [A new WAN for 220 stores, two colocation hubs and addresses that no longer overlap](https://cesarcastrocuba.github.io/docforge-enterprise-cloud-strategy/site/store-network/index.html)
+- *Enterprise cloud strategy cases*: [A landing zone that grows from 42 to 120 accounts, and a two-page answer on sovereignty](https://cesarcastrocuba.github.io/docforge-enterprise-cloud-strategy/site/landing-zone-sovereignty/index.html)
+- *Security architecture cases*: [Card data environment and payment page scripts](https://cesarcastrocuba.github.io/docforge-security-architecture/site/payment-page-cde/index.html)
+- *Data architecture cases*: [Four stores and two regions for the order platform](https://cesarcastrocuba.github.io/docforge-data-architecture/site/order-platform-stores/index.html)
