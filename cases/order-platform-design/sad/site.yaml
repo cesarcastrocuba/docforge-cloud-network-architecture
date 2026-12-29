@@ -1,0 +1,5 @@
+summary: "The infrastructure of the new order platform in arc42 form: three zones, a warm standby in the second region, a checkout latency budget and the sign-in that lived in one region."
+section: "1.6, 2.3, 10.6"
+shows:
+  - "arc42 with C4 context and container views, a checkout sequence with its latency budget and a two-region deployment view"
+  - "Two decision records escalated to the design authority, indexed from the document"

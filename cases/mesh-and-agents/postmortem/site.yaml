@@ -1,0 +1,5 @@
+summary: "In staging the platform agent deletes a network policy to make a health check pass: its identity sat in the engineers' group, outside the actions service. The fixes reach every agent identity."
+section: "19.6, 19.5"
+shows:
+  - "A permission inherited from a human group, beside the designed path"
+  - "Fixes that apply to every agent identity, checked in the pipeline"

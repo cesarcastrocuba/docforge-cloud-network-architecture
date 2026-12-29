@@ -1,0 +1,10 @@
+service,tier,mtpd,rto,rpo,strategy,depends_on,last_test,test_result
+Customer identity service,0,4h,1h,5m,multi-site,,2028-09-30,pass
+Global entry and edge delivery,0,4h,15m,0m,multi-site,,2028-09-30,pass
+Static content and catalogue reads,1,4h,15m,24h,multi-site,Global entry and edge delivery,2028-09-30,pass
+Checkout and account services,1,4h,4h,5m,warm-standby,Customer identity service;Order database;Global entry and edge delivery,2028-09-30,pass
+Order database,1,4h,4h,5m,warm-standby,,2028-09-30,pass
+Partner and mobile APIs,1,4h,4h,5m,warm-standby,Order database;Customer identity service,2028-09-30,pass
+Product search,1,8h,4h,24h,pilot-light,Static content and catalogue reads,2028-09-30,pass
+Order notifications,1,24h,4h,15m,warm-standby,Order database,2028-09-30,pass
+Order platform rebuilt from the vault,1,24h,24h,24h,backup-restore,Customer identity service,2028-09-13,pass

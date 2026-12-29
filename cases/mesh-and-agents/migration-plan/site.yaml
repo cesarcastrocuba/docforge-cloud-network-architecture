@@ -1,0 +1,5 @@
+summary: "38 services from eight teams move from a flat cluster to strict mutual TLS in four stages without a release freeze; a monthly export breaks a one-week flow check, and the window becomes 35 days."
+section: "14.6, 14.5, 14.3, 14.2"
+shows:
+  - "Stages from flow logs to strict mode, namespace by namespace, with the gate between them"
+  - "Callers outside the mesh brought in through a gateway or an exception with an end date"

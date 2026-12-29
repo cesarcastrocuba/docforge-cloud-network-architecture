@@ -1,0 +1,5 @@
+summary: "At 09:40 on Black Friday the NAT port alert fires at 85 % and about 2 % of payments fail for 25 minutes: a new connection per call, and a load test that stubbed the provider."
+section: "17.6, 17.3, 17.4"
+shows:
+  - "The egress limit a passing load test never reached"
+  - "Fixes made the same morning and the following week, around the next day's regional outage"

@@ -1,0 +1,8 @@
+id,requirement,design_element,test
+NR-01,"The platform's production network fits the /20 the landing zone allocates per region and leaves room for twice the planned Black Friday peak.","Subnet plan; non-routed pod range","Peak load test at 2x planned capacity in staging; address use per subnet alarmed at 80 %"
+NR-02,"Traffic from the internet reaches the platform only through the edge provider.","Entry subnets; balancer allow-list of the edge provider's ranges and secret header","Pipeline check: no public address outside the entry subnets; probe from outside the edge ranges refused"
+NR-03,"Data services are reached only from the application subnets, through private endpoints.","Data subnets; security groups; landing zone guardrail","Pipeline check of public access flags; connection test from the entry subnet refused"
+NR-04,"A zone failure leaves every path of checkout working from the other two zones.","Three zones for every subnet; NAT gateway and route table per zone","Monthly zone test in staging removing one zone's nodes and endpoints"
+NR-05,"Warehouse systems in colocation reach the platform without crossing the internet.","Transit hub production route table; interconnects; central firewalls","Connection test from each colocation hub after every hub change"
+NR-06,"The database replica in the second region receives changes within its 5-minute recovery point.","Peering between the transit hubs","Replication lag alert above 1 minute"
+NR-07,"Names resolve the same way from both regions and from colocation.","Private zone per environment; private endpoint zones linked to both regions' resolvers","Resolution check from both regions in every failover test"

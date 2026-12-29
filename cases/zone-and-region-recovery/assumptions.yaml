@@ -1,0 +1,26 @@
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
+case: zone-and-region-recovery
+assumptions:
+  - id: calendar
+    value: "year 1 = 2026, month N = N months after December 2025; zone incident on Tuesday 18 May 2027 (month 17) from 14:05 to about 16:05; postmortem 6 August 2027; fixes in place by 30 July 2027 (month 19); first zone isolation game day in staging 12 October 2027; first rebuild exercise 7 to 8 March 2028 (month 27); second exercise 12 to 13 September 2028 (month 33); continuity plan 1.0 on 22 October 2026, 1.1 on 30 July 2027, 1.2 on 10 October 2028; gap analysis 31 March 2028"
+    used_in: [case, bcdr, postmortem, gap-analysis]
+    why: "The handbook gives months 17, 19, 27 and 33; the calendar agreed for the cloud cases puts month 0 in December 2025."
+    status: proposed
+  - id: zone-incident
+    value: "zone A failed; database primary in zone A failed over to zone B in about 3 minutes; payment errors from 14:07; route change live at 14:45; about 4,600 card payment attempts failed, about 3,100 succeeded on a retry the same day; about 9,000 shoppers logged out; batch scheduler in zone B unaffected"
+    used_in: [postmortem, bcdr]
+    why: "The handbook gives a two-hour power problem, 38 minutes of failed card payments, a NAT gateway in zone A only, the manual route change, the logged-out shoppers and the batch scheduler in zone B; times and counts are illustrative."
+    status: proposed
+  - id: rebuild-gaps
+    value: "the rebuild exercise's gaps beyond the registry, the 41 images and the two base images: break-glass accounts of the recovery identity tenant with an expired hardware key, pipeline runners needing outbound access to a package mirror in production, and DNS zones exported weekly instead of daily; timings of the 34 and 22 hours by phase"
+    used_in: [gap-analysis]
+    why: "The handbook gives 34 and 22 hours, the registry dependency, 41 images rebuilt in 9 hours, two base images needing a build tool only in production, and the weekly signed copies; the other gaps and the phase timings are illustrative."
+    status: proposed
+  - id: continuity-rows
+    value: "the components, their objectives, strategies, dependencies, test dates and results in the continuity plan beyond the handbook's targets, including the regional failovers of March and 30 September 2028 and the production zone game day of 30 September 2028"
+    used_in: [bcdr]
+    why: "The handbook gives the targets per failure class, the topologies and the test cadence, not a table per component."
+    status: proposed

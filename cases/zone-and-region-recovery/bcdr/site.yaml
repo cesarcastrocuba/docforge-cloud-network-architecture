@@ -1,0 +1,5 @@
+summary: "The order platform's continuity across four failure classes, zone, region, corruption and attack, with the topologies that answer each and two years of tests and real events."
+section: "16.1, 16.2, 16.3, 15.2, 15.4"
+shows:
+  - "Business impact analysis and tests generated from a CSV file"
+  - "Three recovery places in one deployment view"

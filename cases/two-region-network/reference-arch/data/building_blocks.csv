@@ -1,0 +1,20 @@
+id,name,kind,domain,realises,description,standard,lifecycle,owner
+REF-01,Production spoke per region,abb,technology,,A virtual network per region and environment with entry; application and data subnets in three zones; attached to the regional hub,,current,Head of cloud platform
+REF-02,Segmented transit,abb,technology,,Three route tables in each hub: production; non-production and shared services; production reaches shared services and colocation but not non-production,,current,Network team lead
+REF-03,Private service access,abb,technology,,Data and platform services reached through private endpoints; public access off by guardrail,,current,Security architecture
+REF-04,Shared endpoints in the hub,abb,technology,,Services every solution uses reached once per region through the hub: key management and the model gateway,,current,Network team lead
+REF-05,Names resolved alike everywhere,abb,technology,,Private zones linked to the resolvers of both regions and forwarded from colocation; a public zone with steered records,RFC 1035,current,Network team lead
+REF-06,Protected public entry,abb,technology,,Public traffic only through the edge provider's web firewall and DDoS protection; origins accept only the edge ranges and a secret header,,current,Security architecture
+REF-07,Edge delivery,abb,technology,,Static content and images cached at the edge with a lean cache key; country selection; security headers and resizing at the edge; prices and stock stay in the solution,,current,Network team lead
+REF-08,Private paths to model providers,abb,technology,,Model traffic over private endpoints or the developer's private connectivity; egress allow-list as fallback; a route to the same model in the second region,,current,AI platform architect
+REF-09,Access for people,abb,technology,,Zero trust access for remote users; privileged access management for administrators,,current,Security architecture
+REF-10,Partner connections,abb,technology,,Partners through APIs or exchange links; temporary tunnels only until an exchange link is ready,,current,Network team lead
+SBB-01,Landing zone network module,sbb,technology,"REF-01,REF-02",Creates the spoke; its attachment; route table association; flow logs and private DNS from the allocation in the address tool,,current,Cloud foundation team
+SBB-02,Provider private endpoints,sbb,technology,REF-03,One endpoint per service and region in the data subnets; guardrail denies public access flags,,current,Solution teams
+SBB-03,Hub shared endpoints,sbb,technology,REF-04,Key management and model gateway endpoints in each hub; separate policy for agents,,current,Network team lead
+SBB-04,Hub resolvers with zone links in both regions,sbb,technology,REF-05,Every private zone linked to the resolvers of both regions by the module that creates it; resolution checked from both regions in every failover drill,,current,Network team lead
+SBB-05,Edge provider with web firewall and DDoS protection,sbb,technology,"REF-06,REF-07",Locations in all nine countries; one domain with country paths; catalogue pages cached five minutes per country,,current,Network team lead
+SBB-06,Image delivery from object storage,sbb,technology,REF-07,Origin in the primary region replicated to the second as a second origin; shield cache; versioned names; one-year lifetime; cache key of path; size and format,,current,Catalogue team
+SBB-07,Model gateway private paths,sbb,technology,REF-08,Private endpoint per region to the primary provider's models; developer service through private connectivity via the primary provider,,current,AI platform architect
+SBB-08,Zero trust access and privileged access management,sbb,technology,REF-09,About 2100 remote users on zero trust access; a VPN for 40 administrators until privileged access management replaces it in month 28,,current,Security architecture
+SBB-09,Partner APIs and exchange links,sbb,technology,REF-10,Five of 14 partner links moved to APIs and nine to exchange links; one temporary tunnel for the payment processor,,current,Network team lead

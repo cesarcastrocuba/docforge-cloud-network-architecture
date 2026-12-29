@@ -1,0 +1,5 @@
+summary: "The night-time platform agent gets no write permission anywhere: six designed actions behind a service, on-call approval in production, deny rules for security resources and a full audit."
+section: "19.6, 19.5, 19.2"
+shows:
+  - "Agent access designed in six layers, from identity to audit"
+  - "A decision kept after a staging incident, with two appended notes"

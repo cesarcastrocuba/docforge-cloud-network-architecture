@@ -1,0 +1,5 @@
+id,name,kind,description,meets,shortlisted,reason,optimism_bias
+O-1,No change,bau,Keep the current flows and pay about EUR 41000 a month,CSF-3;CSF-4;CSF-5,yes,,0
+O-2,Gateway endpoint only,do-minimum,Route the data platform's reads of order archives through a gateway endpoint for object storage instead of NAT,CSF-1;CSF-3;CSF-4;CSF-5,yes,,10
+O-3,The three largest flows,preferred,Gateway endpoint for archive reads; consumers read from broker replicas in their own zone; topology-aware routing with balanced instances per zone; compression on replication to the second region,CSF-1;CSF-2;CSF-3;CSF-4;CSF-5,yes,,15
+O-4,Three largest flows and less replication,more-ambitious,O-3 plus replicating only tier 1 data to the second region and rebuilding the rest from backups,CSF-2;CSF-3,no,Fails strategic fit: weakens the recovery point the continuity plan promises for order data and the second region's warm standby,20

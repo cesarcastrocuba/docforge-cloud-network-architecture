@@ -1,0 +1,11 @@
+time,event,source
+2027-05-18T14:05:00+02:00,Power problem in zone A of the primary region; nodes and managed service nodes in zone A stop answering,Provider status page
+2027-05-18T14:06:00+02:00,The regional balancer removes zone A's backends; services in zones B and C take the traffic,Balancer metrics
+2027-05-18T14:07:00+02:00,Payment calls from zones B and C start timing out; card payment errors pass 50 %,Alerting
+2027-05-18T14:08:00+02:00,The session cache's single node in zone A is lost; the cache fails over empty and shoppers are logged out,Cache events
+2027-05-18T14:08:00+02:00,The order database fails over from zone A to its standby in zone B in about 3 minutes as designed,Database events
+2027-05-18T14:12:00+02:00,On-call platform engineer and checkout on-call join; the payment provider reports no fault on its side,Incident channel
+2027-05-18T14:31:00+02:00,Flow logs show every payment call leaving through the NAT gateway in zone A; all three route tables point to it,Incident channel
+2027-05-18T14:45:00+02:00,Operators create a NAT gateway in zone B and change the routes by hand; card payments recover,Change record
+2027-05-18T16:05:00+02:00,Zone A recovers; nodes rejoin; routes left on the zone B gateway,Provider status page
+2027-07-30T18:00:00+02:00,A NAT gateway and route per zone; cache replicas in three zones; batch scheduler on the managed service,Change record

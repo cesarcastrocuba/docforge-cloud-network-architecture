@@ -1,0 +1,11 @@
+time,event,source
+2027-03-16T19:40:00+01:00,The merchandising analytics team's new monthly sales report job starts on the shared production cluster of the primary region; its manifest has no memory requests or limits,Deployment log
+2027-03-16T19:52:00+01:00,Six general pool nodes report memory pressure; the report's pods hold most of their memory,Cluster metrics
+2027-03-16T19:54:00+01:00,The nodes evict pods to recover memory; checkout and basket pods use more memory than their requests and are among the first evicted,Cluster events
+2027-03-16T19:55:00+01:00,Checkout error rate passes 5 %; the on-call platform engineer is paged,Alerting
+2027-03-16T20:03:00+01:00,The cluster autoscaler adds nodes; new checkout pods start and are evicted again on the pressured nodes,Cluster events
+2027-03-16T20:09:00+01:00,The checkout team's on-call joins; the engineers find the report job by memory use per namespace,Incident channel
+2027-03-16T20:18:00+01:00,The report job is deleted with the agreement of the merchandising analytics team's lead,Incident channel
+2027-03-16T20:20:00+01:00,Checkout error rate back below 0.5 %; evicted pods rescheduled,Alerting
+2027-03-16T21:30:00+01:00,Incident closed; the report runs the next morning on the data platform's cluster,Incident record
+2027-03-24T18:00:00+01:00,Admission policy rejecting workloads without requests and limits enforced in every cluster; quotas on every namespace,Change record

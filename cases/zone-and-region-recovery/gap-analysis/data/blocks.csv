@@ -1,0 +1,12 @@
+id,name,domain,baseline,target,resolution,category,solution,depends_on,work_package
+G-01,Infrastructure code for landing zone; networks and clusters in the vault,technology,yes,yes,,,,,
+G-02,Immutable database and image storage copies in the vault,data,yes,yes,,,,,
+G-03,Vault key store with separate administrators,technology,yes,yes,,,,,
+G-04,Cluster manifests that name the production container registry,application,yes,no,eliminate,tools,Registry setting per environment in every manifest; the rebuild sets it to the vault registry,,WP-01
+G-05,Vault registry with signed copies of every released image,technology,no,yes,develop,tools,Weekly signed copies of released images to the vault registry; admission of signed images only,G-04,WP-01
+G-06,Signed copies of base images and build tools in the vault,technology,no,yes,develop,tools,Base images and the build tool they need copied weekly; a rebuild of every base image from the vault tested yearly,G-05,WP-01
+G-07,Pipeline runners that fetch packages from a mirror in production,technology,yes,no,eliminate,tools,Package mirror copy in the vault; runners in clean accounts configured to use it,,WP-02
+G-08,Recovery identity tenant with tested break-glass accounts,technology,no,yes,develop,process,Quarterly test of every break-glass account and its hardware key,,WP-03
+G-09,Private DNS zones exported daily to the vault,data,no,yes,develop,information,Daily export of zones and records; rebuild imports them before the clusters,,WP-02
+G-10,Rebuild runbook timed by phase,information,no,yes,develop,measurement,Runbook with the clock per phase and an owner per step; timings from each exercise,,WP-03
+G-11,Store and warehouse bridges during a rebuild,business,yes,yes,,,,,

@@ -1,0 +1,36 @@
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
+case: peak-and-transfer
+assumptions:
+  - id: calendar
+    value: "year 2 = 2027, year 3 = 2028; charges by flow measured on the June 2027 bill; business case 1.0 on 17 September 2027 and 1.1 on 12 May 2028; gateway endpoint on 4 October 2027; zone-local reads from broker replicas on 17 January 2028; topology-aware routing on 7 February 2028; inventory zone overload on Monday 21 February 2028; compression on replication and the fitness function on 6 March 2028; April 2028 the first full month at the new level; readiness review 14 November 2028; Black Friday Friday 24 November 2028; postmortem 8 December 2028; regional outage on Saturday 25 November 2028 with failback on 29 November (from the enterprise cloud strategy cases)"
+    used_in: [case, business-case, readiness, postmortem]
+    why: "The handbook gives year 2, two weeks between routing and the overload, and year 3's Black Friday; the calendar agreed for the cloud cases puts Black Friday 2028 on 24 November and the regional outage on the 25th."
+    status: proposed
+  - id: transfer-after
+    value: "monthly charges after the changes: archive reads about EUR 2,000 (from 14,000), broker replication and consumers about 4,000 (from 11,000), service calls across zones about 4,000 (from 7,000), replication to the second region about 5,000 (from 6,000), other about 4,000 (from 3,000, grown with volume); total about EUR 19,000"
+    used_in: [business-case]
+    why: "The handbook gives the charges before by flow and the total after; the split after is illustrative and adds up to it."
+    status: proposed
+  - id: change-costs
+    value: "engineering effort about EUR 60,000 once (about EUR 10,000 for the gateway endpoint alone) (about 14 person-weeks of platform, data platform and order teams); balanced pods per zone and minimum pods per zone add about EUR 1,000 a month of nodes; the business case's estimate before the work was about EUR 20,000 a month after the changes; savings counted for three years at a discount rate of 8 %"
+    used_in: [business-case]
+    why: "The handbook gives no cost for the changes."
+    status: proposed
+  - id: zone-overload
+    value: "node replacement in zone B left 1 of 6 inventory pods there; inventory p95 in zone B about 3 s from 11:20 to 11:40; about 1,100 basket and checkout requests in zone B slow, about 180 abandoned; fixed by a minimum of 2 pods per zone and a fallback to all zones when a zone holds less than half its share"
+    used_in: [business-case]
+    why: "The handbook gives three seconds, 20 minutes, the node replacement and both fixes; the hours, counts and thresholds are illustrative."
+    status: proposed
+  - id: peak-plan
+    value: "readiness items beyond the handbook's plan; capacity raised from 18:00 on Thursday 23 November 2028 for a sale start at 00:00; load test on 31 October 2028; the payment provider stubbed in load tests because its test environment could not take the peak rate; NAT gateways with two addresses per zone before the peak"
+    used_in: [readiness, postmortem]
+    why: "The handbook gives the plan's items, the 1.5 times result, the stubbed provider and the capacity the evening before; the rest is illustrative."
+    status: proposed
+  - id: black-friday
+    value: "NAT port alert at 85 % at 09:40 in zones A and C, ports exhausted on the payment egress path from 09:41; about 2 % of payment attempts failed from 09:40 to 10:05, about 1,900 attempts, about 1,500 succeeded on a retry within the hour; two NAT addresses added per zone by code at 10:03 in the primary region and at 14:00 in the second region; the connection pool deployed on Thursday 30 November after failback; about 212,000 orders on Black Friday"
+    used_in: [postmortem, readiness]
+    why: "The handbook gives 09:40, 85 %, about 2 % for 25 minutes, two addresses per zone, the pool the following week and 620 ms; times beyond those and counts are illustrative."
+    status: proposed

@@ -1,0 +1,5 @@
+summary: "The order platform's fourteen infrastructure targets as scenarios, each with its test, and the first year's results: two tests that passed while the path that failed went unseen."
+section: "2.1, 2.3, 2.5, 4.6"
+shows:
+  - "Utility tree, scenario catalogue and fitness functions generated from one CSV file"
+  - "A latency budget that makes the checkout target testable step by step"

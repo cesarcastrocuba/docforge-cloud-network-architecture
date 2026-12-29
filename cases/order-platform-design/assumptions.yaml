@@ -1,0 +1,41 @@
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
+case: order-platform-design
+assumptions:
+  - id: calendar
+    value: "year 1 = 2026, month N = N months after December 2025; design from 2 March to 10 April 2026 (requirements 2-13 March, options and spikes 16-27 March, views and records 30 March-3 April, reviews 6-10 April); design authority approval Tuesday 14 April 2026; peak load test 18 August 2026 and cluster rebuild by 4 September 2026; order data cutover 26-27 September 2026; staging recovery rehearsal 6 October 2026; go-live and old service switched off 3 November 2026 (month 11); first regional failover test Saturday 13 February 2027 (month 14); review workshop 15 June 2027 (month 18); December 2027 regression in the week of 13 December 2027; peak load test on 26 October 2026 and change freeze from 16 November 2026 for the first peak"
+    used_in: [case, sad, quality-scenarios, arch-review]
+    why: "The handbook counts months from the data centre decision and gives month 11 for go-live and month 14 for the first failover test; the calendar agreed for the cloud cases puts month 0 in December 2025. The order data cutover date comes from the enterprise and data architecture cases."
+    status: proposed
+  - id: document-versions
+    value: "architecture document 1.0.0 on 14 April 2026 and 1.1.0 on 20 October 2026; decision records 0001 and 0002 on 9 and 14 April 2026, 0002 appended on 20 October 2026; quality scenarios 1.0.0 on 10 April 2026 and 1.1.0 on 21 January 2028; review 1.0.0 on 15 June 2027 and 1.1.0 on 30 July 2027"
+    used_in: [sad, quality-scenarios, arch-review]
+    why: "The handbook gives the content of the design and the review, not when each document was issued."
+    status: proposed
+  - id: conditions
+    value: "the design authority's three conditions: sign-in from both regions; recovery of the database and sign-in rehearsed in the second region before go-live; an owner for every task of the responsibility matrix, restore tests included"
+    used_in: [sad, case]
+    why: "The handbook gives three conditions, names the identity condition and the recovery test, and says that nobody owned restore testing until the matrix found it; it does not list the third."
+    status: proposed
+  - id: rehearsal
+    value: "staging rehearsal on 6 October 2026: replica promoted in 3 minutes, sign-in from the second region working, order services started from the second region's registry copy; the full production failover kept for the first test after the peak"
+    used_in: [sad]
+    why: "The handbook says recovery in the second region was to be tested before go-live and that the first regional failover test took place in month 14; it does not describe the earlier rehearsal."
+    status: proposed
+  - id: components
+    value: "the building blocks and their owners; the managed message service, the cache and the search service named as components; the database proxy; about 30 services at go-live (38 in year 2 per the handbook); the four accounts; the transit hubs' role for colocation traffic; the registry copy in the second region; managed PostgreSQL as the relational engine"
+    used_in: [sad]
+    why: "The handbook names the four service models, the managed relational database, the cache, the search service, the proxies and the four accounts, not every block or the engine's name; the engine follows the enterprise architecture cases."
+    status: proposed
+  - id: scenarios
+    value: "the fourteen scenarios' wording, owners, environments and fitness functions beyond the handbook's targets, budgets and test counts; the nine fitness functions marked as automated (release and continuous ones); the cost per order target of EUR 0.40 at the yearly average; the first-year results of QS-01, QS-05 and QS-11; the gaps of the staging zone test"
+    used_in: [quality-scenarios, sad]
+    why: "The handbook gives 14 targets with availability, recovery, checkout latency and cost per order, the latency budget, and three tests before every release, five monthly and six continuous; it does not give each scenario's wording or the cost figure."
+    status: proposed
+  - id: review-details
+    value: "the 24 findings beyond the six named in the handbook, their owners and due dates; the utility tree; the workshop length of one day with half a day of preparation per pillar owner; the participants; the callback endpoint's backends in zone A; the order history and returns services as the two broad roles; the 22 dependencies of the zone trace counted against the staging test"
+    used_in: [arch-review]
+    why: "The handbook gives 24 findings by pillar (6, 4, 5, 3, 4, 2), the four high findings, the medium query finding, the three fitness functions and the smaller standby; it does not list the other findings."
+    status: proposed

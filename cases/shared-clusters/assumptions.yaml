@@ -1,0 +1,31 @@
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
+case: shared-clusters
+assumptions:
+  - id: calendar
+    value: "year 1 = 2026, month N = N months after December 2025; cluster options compared in May 2026; decision record 20 May 2026; compute method adopted by the design authority on Tuesday 7 July 2026; six-workload calibration in August 2026; wave 3 from September 2026 to June 2027; spot shortage on two mornings in the week of 14 December 2026; eviction on Tuesday 16 March 2027 (month 15); postmortem 2 April 2027; standards 1.2 after wave 3 on 13 July 2027"
+    used_in: [case, tech-standards, adr, postmortem]
+    why: "The handbook gives year 1 for the method and the cluster decision, December for the spot shortage and month 15 for the eviction; the calendar agreed for the cloud cases puts month 0 in December 2025 and wave 3 from September 2026 to June 2027."
+    status: proposed
+  - id: document-versions
+    value: "technology standards 1.0.0 on 7 July 2026, 1.1.0 on 25 August 2026 with the calibration, 1.2.0 on 13 July 2027 after wave 3; decision record 0001 on 20 May 2026, appended on 2 April 2027"
+    used_in: [tech-standards, adr]
+    why: "The handbook gives the content, not the dates of the documents."
+    status: proposed
+  - id: platform-entries
+    value: "the catalogue entries CMP-01 to CMP-12, their owners, review dates and wording; the sandboxed container runtime listed as a runtime class of the managed Kubernetes platform; dedicated hosts and spot listed under virtual machines; the review triggers of the calibration taken from the handbook"
+    used_in: [tech-standards]
+    why: "The handbook lists the approved platforms and the method's questions and rules, not a numbered catalogue."
+    status: proposed
+  - id: cluster-costs
+    value: "capacity overhead of the cluster-per-team option estimated at about 35 % of nodes against about 10 % for shared clusters; control plane and add-on cost per cluster; the order platform's clusters, being built, becoming the shared production clusters"
+    used_in: [adr]
+    why: "The handbook gives the cluster counts, the upgrade work and the qualitative overhead and isolation of each option, not the percentages, and does not say how the order platform's clusters joined the shared platform."
+    status: proposed
+  - id: eviction
+    value: "a new monthly sales report job of the merchandising analytics team, deployed at 19:40 on 16 March 2027 to the production cluster of the primary region with no memory requests or limits; nodes under memory pressure from 19:52; checkout errors from 19:55 to 20:20; job deleted at 20:18; about 2,100 failed checkout attempts, of which about 1,500 retried successfully within the hour; no priority classes in use; quotas on 9 of 31 namespaces"
+    used_in: [postmortem]
+    why: "The handbook gives a reporting job without requests, most of the memory consumed, order pods evicted in the evening peak and 25 minutes of checkout errors; the times, team and counts are illustrative."
+    status: proposed

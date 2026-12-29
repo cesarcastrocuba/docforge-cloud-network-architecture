@@ -1,0 +1,14 @@
+time,event,source
+2028-11-23T18:00:00+01:00,Capacity raised to plan plus 50 % headroom; standby cluster in the second region pre-scaled to half the primary,Change record
+2028-11-24T00:00:00+01:00,Black Friday sale opens,Sale plan
+2028-11-24T09:15:00+01:00,Order rate passes the year's highest hour; NAT ports in use on the payment egress path at 60 %,NAT metrics
+2028-11-24T09:32:00+01:00,NAT port alert at 70 % in zones A and C; acknowledged as expected at the peak,Alerting
+2028-11-24T09:40:00+01:00,NAT port alert at 85 %; payment calls begin timing out,Alerting
+2028-11-24T09:44:00+01:00,Payment failure rate about 2 %; the payment team links the timeouts to connections refused at the NAT gateways,Payment dashboard
+2028-11-24T09:52:00+01:00,Incident commander approves two more NAT addresses per zone through the infrastructure pipeline,Incident channel
+2028-11-24T10:03:00+01:00,The added addresses are in service in the primary region; ports in use fall to about 45 %,NAT metrics
+2028-11-24T10:05:00+01:00,Payment failure rate back to normal,Payment dashboard
+2028-11-24T14:00:00+01:00,The same change applied in the second region,Change record
+2028-11-25T10:12:00+01:00,Primary region partly fails; online ordering moves to the second region (reviewed separately),Incident record
+2028-11-29T02:30:00+01:00,Failback to the primary region complete,Change record
+2028-11-30T11:00:00+01:00,Payment adapter released with a connection pool; new connections per minute fall by about 95 %,Release log

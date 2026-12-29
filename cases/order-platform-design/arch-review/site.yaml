@@ -1,0 +1,5 @@
+summary: "Checkout reviewed against the provider's framework and 18 enterprise questions: 24 findings, four high, three new fitness functions, and a query growth rated medium that December would punish."
+section: "4.6, 4.2, 4.3"
+shows:
+  - "Findings, their summary by severity and the utility tree generated from CSV files"
+  - "Well-architected pillars mapped to ISO/IEC 25010 characteristics"

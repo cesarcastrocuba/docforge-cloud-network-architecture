@@ -1,0 +1,5 @@
+summary: "After a 5 hour 40 minute failover with a DNS change in it, a global anycast entry moves reads automatically and checkout in three steps after the database; the first drill skipped the steps."
+section: "12.2, 12.6"
+shows:
+  - "Traffic paths with their failover mode and steps"
+  - "A sequence of the staged shift, and the drill result appended to the record"
