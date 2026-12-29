@@ -143,3 +143,4 @@ These cases of other handbooks take up a related subject.
 - *Enterprise cloud strategy cases*: [Choosing the primary provider again and a three-year commitment without lock-in](https://cesarcastrocuba.github.io/docforge-enterprise-cloud-strategy/site/provider-commitment/index.html)
 - *Enterprise cloud strategy cases*: [An exit plan the auditors accepted, and a region outage on a Saturday](https://cesarcastrocuba.github.io/docforge-enterprise-cloud-strategy/site/exit-region-outage/index.html)
 - *Detection and response cases*: [Halving SIEM ingest without losing coverage](https://cesarcastrocuba.github.io/docforge-detection-response/site/telemetry-half-cost/index.html)
+- *Infrastructure engineering cases*: [A slow API server, an autoscaler that froze on sale day, and 228 clusters upgraded in ten weeks](https://cesarcastrocuba.github.io/docforge-infrastructure-engineering/site/cluster-operations/index.html)
