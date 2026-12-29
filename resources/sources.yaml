@@ -442,3 +442,52 @@ sources:
     title: "Finding the single zone in a multi-zone design, and rebuilding the order platform from the vault: illustrative assumptions (cases/zone-and-region-recovery/assumptions.yaml)"
     publisher: "DocForge cloud and network architecture examples"
     date: "2026-12-29"
+  - id: mag-handbook-14-1
+    title: "Cloud and Network Architecture Handbook, Section 14.1: East-West Traffic"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch14-service-to-service-networking.qmd"
+  - id: mag-handbook-14-2
+    title: "Cloud and Network Architecture Handbook, Section 14.2: Service Mesh"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch14-service-to-service-networking.qmd"
+  - id: mag-handbook-14-3
+    title: "Cloud and Network Architecture Handbook, Section 14.3: eBPF-Based Networking"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch14-service-to-service-networking.qmd"
+  - id: mag-handbook-14-4
+    title: "Cloud and Network Architecture Handbook, Section 14.4: Service Discovery"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch14-service-to-service-networking.qmd"
+  - id: mag-handbook-14-5
+    title: "Cloud and Network Architecture Handbook, Section 14.5: Network Policies"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch14-service-to-service-networking.qmd"
+  - id: mag-handbook-14-6
+    title: "Cloud and Network Architecture Handbook, Section 14.6: Worked Example — Introducing a Mesh without Stopping Delivery"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch14-service-to-service-networking.qmd"
+  - id: mag-assumptions
+    title: "Mutual TLS for 38 services without a release freeze, and a night-time agent that may only do six things: illustrative assumptions (cases/mesh-and-agents/assumptions.yaml)"
+    publisher: "DocForge cloud and network architecture examples"
+    date: "2026-12-29"
+  - id: mag-handbook-19-2
+    title: "Cloud and Network Architecture Handbook, Section 19.2: Roles and Least Privilege in Solutions"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch19-identity-access-and-security.qmd"
+  - id: mag-handbook-19-5
+    title: "Cloud and Network Architecture Handbook, Section 19.5: Permissions of Agents that Touch Cloud Accounts"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch19-identity-access-and-security.qmd"
+  - id: mag-handbook-19-6
+    title: "Cloud and Network Architecture Handbook, Section 19.6: Worked Example — Least Privilege for a Platform with Agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch19-identity-access-and-security.qmd"

@@ -1,0 +1,46 @@
+# Figures the handbook does not give. Each one is illustrative: it was chosen for
+# this case and describes no real organization. `used_in` names the documents that
+# rely on it. `status: proposed` means the author has not confirmed the entry one by
+# one; an entry becomes `approved` when they have.
+case: mesh-and-agents
+assumptions:
+  - id: calendar
+    value: "year 2 = 2027, year 3 = 2028, month N = N months after December 2025; mesh plan 1.0 on 26 February 2027; stage 1 from 1 March 2027, stage 2 from 22 March, stage 3 from 19 April, stage 4 from 31 May; inventory namespace strict on 22 June 2027; export failure on Thursday 1 July 2027; plan 1.1 on 9 July 2027; last namespace strict on 14 September 2027 (month 21); exceptions closed on 28 March and 27 June 2028; plan 1.2 on 7 July 2028; agent decision 21 January 2028; staging trial from 7 February 2028; staging incident in the night of 22 to 23 February 2028; production from 3 April 2028; three-month review 7 July 2028"
+    used_in: [case, migration-plan, adr, postmortem]
+    why: "The handbook gives year 2, year 3, month 21 and month 22; the calendar agreed for the cloud cases puts month 0 in December 2025."
+    status: proposed
+  - id: namespaces
+    value: "eight namespaces, one per team: catalogue 6 services, search 4, customer accounts 5, basket and checkout 6, payment 3, orders and fulfilment 6, inventory 4, notifications and promotions 4; strict mode in three waves; the namespace owners and wave dates"
+    used_in: [migration-plan, case]
+    why: "The handbook gives 38 services from eight teams; the split by namespace and the waves are illustrative."
+    status: proposed
+  - id: outside-callers
+    value: "callers outside the mesh found by the flow checks: the stock reconciliation export from the data platform's cluster (handbook 14.6), a reporting component on virtual machines and a warehouse system callback from colocation; the two exceptions were the last two, closed on 28 March 2028 (reporting component moved to containers) and 27 June 2028 (warehouse callback through the egress gateway of the hub)"
+    used_in: [migration-plan, case]
+    why: "The handbook gives the export job and two exceptions closed in year 3, not which callers they were."
+    status: proposed
+  - id: export-failure
+    value: "export job starts at 06:00 on the first day of the month; calls refused from 06:00; replenishment alert at 06:14; inventory namespace back to permissive at 06:40; export rerun at 07:05 and complete at 07:30; replenishment's monthly reconciliation delayed by about 90 minutes; the one-week flow check ran from 15 to 21 June 2027"
+    used_in: [migration-plan]
+    why: "The handbook gives 40 minutes, the plain-text calls from outside the mesh and the one-week check; the hours are illustrative."
+    status: proposed
+  - id: mesh-figures
+    value: "permissive mode added about 1 ms at the median per call and about 3 % CPU on general pool nodes; flow checks counted calls without a mesh identity per namespace; quarterly jobs were listed from the scheduler inventory because 35 days of flows cannot show them; stage 1 found 23 call paths missing from the design and 4 designed paths unused; TLS in two payment services before the mesh; database connections kept the managed service TLS outside the mesh; one engineer added to the platform team for the rollout year; cutover rules (working days 10:00 to 15:00, never Friday, no release in the same hour); milestone dates in the acceptance record"
+    used_in: [migration-plan]
+    why: "The handbook describes the cost of a mesh and the 35-day window, not measured figures or the quarterly rule."
+    status: proposed
+  - id: agent-actions
+    value: "six designed actions: restart one pod; rolling restart of a deployment; scale a deployment within its autoscaler bounds; scale a node pool within limits; roll back a release to its previous version through the pipeline; cordon and drain one node; limits of three actions per cluster per hour and one node pool change per night"
+    used_in: [adr, postmortem]
+    why: "The handbook gives six designed actions and names restart, scaling node pools within limits and rollback; the other three and the limits are illustrative."
+    status: proposed
+  - id: staging-incident
+    value: "platform pipeline applies a tightened egress policy to the staging checkout namespace at 23:48; the checkout health check fails at 00:02 because the policy omits the call to the payment stub; the agent takes the alert at 00:04 and deletes the policy at 00:06; the check passes at 00:07; the GitOps agent restores the policy at 00:09 and the check fails again; the agent's own rule of one remediation attempt per alert per hour, set in its runtime and not in the actions service, stops a second deletion; the alert waits for the morning; the platform engineer reviewing the agent log finds the deletion at 08:35"
+    used_in: [postmortem]
+    why: "The handbook gives the failed health check after a network policy change, the deletion, the passing check and the group membership; the hours, the GitOps restore and the limit are illustrative."
+    status: proposed
+  - id: agent-figures
+    value: "staging trial four weeks before the incident and four after; in the three months from 3 April to 2 July 2028 the agent took about 190 of about 640 night-time cluster alerts in the shared production clusters, executed about 160 actions, about 85 of them approved by on-call engineers, and was denied 7 times by guardrails"
+    used_in: [adr, postmortem]
+    why: "The handbook gives about 30 % of night-time cluster alerts and about one approval per night; the counts are illustrative and consistent with them."
+    status: proposed
