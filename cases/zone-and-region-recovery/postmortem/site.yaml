@@ -1,0 +1,5 @@
+summary: "A two-hour power problem in one zone stops card payments for 38 minutes: the services ran in three zones, the NAT gateway they all used to reach the payment provider in one."
+section: "15.6, 15.3"
+shows:
+  - "The dependency trace of the checkout path, redundant and single-zone"
+  - "A deployment view of the egress path that failed"

@@ -1,0 +1,7 @@
+id,action,type,priority,owner,due,status,ticket
+ZN-01,"One NAT gateway and one route table per zone, each zone routing to its own; verified by removing one zone's gateway in staging",prevent,p0,Platform team lead,2027-07-30,done,PLT-488
+ZN-02,"Session cache with replicas in all three zones; verified by stopping the primary node in staging with live sessions",prevent,p0,Checkout team lead,2027-07-30,done,CHK-231
+ZN-03,"Batch scheduler moved from one virtual machine in zone B to the managed scheduling service",prevent,p1,Order team,2027-07-30,done,ORD-302
+ZN-04,"Dependency trace of the checkout path from flow logs and configuration, kept with the design and repeated yearly; 22 dependencies at the first trace",process,p1,Cloud and network architect,2027-06-30,done,ARC-117
+ZN-05,"Zone isolation game day each quarter in staging that removes network paths and managed service nodes, and twice a year in production outside peak",detect,p1,Cloud and network architect,2027-10-15,done,ARC-121
+ZN-06,"Fitness function: every NAT gateway, cache, endpoint backend and scheduler of a tier 1 service spread over three zones",prevent,p1,Platform team lead,2027-09-30,done,PLT-496

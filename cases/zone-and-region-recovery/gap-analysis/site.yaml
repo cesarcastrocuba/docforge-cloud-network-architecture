@@ -1,0 +1,5 @@
+summary: "The first rebuild of the order platform from the vault took 34 hours because manifests named the production registry; eleven building blocks compared, three work packages before the second exercise."
+section: "16.6, 16.3"
+shows:
+  - "Gap matrix, summary and consolidated gaps generated from a CSV file"
+  - "A rebuild timed by phase against what the vault held"
