@@ -1,0 +1,5 @@
+summary: "56 clusters would need about 170 upgrades a year from a team of six: four shared clusters per environment and region, two dedicated ones for data and AI, and soft tenancy that a March evening tested."
+section: "6.6, 6.1, 6.3"
+shows:
+  - "Options compared on clusters, upgrade work, overhead and isolation"
+  - "A decision kept after an incident, with the appended note"

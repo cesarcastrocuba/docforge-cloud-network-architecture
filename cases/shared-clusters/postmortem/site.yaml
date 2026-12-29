@@ -1,0 +1,5 @@
+summary: "A monthly report without resource requests took most of the memory on shared production nodes and evicted checkout pods for 25 minutes of an evening peak; the tenancy controls the decision relied on were not yet enforced."
+section: "6.6, 6.3"
+shows:
+  - "Timeline and action items generated from CSV files"
+  - "A sequence of the eviction and the autoscaler's failed rescue"
