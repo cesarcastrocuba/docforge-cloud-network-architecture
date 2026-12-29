@@ -1,0 +1,7 @@
+id,action,type,priority,owner,due,status,ticket
+BF-01,"Two more NAT addresses per zone for the payment egress path in both regions; verified by ports in use below 50 % at the peak",mitigate,p0,Platform team lead,2028-11-24,done,PLT-1204
+BF-02,"Payment adapter reuses connections from a pool; verified by new connections per minute in a test at peak rate",prevent,p0,Payment team lead,2028-12-01,done,PAY-388
+BF-03,"Load tests call the provider's test environment, so egress is part of every test; verified in the next load test",process,p1,Cloud and network architect,2029-03-31,open,PLT-1211
+BF-04,"NAT port capacity in the load model: ports per call path from connection rates at the planned peak",prevent,p1,Cloud and network architect,2029-02-28,open,PLT-1212
+BF-05,"Readiness rule: an external call not tested at peak rate is rated high, whatever the supplier's written assurance",process,p1,Cloud and network architect,2028-12-15,open,PLT-1213
+BF-06,"Alert on new connections per minute through NAT per workload, below the port alert",detect,p2,Platform team,2029-01-31,open,PLT-1214

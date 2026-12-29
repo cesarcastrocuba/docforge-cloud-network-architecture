@@ -1,0 +1,4 @@
+- {id: SO-1, objective: Cut transfer and processing charges of the order and data platforms, measure: Monthly transfer and processing charges, target: "About EUR 20,000 or less", by: 2027-09-30}
+- {id: SO-2, objective: Know which flows cause the charges, measure: Share of monthly charges assigned to a named flow in the network view, target: "At least 90%", by: 2027-06-30}
+- {id: SO-3, objective: Keep recovery as designed, measure: Replication lag to the second region at the December peak, target: "Within the 5-minute recovery point", by: 2027-12-31}
+- {id: SO-4, objective: Keep the saving, measure: Pull requests adding storage traffic through NAT without a warning, target: "None", by: 2027-09-30}

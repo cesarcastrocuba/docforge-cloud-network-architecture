@@ -1,0 +1,5 @@
+- {id: CSF-1, name: Strategic fit and business needs, description: "Lowers cost per order without weakening the recovery objectives of the order platform"}
+- {id: CSF-2, name: Potential value for money, description: "Highest net present value of monthly savings over three years after the cost of the changes"}
+- {id: CSF-3, name: Supplier capacity and capability, description: "Uses features the primary provider and the managed services already offer; no new supplier"}
+- {id: CSF-4, name: Potential affordability, description: "Engineering effort fits the platform team's plan for the second and third quarters"}
+- {id: CSF-5, name: Potential achievability, description: "Each change can be made and reverted on its own, outside the peak season"}

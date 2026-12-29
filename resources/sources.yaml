@@ -491,3 +491,62 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-29"
     url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch19-identity-access-and-security.qmd"
+  - id: pt-handbook-18-1
+    title: "Cloud and Network Architecture Handbook, Section 18.1: Cost Drivers in Cloud Designs"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch18-cost-aware-infrastructure.qmd"
+  - id: pt-handbook-18-2
+    title: "Cloud and Network Architecture Handbook, Section 18.2: Unit Costs per Request and per Order"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch18-cost-aware-infrastructure.qmd"
+  - id: pt-handbook-18-3
+    title: "Cloud and Network Architecture Handbook, Section 18.3: Data Transfer and Network Charges"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch18-cost-aware-infrastructure.qmd"
+  - id: pt-handbook-18-5
+    title: "Cloud and Network Architecture Handbook, Section 18.5: Cost as a Fitness Function"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch18-cost-aware-infrastructure.qmd"
+  - id: pt-handbook-18-6
+    title: "Cloud and Network Architecture Handbook, Section 18.6: Worked Example — A Design That Halved Transfer Charges"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch18-cost-aware-infrastructure.qmd"
+  - id: pt-assumptions
+    title: "Halving the transfer bill and getting through Black Friday, where the network hides its costs and limits: illustrative assumptions (cases/peak-and-transfer/assumptions.yaml)"
+    publisher: "DocForge cloud and network architecture examples"
+    date: "2026-12-29"
+  - id: pt-handbook-12-5
+    title: "Cloud and Network Architecture Handbook, Section 12.5: Traffic Shaping and Rate Limits"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch12-load-balancing.qmd"
+  - id: pt-handbook-17-1
+    title: "Cloud and Network Architecture Handbook, Section 17.1: Sizing and Load Models"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch17-performance-capacity-and-observability.qmd"
+  - id: pt-handbook-17-2
+    title: "Cloud and Network Architecture Handbook, Section 17.2: Autoscaling"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch17-performance-capacity-and-observability.qmd"
+  - id: pt-handbook-17-3
+    title: "Cloud and Network Architecture Handbook, Section 17.3: Network Latency and Throughput"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch17-performance-capacity-and-observability.qmd"
+  - id: pt-handbook-17-6
+    title: "Cloud and Network Architecture Handbook, Section 17.6: Worked Example — Peak Week Capacity for the Web Shop"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch17-performance-capacity-and-observability.qmd"
+  - id: pt-handbook-17-4
+    title: "Cloud and Network Architecture Handbook, Section 17.4: What to Measure in Infrastructure"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-29"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch17-performance-capacity-and-observability.qmd"

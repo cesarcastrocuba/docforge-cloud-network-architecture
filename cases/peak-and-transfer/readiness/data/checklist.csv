@@ -1,0 +1,19 @@
+id,pillar,question,status,risk,evidence,owner,due
+OE-01,operational-excellence,"Does the peak dashboard start with checkout success and latency by country, then gateway, service and resource signals?",met,high,Dashboard reviewed in the load test of 31 October,Platform team,
+OE-02,operational-excellence,"Do quotas, connections and NAT ports alert at 70 % and 85 %, each linked to a runbook?",met,high,Alert rules listed per region; runbook links checked,Platform team,
+OE-03,operational-excellence,"Is the peak week rota staffed with an incident commander and on-call engineers for platform, checkout, payment and database?",partial,medium,Rota complete except the database engineer for the Saturday night,Head of digital commerce,2028-11-20
+OE-04,operational-excellence,Is the change freeze from 20 November to 4 December published to every team?,met,medium,Freeze notice sent on 6 November,Platform team lead,
+SE-01,security,"Are bots limited at the edge, with rules tested against last year's bot traffic?",met,high,Edge rules replayed against the year 2 Black Friday logs,Security architecture,
+SE-02,security,Do the raised quotas and larger instances keep the guardrails and private endpoints of the landing zone?,met,medium,Guardrail report after the changes of 12 October,Platform team,
+RE-01,reliability,"Did the load test pass with one zone removed, at 1.5 times the planned peak?",met,high,Load test report of 31 October: checkout p95 540 ms with zone B drained,Cloud and network architect,
+RE-02,reliability,"Do services keep a minimum number of pods per zone, so that topology-aware routing never overloads a zone?",met,high,Policy check on every deployment since August 2027,Platform team,
+RE-03,reliability,Is the second region's standby cluster pre-scaled for the peak week?,partial,high,Standby cluster at a third of the primary; pre-scale to half planned for 23 November,Platform team,2028-11-23
+RE-04,reliability,"Are external calls on the checkout path tested at peak rate, including the payment provider?",partial,low,"Provider stubbed in the load test because its test environment cannot take the peak rate; the provider confirmed capacity in writing",Payment team lead,2028-11-22
+RE-05,reliability,Do confirmation e-mails go to a queue that can lag by an hour without harm?,met,medium,Queue lag test in the load test,Orders team,
+PE-01,performance-efficiency,Is capacity scaled in advance to plan plus 50 % headroom six hours before the start?,met,high,Scaling change prepared and rehearsed in staging; runs at 18:00 on 23 November,Platform team,
+PE-02,performance-efficiency,"Is the database on a larger instance for the month, with a read replica for catalogue reads?",met,high,Instance changed on 2 November; replica serving catalogue reads,Database engineer,
+PE-03,performance-efficiency,Were quotas for search and compute raised six weeks before?,met,high,Provider confirmations of 12 October,Platform team lead,
+PE-04,performance-efficiency,Is the year 2 query regression covered by a query plan check in the pipeline?,met,medium,Plan check on the ten heaviest queries since January 2028,Orders team,
+CO-01,cost-optimization,Is the extra capacity scaled back after the peak week by a scheduled change?,met,low,Scheduled change for 4 December,Platform team,
+CO-02,cost-optimization,Are telemetry volumes at the peak within the collector budget?,met,low,Checkout traces sampled at 10 %; all errors kept,Platform team,
+SU-01,sustainability,Are load test environments switched off when idle?,met,low,Environments deleted after each run,Platform team,

@@ -1,0 +1,5 @@
+summary: "Peak week readiness for about 210,000 orders on Black Friday: capacity ahead of time, quotas six weeks before, a load test at 1.5 times the peak with one zone removed, and the provider stubbed."
+section: "17.6, 17.1, 17.4"
+shows:
+  - "A go-with-conditions review of the order platform for the peak week"
+  - "A risk rated low because the test could not reach it"
