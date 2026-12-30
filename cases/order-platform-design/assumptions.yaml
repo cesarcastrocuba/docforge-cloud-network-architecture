@@ -15,9 +15,9 @@ assumptions:
     why: "The handbook gives the content of the design and the review, not when each document was issued."
     status: proposed
   - id: conditions
-    value: "the design authority's three conditions: sign-in from both regions; a regional failover test within six months of go-live; an owner for every task of the responsibility matrix, restore tests included"
+    value: "when each of the design authority's three conditions was met: sign-in from both regions from 21 September 2026; the load test at the planned Black Friday volume passed after the pod range rebuild of early September 2026; the regional failover test within six months of go-live planned for February 2027"
     used_in: [sad, case]
-    why: "The handbook gives three conditions, names the identity condition and the regional failover test within six months of go-live, and says that nobody owned restore testing until the matrix found it; it does not list the third."
+    why: "The handbook names the three conditions (sign-in from both regions, a regional failover test within six months of go-live, a load test at the planned Black Friday volume before go-live); it does not say when each was met."
     status: proposed
   - id: rehearsal
     value: "staging rehearsal on 6 October 2026: replica promoted in 3 minutes, sign-in from the second region working, order services started from the second region's registry copy; the full production failover kept for the first test after the peak"
@@ -30,12 +30,17 @@ assumptions:
     why: "The handbook names the four service models, the managed relational database, the cache, the self-run search cluster, the remaining virtual machines, the proxies and the four accounts, not every block or the engine's name; the engine follows the enterprise architecture cases."
     status: proposed
   - id: scenarios
-    value: "the fourteen scenarios' wording, owners, environments and fitness functions beyond the handbook's targets, budgets and test counts; the nine fitness functions marked as automated (release and continuous ones); the cost per order target of EUR 0.40 at the yearly average; the first-year results of QS-01, QS-05, QS-11 and QS-12 (cost per order EUR 0.43 at the yearly average volume, 96 % of cost allocated); the gaps of the staging zone test"
+    value: "the fourteen scenarios' wording, owners, environments and fitness functions beyond the handbook's targets, budgets and test counts; the nine fitness functions marked as automated (release and continuous ones); the cost per order target of EUR 0.40 at the yearly average; the first-year results of QS-01, QS-05, QS-11 and QS-12 (cost per order EUR 0.43 at the yearly average volume, 96 % of cost allocated); checkout at 690 ms at the 95th percentile in the Black Friday 2026 peak hour (QS-02, first peak); the February 2027 failover test in a planned window, excluded from the availability measure; the gaps of the staging zone test"
     used_in: [quality-scenarios, sad]
     why: "The handbook gives 14 targets with availability, recovery, checkout latency and cost per order, the latency budget, and three tests before every release, five monthly and six continuous; it does not give each scenario's wording or the cost figure."
     status: proposed
   - id: review-details
-    value: "the 24 findings beyond the six named in the handbook, their owners and due dates; the utility tree; the workshop length of one day with half a day of preparation per pillar owner; the participants; the callback endpoint's backends in zone A; the order history and returns services as the two broad roles; the 22 dependencies of the zone trace counted against the staging test"
+    value: "the 24 findings beyond the six named in the handbook, their owners and due dates; the utility tree; the workshop length of one day with half a day of preparation per pillar owner; the participants; the callback endpoint's backends in zone A; the order history and returns services as the two broad roles; the 22 dependencies of the zone trace counted against the staging test; the replica in the second region costing about a third as much as the full-size standby nodes, which makes the recovery capacity cost fall by about half"
     used_in: [arch-review]
     why: "The handbook gives 24 findings by pillar (6, 4, 5, 3, 4, 2), the four high findings, the medium query finding, the three fitness functions and the smaller standby; it does not list the other findings."
+    status: proposed
+  - id: identity-and-traffic
+    value: "the identity service's keys held in the retailer's own key service outside the provider, which both regions reach; tokens issued in one region accepted in the other; the identity team's roadmap for September 2026; the edge provider able to use the second region as an origin for static content and catalogue reads; container requests and limits revised from measured use after three months of production"
+    used_in: [sad]
+    why: "The handbook says sign-in ran in one region until the design authority's condition and that the edge provider fronts the platform; it does not describe the identity service's keys and tokens, the origin settings or the sizing review."
     status: proposed

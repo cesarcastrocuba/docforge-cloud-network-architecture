@@ -1,6 +1,6 @@
 id,title,severity,quality_attribute,status,owner,due,recommendation,scenario
 AR-01,Payment provider callback endpoint in one zone,high,Reliability,closed,Checkout team lead,2027-07-16,Spread the callback endpoint's backends over three zones and add zone spread of every endpoint as a fitness function,UT-01
-AR-02,Zone test in staging covers 14 of the 22 dependencies of checkout,high,Reliability,mitigated,Cloud and network architect,2027-10-15,Run a zone isolation game day each quarter that removes network paths and managed service nodes as well as cluster nodes,UT-01
+AR-02,Zone test in staging misses 8 of the 22 dependencies the May trace found,high,Reliability,mitigated,Cloud and network architect,2027-10-15,Run a zone isolation game day each quarter that removes network paths and managed service nodes as well as cluster nodes,UT-01
 AR-03,Batch scheduler on one virtual machine,medium,Reliability,closed,Order team,2027-07-30,Move the scheduler to the managed service already chosen after the zone incident,UT-01
 AR-04,Two second-region quotas below the primary's peak after growth,medium,Reliability,closed,Platform team lead,2027-08-31,Review the 23 listed limits in both regions six weeks before each peak,UT-02
 AR-05,Load balancer health checks test a static page only,low,Reliability,open,Platform team lead,2027-11-30,Check the checkout path's own dependencies in a deep health check used for regional health,UT-02

@@ -51,7 +51,7 @@ Chosen option: "Warm standby: database replica and scaled-down services in the s
 - **Database.** An asynchronous replica in the second region, fed over the peering between the transit hubs; the spike measured lag well below the 5-minute recovery point [@opd-handbook-10-2] [@opd-handbook-16-4].
 - **Services.** The same manifests deployed to the production cluster of the second region. Warm standby allows that cluster to run at reduced size and scale up on failover [@opd-handbook-16-2]; in the first year it runs at full production size, until the first peak has shown what it needs [@opd-assumptions].
 - **Static content and catalogue reads.** Served through the edge provider, which can use the second region as an origin [@opd-assumptions].
-- **Traffic.** Public DNS records changed by the runbook to the second region's load balancer [@opd-assumptions].
+- **Traffic.** Public DNS records changed by the runbook to the second region's load balancer [@opd-handbook-12-6].
 
 ```diagram
 type: deployment
