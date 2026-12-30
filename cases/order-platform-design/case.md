@@ -1,6 +1,6 @@
 ---
 title: The infrastructure design of the new order platform, and a sign-in that lived in one region
-summary: The retailer's first cloud and network architect designs the infrastructure of the new order platform in six weeks, writes its quality targets as tests, and a year later reviews checkout against the provider's framework; the design review finds customer sign-in in one region, and a finding rated medium slows checkout in December.
+summary: The retailer's first cloud and network architect designs the infrastructure of the new order platform in six weeks, writes its quality targets as tests, and eight months after go-live reviews checkout against the provider's framework; the design review finds customer sign-in in one region, and a finding rated medium slows checkout in December.
 source:
   title: Cloud and Network Architecture Handbook
   url: https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch01-cloud-and-network-architecture-foundations.qmd
@@ -17,7 +17,7 @@ named in brackets; figures marked *(assumed)* are illustrative and listed in `as
 Quillmere Retail Group sells in nine countries through about 180 own stores, the 40 stores of the
 acquired Vantmoor chain, a web shop, a mobile app and marketplaces. Online orders average about
 38,000 a day and reach about 190,000 on Black Friday; the peak hour in December is about four times
-the yearly average *(handbook 17.1, 4.6; A.4)*.
+the yearly average, and the Black Friday peak hour about 12 times *(handbook 17.1, 4.6; A.4)*.
 
 In year 1, 2026, the retailer named cloud and network architects for its four largest solutions: the
 order platform, the store edge platform, the data platform and the integration platform *(handbook
@@ -33,8 +33,9 @@ entry, recovery, identity and cost.
 - **An important business service.** Online ordering has an impact tolerance of 4 hours *(handbook
   1.6)*. The order database must recover with at most 5 minutes of lost data and within 1 hour after
   corruption or a failed database failover *(handbook 2.1; A.4)*.
-- **Peaks four times the average.** The December peak hour is about four times the yearly average,
-  and each order costs about nine service calls and four database writes *(handbook 2.2; A.4)*.
+- **Peaks up to 12 times the average.** The December peak hour is about four times the yearly
+  average and the Black Friday peak hour about 12 times *(handbook A.4)*. Each order costs about
+  nine service calls and four database writes *(handbook 2.2; A.4)*.
 - **An enterprise that already decided.** The infrastructure strategy set two EU regions of the
   primary provider, a landing zone with guardrails and an enterprise network with hubs in two
   colocation sites *(handbook 1.6)*.
@@ -54,7 +55,7 @@ entry, recovery, identity and cost.
 
 ## 4. The problem
 
-*What infrastructure lets the order platform take a December peak four times the average, recover
+*What infrastructure lets the order platform take a Black Friday peak hour 12 times the average, recover
 from a database failure within an hour and from the loss of a region within its 4-hour tolerance,
 and stay cheap enough outside peak?* The design must apply the enterprise's choices, not repeat them,
 and it must name the single points that redundancy hides.
@@ -97,7 +98,7 @@ cloud strategy cases), the payment provider's hosted page.
 1. Describe the infrastructure in views that share one list of components, with the decisions that
    matter recorded.
 2. Write the quality targets so that each has a number, a source and a test.
-3. Review the platform after its first year against the provider's framework and the enterprise's
+3. Review the platform eight months after go-live against the provider's framework and the enterprise's
    questions, and turn the findings into work.
 
 ## 9. Constraints
@@ -109,7 +110,7 @@ cloud strategy cases), the payment provider's hosted page.
 
 ## 10. Assumptions and open questions
 
-The calendar, the names of the conditions, the scenario details beyond the handbook's targets, the
+The calendar, the dates on which the conditions were met, the scenario details beyond the handbook's targets, the
 review's owners and dates are illustrative; `assumptions.yaml` lists them.
 
 ## 11. What is asked of the architect
@@ -117,7 +118,7 @@ review's owners and dates are illustrative; `assumptions.yaml` lists them.
 1. A **software architecture document** for the order platform's infrastructure, in arc42 form, with
    the decision records the design authority asked to see.
 2. **Quality scenarios** for the infrastructure targets.
-3. An **architecture review** of checkout after its first year.
+3. An **architecture review** of checkout eight months after go-live.
 
 ## How the documents answer the brief
 
@@ -145,7 +146,10 @@ review's owners and dates are illustrative; `assumptions.yaml` lists them.
   checkout and APIs during October. The old service was switched off on 3 November 2026. The first
   regional failover test, in February 2027, took 5 hours 40 minutes against the 4-hour tolerance
   *(handbook 1.6; dates assumed)*.
-- **A medium finding.** The first-year review rated a growth in database queries per checkout, from 6
+- **A single zone behind three.** In May 2027 card payments failed for 38 minutes: the one NAT
+  gateway, in zone A, carried payment egress for all three zones, and the cache had one node
+  *(handbook 15.6)*.
+- **A medium finding.** The July 2027 review rated a growth in database queries per checkout, from 6
   to 11, as medium. In December 2027 the database step took 380 ms against its 150 ms budget, and
   checkout rose to 1.4 seconds *(handbook 4.6)*.
 

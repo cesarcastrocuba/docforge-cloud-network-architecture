@@ -185,6 +185,16 @@ sources:
     title: "The infrastructure design of the new order platform, and a sign-in that lived in one region: illustrative assumptions (cases/order-platform-design/assumptions.yaml)"
     publisher: "DocForge cloud and network architecture examples"
     date: "2026-12-29"
+  - id: opd-handbook-6-6
+    title: "Cloud and Network Architecture Handbook, Section 6.6: Worked Example — One Cluster per Team or One per Environment"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-30"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/chapters/ch06-kubernetes-platform-architecture.qmd"
+  - id: opd-handbook-a-4
+    title: "Cloud and Network Architecture Handbook, Appendix A.4: Canonical Facts"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-30"
+    url: "https://github.com/cesarcastrocuba/handbook-cloud-network-architecture/blob/main/manuscript/appendices/appendix-a-worked-solution-cases.qmd"
   - id: opd-handbook-12-6
     title: "Cloud and Network Architecture Handbook, Section 12.6: Worked Example — Shifting Checkout Traffic between Regions"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"

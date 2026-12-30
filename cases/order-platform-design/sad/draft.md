@@ -28,7 +28,7 @@ document_control:
     - version: "1.1.0"
       date: "2026-10-20"
       author: "Cloud and network architect, order platform"
-      changes: "Conditions met or scheduled: sign-in from both regions, a staging recovery rehearsal before the move and the first regional failover test planned for February 2027, owners for every task; non-routed pod ranges after the August load test; quotas of the second region"
+      changes: "Conditions met or scheduled: sign-in from both regions; the load test at the planned Black Friday volume passed after the pod range rebuild; a staging recovery rehearsal before the move and the first regional failover test planned for February 2027; non-routed pod ranges after the August load test; quotas of the second region"
 ---
 
 # Introduction and Goals {#sec-introduction_and_goals}
@@ -60,8 +60,8 @@ The requirements page lists 14 quality targets, each with a test [@opd-handbook-
 | Priority | Quality | Goal |
 | :--- | :--- | :--- |
 | 1 | Availability | 99.9 % successful checkouts a month, measured from the customer's side [@opd-handbook-2-1] |
-| 2 | Recoverability | No data loss and minutes of interruption for a zone failure; RPO 5 minutes and RTO 1 hour after database corruption or a failed database failover; RPO 5 minutes and RTO 4 hours for a regional failure [@opd-handbook-16-1] |
-| 3 | Performance | Checkout below 800 ms at the 95th percentile, with the December peak hour at about four times the yearly average [@opd-handbook-2-1] [@opd-handbook-1-6] |
+| 2 | Recoverability | No data loss and minutes of interruption for a zone failure; RPO 5 minutes and RTO 1 hour after database corruption or a failed database failover; RPO 5 minutes and RTO 4 hours for a regional failure; RTO 24 hours after a destructive attack such as ransomware [@opd-handbook-16-1] |
+| 3 | Performance | Checkout below 800 ms at the 95th percentile up to the Black Friday peak hour, about 12 times the yearly average; the December peak hour is about four times [@opd-handbook-2-1] [@opd-handbook-a-4] |
 | 4 | Cost | Cost per order reported monthly; recovery capacity paid for only where the targets need it [@opd-handbook-2-1] |
 
 : Quality goals {#tbl-quality-goals}
@@ -156,7 +156,7 @@ relations:
 
 | Quality goal | Approach | Where |
 | :--- | :--- | :--- |
-| Availability | Services active-active in three zones of the primary region, sized so two zones carry the December peak | @sec-deployment_view |
+| Availability | Services active-active in three zones of the primary region, sized so two zones carry the Black Friday peak hour, about 12 times the yearly average [@opd-handbook-a-4] | @sec-deployment_view |
 | Recoverability | Database standby in another zone; asynchronous replica in the second region; warm standby of the services there | Decision record 0001 |
 | Recoverability | Customer sign-in available from both regions | Decision record 0002 |
 | Performance | A latency budget for checkout; read replica for order search and reporting; scaling on requests and queue depth | @sec-runtime_view |
@@ -285,7 +285,7 @@ The first test put the database step at 310 ms, from 14 queries per checkout. Th
 
 ## Scenario 2: A zone fails {#sec-runtime_zone}
 
-The services run in all three zones and two zones carry the December peak, so the balancer's health checks remove the failed zone's backends and the others take its load [@opd-handbook-15-2]. The database fails over to its standby in another zone; the spike measured 2 to 4 minutes, during which checkout writes fail and are retried by the customer [@opd-handbook-1-6]. The target is no data loss and minutes of interruption [@opd-handbook-16-1].
+The services run in all three zones and two zones carry the Black Friday peak hour, so the balancer's health checks remove the failed zone's backends and the others take its load [@opd-handbook-15-2]. The database fails over to its standby in another zone; the spike measured 2 to 4 minutes, during which checkout writes fail and are retried by the customer [@opd-handbook-1-6]. The target is no data loss and minutes of interruption [@opd-handbook-16-1].
 
 ## Scenario 3: The primary region is lost {#sec-runtime_region}
 
@@ -415,8 +415,8 @@ The 14 targets of the requirements page each have a test: three run before every
 
 | Id | Stimulus | Response measure | Test |
 | :--- | :--- | :--- | :--- |
-| QS-02 | December peak hour, about four times the yearly average | Checkout below 800 ms at the 95th percentile | Load test before every peak |
-| QS-04 | Loss of one zone | No data loss, minutes of interruption | Monthly zone test in staging |
+| QS-02 | Black Friday peak hour, about 12 times the yearly average, and the December peak | Checkout below 800 ms at the 95th percentile | Load test at the peak mix before every release that changes the checkout path |
+| QS-04 | Loss of one zone | No committed order lost and checkout back within 5 minutes | Monthly zone test in staging |
 | QS-05 | Corruption of the order database | Restored within 1 hour, at most 5 minutes lost | Monthly restore test |
 | QS-06 | Loss of the primary region | Ordering back within 4 hours; at most 5 minutes of data lost | Regional failover test twice a year |
 

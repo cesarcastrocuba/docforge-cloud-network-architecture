@@ -40,11 +40,11 @@ document_control:
 
 # Executive Summary {#sec-executive_summary}
 
-Checkout has run on the new order platform since October 2026. It takes about 38,000 orders on a normal day and took about 190,000 on Black Friday, and it supports online ordering, whose impact tolerance is 4 hours [@opd-handbook-4-6]. In its first months it went through a regional failover test that took 5 hours 40 minutes, an eviction of checkout pods and a zone incident in which card payments failed for 38 minutes [@opd-handbook-1-6] [@opd-assumptions].
+Checkout has run on the new order platform since October 2026. It takes about 38,000 orders on a normal day and took about 190,000 on Black Friday, and it supports online ordering, whose impact tolerance is 4 hours [@opd-handbook-4-6]. In its first months it went through a regional failover test that took 5 hours 40 minutes, an eviction of checkout pods and a zone incident in which card payments failed for 38 minutes [@opd-handbook-1-6] [@opd-handbook-6-6] [@opd-handbook-15-6].
 
 The review used the primary provider's well-architected framework, its serverless lens for the notification functions and the enterprise's 18 questions [@opd-handbook-4-6]. It found **24 findings, four of them high**: a payment callback endpoint in one zone, a zone test that missed eight of checkout's dependencies, two workload roles that could write every order table, and failover steps still done by hand.
 
-**Verdict: fit for the next peak once the four high findings are fixed.** By 30 July 2027 two high findings were closed and two were mitigated. Failover automation is to be verified in the August test. The zone isolation game day first runs in mid-October, at the start of the peak season. Three findings became fitness functions. The standby cluster now runs at a third of the primary's size. That cuts its node cost by two thirds; the database replica does not shrink, so checkout's recovery capacity cost falls by about half [@opd-handbook-4-6].
+**Verdict: fit for the next peak once the four high findings are fixed.** By 30 July 2027 two high findings were closed and two were mitigated. Failover automation is to be verified in the August test. The zone isolation game day first runs in mid-October, at the start of the peak season. Three findings became fitness functions. The standby cluster now runs at a third of the primary's size. That cuts its node cost by two thirds. The database replica does not shrink and costs about a third as much as the full-size standby nodes, so checkout's recovery capacity cost falls by about half [@opd-handbook-4-6] [@opd-assumptions].
 
 One medium finding deserves the sponsor's attention: database queries per checkout have grown from 6 to 11 in eight months, against a budget built on 6 [@opd-handbook-4-6]. The order team accepted it for next year's plan.
 
@@ -77,12 +77,12 @@ One medium finding deserves the sponsor's attention: database queries per checko
 
 : Findings by pillar [@opd-handbook-4-6] {#tbl-pillars}
 
-The findings table below files each finding under an ISO/IEC 25010 characteristic: cost, performance and sustainability findings appear as performance efficiency, operations findings as maintainability.
+The findings table below files each finding under an ISO/IEC 25010 characteristic: cost, performance and sustainability findings appear as performance efficiency, operations findings as maintainability. This is a convention of the review, not part of the standard, which names neither cost nor sustainability; the pillar stays in each finding's title.
 
 # Business Drivers {#sec-business_drivers}
 
 - Online ordering must stay within its 4-hour tolerance, and the regional failover had not yet done so [@opd-handbook-1-6].
-- The December peak hour is about four times the yearly average; peak season starts in October [@opd-handbook-1-6].
+- The December peak hour is about four times the yearly average and the Black Friday peak hour about 12 times; peak season starts in October [@opd-handbook-a-4].
 - The head of digital commerce wants no release freeze in the peak season.
 - Finance asked why the platform's monthly cost had risen faster than its orders [@opd-assumptions].
 
@@ -139,7 +139,7 @@ The workshop walked through three scenarios in depth.
 
 # Sensitivity Points and Trade-offs {#sec-sensitivity_points_and_trade_offs}
 
-- **Standby size** is a trade-off between cost and recovery time. A third of the primary's nodes cuts the standby cluster's node cost by two thirds; the database replica does not shrink, so checkout's recovery capacity cost falls by about half. The runbook must scale the standby before traffic moves [@opd-handbook-4-6].
+- **Standby size** is a trade-off between cost and recovery time. A third of the primary's nodes cuts the standby cluster's node cost by two thirds. The database replica does not shrink and costs about a third as much as the full-size standby nodes, so checkout's recovery capacity cost falls by about half. The runbook must scale the standby before traffic moves [@opd-handbook-4-6].
 - **Queries per checkout** are a sensitivity point for latency: at the peak, each query adds load to one primary database whose step has a 150 ms budget [@opd-handbook-2-3].
 
 # Recommendations {#sec-recommendations}

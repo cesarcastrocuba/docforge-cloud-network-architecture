@@ -35,7 +35,7 @@ The identity service belongs to the digital identity team, not to the order plat
 - Recovery within the 4-hour tolerance means recovery of what customers do, which starts with signing in [@opd-handbook-1-6].
 - A dependency that runs in one region cancels the second region of everything that depends on it [@opd-handbook-15-3].
 - The web shop and checkout move to the platform in October 2026, before the peak; any change must be ready by then [@opd-assumptions].
-- The identity service holds the most sensitive customer data, whose keys are held outside the provider [@opd-assumptions].
+- The identity service holds the most sensitive customer data, whose keys are held in the retailer's own key service, outside the provider [@opd-assumptions].
 
 # Considered Options {#sec-options}
 
@@ -49,7 +49,7 @@ Chosen option: "Deploy the identity service in the second region before go-live"
 
 - **What runs where.** The identity service runs in both regions; its user store replicates to the second region; tokens issued in one region are accepted in the other [@opd-assumptions].
 - **Who does it.** The digital identity team, with the order platform's architect, on the identity team's roadmap for September 2026 [@opd-assumptions].
-- **The other conditions.** A regional failover test within six months of go-live, and an owner for every task of the responsibility matrix [@opd-assumptions].
+- **The other conditions.** A regional failover test within six months of go-live, and a load test at the planned Black Friday volume before go-live [@opd-handbook-1-6].
 
 ## Consequences {#sec-consequences}
 
@@ -57,7 +57,7 @@ Chosen option: "Deploy the identity service in the second region before go-live"
 - Good, because the resilience view now lists every service the platform calls, with its regions; the list starts the next dependency review [@opd-handbook-15-3].
 - Bad, because the identity team runs a second deployment and its replication, at a cost the order platform does not see.
 - Bad, because sessions in the cache are lost on failover, and customers sign in again.
-- Neutral, because the key operations of the identity service already cross to the retailer's sites, from both regions.
+- Neutral, because the identity service's keys are held in the retailer's own key service, which both regions already reach.
 
 ## Confirmation {#sec-confirmation}
 
