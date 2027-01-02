@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 649.8 442.2" width="649.8pt" height="442.2pt" role="img">
+<title>Diagram</title>
+<desc>The production spoke holds three tiers in each of three zones. The entry subnets hold the regional load balancer and the zone's NAT gateway; the application subnets hold the cluster nodes, whose pods take addresses from a non-routed range; the data subnets hold the private endpoints of the database and the cache, and the search cluster's virtual machines. The load balancer routes to the nodes, pods call the private endpoints and leave through the NAT gateway to the payment provider.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="1.0" y="1.0" width="642.8" height="273.2" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="173.0" y1="63.0" x2="242.4" y2="63.0" stroke="#707070" stroke-width="1"/>
+<polygon points="242.4,63.0 234.4,67.0 234.4,59.0" fill="#707070"/>
+<line x1="402.4" y1="63.0" x2="471.8" y2="63.0" stroke="#707070" stroke-width="1"/>
+<polygon points="471.8,63.0 463.8,67.0 463.8,59.0" fill="#707070"/>
+<line x1="551.8" y1="113.0" x2="551.8" y2="145.0" stroke="#707070" stroke-width="1"/>
+<polygon points="551.8,145.0 547.8,137.0 555.8,137.0" fill="#707070"/>
+<polyline points="471.8,86.0 418.4,86.0 418.4,172.0 173.0,172.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="173.0,172.0 181.0,168.0 181.0,176.0" fill="#707070"/>
+<line x1="128.0" y1="245.0" x2="128.0" y2="314.2" stroke="#707070" stroke-width="1"/>
+<polygon points="128.0,314.2 124.0,306.2 132.0,306.2" fill="#707070"/>
+<rect x="13.0" y="13.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="8.0" y="20.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="8.0" y="27.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="93.0" y="55.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">Load balancer</text>
+<text x="93.0" y="67.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: Entry /26 x 3]</text>
+<text x="93.0" y="78.9" font-size="9.0" text-anchor="middle" fill="#000000">Layer 7, three zones</text>
+<rect x="242.4" y="13.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="237.4" y="20.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="237.4" y="27.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="322.4" y="55.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">Cluster nodes</text>
+<text x="322.4" y="67.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: Nodes /23 x 3]</text>
+<text x="322.4" y="78.9" font-size="9.0" text-anchor="middle" fill="#000000">Three node pools</text>
+<rect x="471.8" y="13.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="466.8" y="20.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="466.8" y="27.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="551.8" y="55.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">Pods</text>
+<text x="551.8" y="67.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: Non-routed /16]</text>
+<text x="551.8" y="78.9" font-size="9.0" text-anchor="middle" fill="#000000">Not advertised</text>
+<rect x="13.0" y="145.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="8.0" y="152.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="8.0" y="159.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="93.0" y="187.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">NAT gateways</text>
+<text x="93.0" y="199.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: Entry /26 x 3]</text>
+<text x="93.0" y="210.9" font-size="9.0" text-anchor="middle" fill="#000000">One per zone</text>
+<rect x="471.8" y="145.0" width="160.0" height="100.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="466.8" y="152.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="466.8" y="159.0" width="12.0" height="7.0" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="551.8" y="187.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#000000">Private endpoints</text>
+<text x="551.8" y="199.6" font-size="9.0" text-anchor="middle" fill="#000000">[Component: Data /26 x 3]</text>
+<text x="551.8" y="210.9" font-size="9.0" text-anchor="middle" fill="#000000">Database, cache</text>
+<rect x="13.0" y="314.2" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="93.0" y="357.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Payment provider</text>
+<text x="93.0" y="368.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="93.0" y="380.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Internet</text>
+<rect x="192.7" y="57.0" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="207.7" y="66.5" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="417.7" y="57.0" width="38.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="437.1" y="66.5" font-size="8.0" text-anchor="middle" fill="#222222">Overlay</text>
+<rect x="521.4" y="119.0" width="60.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="551.8" y="128.5" font-size="8.0" text-anchor="middle" fill="#222222">Private link</text>
+<rect x="280.7" y="166.0" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="295.7" y="175.5" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="106.4" y="277.6" width="43.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="128.0" y="287.1" font-size="8.0" text-anchor="middle" fill="#222222">Internet</text>
+<rect x="5.0" y="256.0" width="103.0" height="13.2" fill="#FFFFFF"/>
+<text x="7.0" y="268.2" font-size="9.0" text-anchor="start" fill="#444444">Production spoke /20</text>
+<g class="diagram-legend">
+<rect x="20.0" y="422.2" width="26.0" height="14.0" rx="6" ry="6" fill="#85BBF0" stroke="#85BBF0" stroke-width="1"/>
+<rect x="20.0" y="425.8" width="11.7" height="3.9" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<rect x="20.0" y="429.7" width="11.7" height="3.9" fill="#FFFFFF" stroke="#85BBF0" stroke-width="1"/>
+<text x="51.0" y="432.2" font-size="8.0" text-anchor="start" fill="#444444">Component</text>
+<rect x="106.6" y="422.2" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="137.6" y="432.2" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="259.2" y="423.2" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="290.2" y="432.2" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="341.4" y1="429.2" x2="367.4" y2="429.2" stroke="#707070" stroke-width="1"/>
+<polygon points="367.4,429.2 359.4,433.2 359.4,425.2" fill="#707070"/>
+<text x="372.4" y="432.2" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

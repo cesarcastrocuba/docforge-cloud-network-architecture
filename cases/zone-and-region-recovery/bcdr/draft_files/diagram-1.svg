@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678.8 315.5" width="678.8pt" height="315.5pt" role="img">
+<title>Diagram</title>
+<desc>In the primary region the order services run in three zones with the database and its standby. The second EU region holds the standby cluster and the database replica, used after a regional failure. The vault, in a separate organization, holds code, signed images, immutable data copies, keys and the recovery identity, used to build clean accounts after an attack.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="6.0" y="14.0" width="184.0" height="273.5" fill="none" stroke="#444444" stroke-width="1"/>
+<rect x="259.4" y="14.0" width="184.0" height="273.5" fill="none" stroke="#444444" stroke-width="1"/>
+<rect x="488.8" y="14.0" width="184.0" height="273.5" fill="none" stroke="#444444" stroke-width="1"/>
+<line x1="178.0" y1="225.5" x2="271.4" y2="225.5" stroke="#707070" stroke-width="1"/>
+<polygon points="271.4,225.5 263.4,229.5 263.4,221.5" fill="#707070"/>
+<polyline points="178.0,63.5 251.4,63.5 251.4,6.0 480.8,6.0 480.8,63.5 500.8,63.5" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="500.8,63.5 492.8,67.5 492.8,59.5" fill="#707070"/>
+<line x1="580.8" y1="143.5" x2="580.8" y2="175.5" stroke="#707070" stroke-width="1"/>
+<polygon points="580.8,175.5 576.8,167.5 584.8,167.5" fill="#707070"/>
+<rect x="18.0" y="43.5" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="98.0" y="86.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order services</text>
+<text x="98.0" y="98.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Three zones]</text>
+<text x="98.0" y="109.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Two zones carry the peak</text>
+<path d="M 18.0,187.5 L 18.0,263.5 A 80.0,12.0 0 0 0 178.0,263.5 L 178.0,187.5 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="98.0" cy="187.5" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="98.0" y="224.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order database</text>
+<text x="98.0" y="236.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: Standby in other</text>
+<text x="98.0" y="247.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">zone]</text>
+<text x="98.0" y="259.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Failover 2 to 4 min</text>
+<rect x="271.4" y="43.5" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="351.4" y="80.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Standby cluster</text>
+<text x="351.4" y="92.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: A third of</text>
+<text x="351.4" y="103.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">primary]</text>
+<text x="351.4" y="115.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Scaled before traffic</text>
+<path d="M 271.4,187.5 L 271.4,263.5 A 80.0,12.0 0 0 0 431.4,263.5 L 431.4,187.5 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="351.4" cy="187.5" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="351.4" y="218.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Replica</text>
+<text x="351.4" y="230.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: Asynchronous]</text>
+<text x="351.4" y="241.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Lag below 20 s</text>
+<path d="M 500.8,55.5 L 500.8,131.5 A 80.0,12.0 0 0 0 660.8,131.5 L 660.8,55.5 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="580.8" cy="55.5" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="580.8" y="86.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Vault copies</text>
+<text x="580.8" y="98.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: Immutable, 35 days]</text>
+<text x="580.8" y="109.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Code, images, data, keys</text>
+<rect x="500.8" y="175.5" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="580.8" y="212.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Clean accounts</text>
+<text x="580.8" y="224.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Built from the</text>
+<text x="580.8" y="235.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">vault]</text>
+<text x="580.8" y="247.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Rebuild after attack</text>
+<rect x="194.3" y="219.5" width="60.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="224.7" y="229.0" font-size="8.0" text-anchor="middle" fill="#222222">Asynchronous</text>
+<rect x="337.9" y="0.0" width="56.4" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="366.1" y="9.5" font-size="8.0" text-anchor="middle" fill="#222222">Weekly copy</text>
+<rect x="557.0" y="149.5" width="47.6" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="580.8" y="159.0" font-size="8.0" text-anchor="middle" fill="#222222">Pipelines</text>
+<rect x="10.0" y="19.0" width="152.5" height="24.5" fill="#FFFFFF"/>
+<text x="12.0" y="29.0" font-size="9.0" text-anchor="start" fill="#444444">Primary EU region · Production</text>
+<text x="12.0" y="40.2" font-size="9.0" text-anchor="start" fill="#444444">organization</text>
+<rect x="263.4" y="19.0" width="147.6" height="24.5" fill="#FFFFFF"/>
+<text x="265.4" y="29.0" font-size="9.0" text-anchor="start" fill="#444444">Second EU region · Production</text>
+<text x="265.4" y="40.2" font-size="9.0" text-anchor="start" fill="#444444">organization</text>
+<rect x="492.8" y="19.0" width="127.8" height="24.5" fill="#FFFFFF"/>
+<text x="494.8" y="29.0" font-size="9.0" text-anchor="start" fill="#444444">Recovery vault · Separate</text>
+<text x="494.8" y="40.2" font-size="9.0" text-anchor="start" fill="#444444">organization</text>
+<g class="diagram-legend">
+<rect x="20.0" y="295.5" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="51.0" y="305.5" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 106.6,299.0 L 106.6,306.0 A 13.0,3.5 0 0 0 132.6,306.0 L 132.6,299.0 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="119.6" cy="299.0" rx="13.0" ry="3.5" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="137.6" y="305.5" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="188.8" y="296.5" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="219.8" y="305.5" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="301.8" y1="302.5" x2="327.8" y2="302.5" stroke="#707070" stroke-width="1"/>
+<polygon points="327.8,302.5 319.8,306.5 319.8,298.5" fill="#707070"/>
+<text x="332.8" y="305.5" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

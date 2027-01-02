@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 907.7 484.8" width="907.7pt" height="484.8pt" role="img">
+<title>Diagram</title>
+<desc>The edge provider sends requests to the load balancer in the entry subnets of the production spoke, which routes to the cluster nodes. In version 1.0 the nodes hosted routable pods with addresses from the node subnets; version 1.1 retires them and hosts non-routed pods from a /16 per cluster. Pods reach the private endpoints of the database and cache and the search cluster, and call the payment provider through the NAT gateways. Warehouse calls pass the central firewalls of the transit hub and reach the load balancer over the peering.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="141.8" y="6.0" width="759.9" height="321.8" fill="none" stroke="#444444" stroke-width="1"/>
+<rect x="150.2" y="24.2" width="120.8" height="109.2" fill="none" stroke="#444444" stroke-width="1"/>
+<rect x="302.8" y="29.9" width="590.5" height="289.5" fill="none" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="286.2" x2="628.3" y2="286.2" stroke="#707070" stroke-width="1"/>
+<polygon points="628.3,286.2 620.3,290.2 620.3,282.2" fill="#707070"/>
+<polyline points="656.5,253.5 656.5,250.6 539.6,250.6 539.6,112.5" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="539.6,112.5 543.6,120.5 535.6,120.5" fill="#707070"/>
+<line x1="463.7" y1="83.8" x2="415.2" y2="83.8" stroke="#707070" stroke-width="1"/>
+<polygon points="415.2,83.8 423.2,79.8 423.2,87.8" fill="#707070"/>
+<line x1="567.7" y1="83.8" x2="628.3" y2="83.8" stroke="#707070" stroke-width="1"/>
+<polygon points="628.3,83.8 620.3,87.8 620.3,79.8" fill="#707070"/>
+<line x1="680.3" y1="119.4" x2="680.3" y2="170.2" stroke="#707070" stroke-width="1"/>
+<polygon points="680.3,170.2 676.3,162.2 684.3,162.2" fill="#707070"/>
+<polyline points="732.3,83.8 832.9,83.8 832.9,177.1" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="832.9,177.1 828.9,169.1 836.9,169.1" fill="#707070"/>
+<line x1="832.9" y1="234.6" x2="832.9" y2="385.5" stroke="#707070" stroke-width="1"/>
+<polygon points="832.9,385.5 828.9,377.5 836.9,377.5" fill="#707070"/>
+<polyline points="210.6,125.0 210.6,278.2 628.3,278.2" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="628.3,278.2 620.3,282.2 620.3,274.2" fill="#707070"/>
+<rect x="6.0" y="253.5" width="104.0" height="57.5" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="58.0" y="269.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Edge provider</text>
+<text x="58.0" y="281.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System:</text>
+<text x="58.0" y="292.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">CDN and WAF]</text>
+<text x="58.0" y="303.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Public entry</text>
+<rect x="780.9" y="385.5" width="104.0" height="71.2" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="832.9" y="401.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Payment</text>
+<text x="832.9" y="415.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">provider</text>
+<text x="832.9" y="427.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System:</text>
+<text x="832.9" y="438.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Internet]</text>
+<text x="832.9" y="449.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Hosted page</text>
+<rect x="158.6" y="42.5" width="104.0" height="82.5" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="210.6" y="58.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Central</text>
+<text x="210.6" y="72.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">firewalls</text>
+<text x="210.6" y="84.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Hub</text>
+<text x="210.6" y="95.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">inspection]</text>
+<text x="210.6" y="106.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Data centre and</text>
+<text x="210.6" y="117.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">internet</text>
+<rect x="628.3" y="253.5" width="104.0" height="57.5" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="680.3" y="269.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Load balancer</text>
+<text x="680.3" y="281.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Entry</text>
+<text x="680.3" y="292.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">/26 per zone]</text>
+<text x="680.3" y="303.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Layer 7</text>
+<rect x="780.9" y="177.1" width="104.0" height="57.5" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="832.9" y="193.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">NAT gateways</text>
+<text x="832.9" y="204.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Entry</text>
+<text x="832.9" y="216.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">/26 per zone]</text>
+<text x="832.9" y="227.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Payment egress</text>
+<rect x="463.7" y="55.0" width="104.0" height="57.5" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="515.7" y="71.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Cluster nodes</text>
+<text x="515.7" y="82.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Nodes</text>
+<text x="515.7" y="94.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">/23 per zone]</text>
+<text x="515.7" y="105.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Three node pools</text>
+<rect x="311.2" y="48.1" width="104.0" height="71.2" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="363.2" y="64.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Retired ·</text>
+<text x="363.2" y="77.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Routable pods</text>
+<text x="363.2" y="89.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: From</text>
+<text x="363.2" y="100.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">the node /23s]</text>
+<text x="363.2" y="112.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">First design</text>
+<rect x="628.3" y="48.1" width="104.0" height="71.2" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="680.3" y="64.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">New ·</text>
+<text x="680.3" y="77.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Non-routed pods</text>
+<text x="680.3" y="89.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: /16</text>
+<text x="680.3" y="100.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">per cluster]</text>
+<text x="680.3" y="112.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Not advertised</text>
+<rect x="628.3" y="170.2" width="104.0" height="71.2" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="680.3" y="186.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Private</text>
+<text x="680.3" y="200.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">endpoints</text>
+<text x="680.3" y="211.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Data</text>
+<text x="680.3" y="223.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">/26 per zone]</text>
+<text x="680.3" y="234.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Database, cache</text>
+<rect x="354.2" y="280.2" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="369.2" y="289.8" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="524.6" y="175.6" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="539.6" y="185.1" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="426.3" y="77.8" width="34.4" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="443.5" y="87.2" font-size="8.0" text-anchor="middle" fill="#222222">Routed</text>
+<rect x="574.6" y="77.8" width="38.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="594.0" y="87.2" font-size="8.0" text-anchor="middle" fill="#222222">Overlay</text>
+<rect x="649.9" y="138.8" width="60.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="680.3" y="148.3" font-size="8.0" text-anchor="middle" fill="#222222">Private link</text>
+<rect x="767.6" y="77.8" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="782.6" y="87.2" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="811.3" y="304.1" width="43.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="832.9" y="313.6" font-size="8.0" text-anchor="middle" fill="#222222">Internet</text>
+<rect x="400.1" y="272.2" width="38.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="419.5" y="281.8" font-size="8.0" text-anchor="middle" fill="#222222">Peering</text>
+<rect x="145.8" y="11.0" width="88.2" height="13.2" fill="#FFFFFF"/>
+<text x="147.8" y="21.0" font-size="9.0" text-anchor="start" fill="#444444">Primary EU region</text>
+<rect x="154.2" y="29.2" width="58.4" height="13.2" fill="#FFFFFF"/>
+<text x="156.2" y="39.2" font-size="9.0" text-anchor="start" fill="#444444">Transit hub</text>
+<rect x="306.8" y="34.9" width="103.0" height="13.2" fill="#FFFFFF"/>
+<text x="308.8" y="44.9" font-size="9.0" text-anchor="start" fill="#444444">Production spoke /20</text>
+<g class="diagram-legend">
+<rect x="20.0" y="464.8" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="51.0" y="474.8" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="172.6" y="464.8" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="203.6" y="474.8" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="259.2" y="464.8" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="290.2" y="474.8" font-size="8.0" text-anchor="start" fill="#444444">Retired container</text>
+<rect x="381.0" y="465.8" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="412.0" y="474.8" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="494.0" y1="471.8" x2="520.0" y2="471.8" stroke="#707070" stroke-width="1"/>
+<polygon points="520.0,471.8 512.0,475.8 512.0,467.8" fill="#707070"/>
+<text x="525.0" y="474.8" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

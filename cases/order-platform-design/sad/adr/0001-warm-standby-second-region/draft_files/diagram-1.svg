@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 642.8 320.8" width="642.8pt" height="320.8pt" role="img">
+<title>Diagram</title>
+<desc>Customers reach the edge provider, which sends traffic to the order services in the primary region. The services write orders to the primary database, which replicates asynchronously to the replica in the second region. Standby services in the second region, at full size in the first year, wait for a failover and would use the promoted replica.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="223.4" y="6.0" width="413.4" height="130.2" fill="none" stroke="#444444" stroke-width="1"/>
+<rect x="223.4" y="162.5" width="413.4" height="130.2" fill="none" stroke="#444444" stroke-width="1"/>
+<line x1="166.0" y1="74.2" x2="235.4" y2="74.2" stroke="#707070" stroke-width="1"/>
+<polygon points="235.4,74.2 227.4,78.2 227.4,70.2" fill="#707070"/>
+<line x1="395.4" y1="74.2" x2="464.8" y2="74.2" stroke="#707070" stroke-width="1"/>
+<polygon points="464.8,74.2 456.8,78.2 456.8,70.2" fill="#707070"/>
+<line x1="544.8" y1="124.2" x2="544.8" y2="180.8" stroke="#707070" stroke-width="1"/>
+<polygon points="544.8,180.8 540.8,172.8 548.8,172.8" fill="#707070"/>
+<line x1="395.4" y1="230.8" x2="464.8" y2="230.8" stroke="#707070" stroke-width="1"/>
+<polygon points="464.8,230.8 456.8,234.8 456.8,226.8" fill="#707070"/>
+<rect x="6.0" y="24.2" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="86.0" y="67.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Edge provider</text>
+<text x="86.0" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="86.0" y="90.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Delivery, web protection</text>
+<rect x="235.4" y="24.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="315.4" y="67.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order services</text>
+<text x="315.4" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Three zones]</text>
+<text x="315.4" y="90.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Full size</text>
+<path d="M 464.8,36.2 L 464.8,112.2 A 80.0,12.0 0 0 0 624.8,112.2 L 624.8,36.2 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="544.8" cy="36.2" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="544.8" y="67.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order database</text>
+<text x="544.8" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: Managed PostgreSQL]</text>
+<text x="544.8" y="90.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Standby in other zone</text>
+<rect x="235.4" y="180.8" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="315.4" y="223.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Standby services</text>
+<text x="315.4" y="235.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Same manifests]</text>
+<text x="315.4" y="246.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Full size in year 1</text>
+<path d="M 464.8,192.8 L 464.8,268.8 A 80.0,12.0 0 0 0 624.8,268.8 L 624.8,192.8 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="544.8" cy="192.8" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="544.8" y="223.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Replica</text>
+<text x="544.8" y="235.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: Managed PostgreSQL]</text>
+<text x="544.8" y="246.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Asynchronous</text>
+<rect x="185.7" y="68.2" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="200.7" y="77.8" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="419.5" y="68.2" width="21.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="430.1" y="77.8" font-size="8.0" text-anchor="middle" fill="#222222">SQL</text>
+<rect x="514.4" y="146.5" width="60.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="544.8" y="156.0" font-size="8.0" text-anchor="middle" fill="#222222">Asynchronous</text>
+<rect x="419.5" y="224.8" width="21.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="430.1" y="234.2" font-size="8.0" text-anchor="middle" fill="#222222">SQL</text>
+<rect x="227.4" y="11.0" width="192.1" height="13.2" fill="#FFFFFF"/>
+<text x="229.4" y="21.0" font-size="9.0" text-anchor="start" fill="#444444">Primary EU region · Production account</text>
+<rect x="227.4" y="167.5" width="187.2" height="13.2" fill="#FFFFFF"/>
+<text x="229.4" y="177.5" font-size="9.0" text-anchor="start" fill="#444444">Second EU region · Production account</text>
+<g class="diagram-legend">
+<rect x="20.0" y="300.8" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="51.0" y="310.8" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="172.6" y="300.8" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="203.6" y="310.8" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 259.2,304.2 L 259.2,311.2 A 13.0,3.5 0 0 0 285.2,311.2 L 285.2,304.2 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="272.2" cy="304.2" rx="13.0" ry="3.5" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="290.2" y="310.8" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="341.4" y="301.8" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="372.4" y="310.8" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="454.4" y1="307.8" x2="480.4" y2="307.8" stroke="#707070" stroke-width="1"/>
+<polygon points="480.4,307.8 472.4,311.8 472.4,303.8" fill="#707070"/>
+<text x="485.4" y="310.8" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

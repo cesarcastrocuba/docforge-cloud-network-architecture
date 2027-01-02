@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 991.0 280.2" width="991.0pt" height="280.2pt" role="img">
+<title>Diagram</title>
+<desc>The shared production cluster of the primary region holds the order platform's namespaces in the mesh and a mesh gateway. The stock reconciliation export in the data platform's cluster calls the inventory namespace through the gateway with its own identity. The finance reconciliation job on virtual machines and the warehouse system in colocation call the orders namespace under exceptions with end dates.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="263.0" y="6.0" width="453.0" height="246.2" fill="none" stroke="#444444" stroke-width="1"/>
+<line x1="166.0" y1="74.2" x2="275.0" y2="74.2" stroke="#707070" stroke-width="1"/>
+<polygon points="275.0,74.2 267.0,78.2 267.0,70.2" fill="#707070"/>
+<line x1="435.0" y1="74.2" x2="544.0" y2="74.2" stroke="#707070" stroke-width="1"/>
+<polygon points="544.0,74.2 536.0,78.2 536.0,70.2" fill="#707070"/>
+<line x1="166.0" y1="190.2" x2="544.0" y2="190.2" stroke="#707070" stroke-width="1"/>
+<polygon points="544.0,190.2 536.0,194.2 536.0,186.2" fill="#707070"/>
+<line x1="825.0" y1="190.2" x2="704.0" y2="190.2" stroke="#707070" stroke-width="1"/>
+<polygon points="704.0,190.2 712.0,186.2 712.0,194.2" fill="#707070"/>
+<rect x="275.0" y="24.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="355.0" y="67.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Mesh gateway</text>
+<text x="355.0" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Mesh]</text>
+<text x="355.0" y="90.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Identity for outside callers</text>
+<rect x="544.0" y="24.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="624.0" y="67.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Inventory</text>
+<text x="624.0" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Namespace]</text>
+<text x="624.0" y="90.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">4 services, strict</text>
+<rect x="544.0" y="140.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="624.0" y="183.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Orders and fulfilment</text>
+<text x="624.0" y="194.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Namespace]</text>
+<text x="624.0" y="206.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">6 services, strict</text>
+<rect x="6.0" y="24.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="86.0" y="61.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Stock export job</text>
+<text x="86.0" y="73.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Data platform</text>
+<text x="86.0" y="84.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">cluster]</text>
+<text x="86.0" y="95.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Monthly</text>
+<rect x="6.0" y="140.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="86.0" y="183.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Finance reconciliation</text>
+<text x="86.0" y="194.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Virtual machines]</text>
+<text x="86.0" y="206.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Exception to March 2028</text>
+<rect x="825.0" y="140.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="905.0" y="183.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Warehouse system</text>
+<text x="905.0" y="194.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Colocation]</text>
+<text x="905.0" y="206.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Exception to June 2028</text>
+<rect x="194.5" y="68.2" width="52.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="220.5" y="77.8" font-size="8.0" text-anchor="middle" fill="#222222">Mutual TLS</text>
+<rect x="463.5" y="68.2" width="52.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="489.5" y="77.8" font-size="8.0" text-anchor="middle" fill="#222222">Mutual TLS</text>
+<rect x="307.0" y="184.2" width="96.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="355.0" y="193.8" font-size="8.0" text-anchor="middle" fill="#222222">Plain text, excepted</text>
+<rect x="720.5" y="184.2" width="96.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="768.5" y="193.8" font-size="8.0" text-anchor="middle" fill="#222222">Plain text, excepted</text>
+<rect x="267.0" y="11.0" width="226.8" height="13.2" fill="#FFFFFF"/>
+<text x="269.0" y="21.0" font-size="9.0" text-anchor="start" fill="#444444">Shared production cluster · Primary EU region</text>
+<g class="diagram-legend">
+<rect x="20.0" y="260.2" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="51.0" y="270.2" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="106.6" y="261.2" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="137.6" y="270.2" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="219.6" y1="267.2" x2="245.6" y2="267.2" stroke="#707070" stroke-width="1"/>
+<polygon points="245.6,267.2 237.6,271.2 237.6,263.2" fill="#707070"/>
+<text x="250.6" y="270.2" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

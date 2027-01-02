@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 887.1 280.2" width="887.1pt" height="280.2pt" role="img">
+<title>Diagram</title>
+<desc>Checkout services run in zones A, B and C of the primary region. The route tables of all three zones send payment calls to a single NAT gateway in zone A, which goes down with the zone, so the services in zones B and C cannot reach the payment provider.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="6.0" y="6.0" width="652.7" height="246.2" fill="none" stroke="#444444" stroke-width="1"/>
+<polyline points="252.4,113.8 186.0,113.8 186.0,150.7 178.0,150.7" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="178.0,150.7 186.0,146.7 186.0,154.7" fill="#707070"/>
+<polyline points="486.7,94.0 428.4,94.0 428.4,170.5 178.0,170.5" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="178.0,170.5 186.0,166.5 186.0,174.5" fill="#707070"/>
+<line x1="178.0" y1="190.2" x2="721.1" y2="190.2" stroke="#707070" stroke-width="1"/>
+<polygon points="721.1,190.2 713.1,194.2 713.1,186.2" fill="#707070"/>
+<rect x="18.0" y="24.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="98.0" y="67.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Checkout, zone A</text>
+<text x="98.0" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Down]</text>
+<text x="98.0" y="90.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Zone lost</text>
+<rect x="252.4" y="24.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="332.4" y="67.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Checkout, zone B</text>
+<text x="332.4" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Running]</text>
+<text x="332.4" y="90.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Takes traffic</text>
+<rect x="486.7" y="24.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="566.7" y="67.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Checkout, zone C</text>
+<text x="566.7" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Running]</text>
+<text x="566.7" y="90.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Takes traffic</text>
+<rect x="18.0" y="140.2" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="98.0" y="183.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">NAT gateway</text>
+<text x="98.0" y="194.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Zone A only]</text>
+<text x="98.0" y="206.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Down</text>
+<rect x="721.1" y="140.2" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="801.1" y="183.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Payment provider</text>
+<text x="801.1" y="194.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="801.1" y="206.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Internet</text>
+<rect x="153.4" y="126.2" width="65.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="186.0" y="135.8" font-size="8.0" text-anchor="middle" fill="#222222">Route table B</text>
+<rect x="270.6" y="164.5" width="65.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="303.2" y="174.0" font-size="8.0" text-anchor="middle" fill="#222222">Route table C</text>
+<rect x="427.9" y="184.2" width="43.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="449.5" y="193.8" font-size="8.0" text-anchor="middle" fill="#222222">Internet</text>
+<rect x="10.0" y="11.0" width="182.2" height="13.2" fill="#FFFFFF"/>
+<text x="12.0" y="21.0" font-size="9.0" text-anchor="start" fill="#444444">Primary EU region · Production spoke</text>
+<g class="diagram-legend">
+<rect x="20.0" y="260.2" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="51.0" y="270.2" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="106.6" y="260.2" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="137.6" y="270.2" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="259.2" y="261.2" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="290.2" y="270.2" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="372.2" y1="267.2" x2="398.2" y2="267.2" stroke="#707070" stroke-width="1"/>
+<polygon points="398.2,267.2 390.2,271.2 390.2,263.2" fill="#707070"/>
+<text x="403.2" y="270.2" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

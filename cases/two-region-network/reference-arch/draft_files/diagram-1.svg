@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 946.4 427.2" width="946.4pt" height="427.2pt" role="img">
+<title>Diagram</title>
+<desc>Customers reach the edge provider, which applies web protection and caching and forwards to the solution's load balancer in its production spoke. The solution's services reach data services through private endpoints in the spoke, and key management and the model gateway through shared endpoints in the transit hub. The model gateway reaches the provider's models through a private endpoint. The hub connects the spoke to colocation through central firewalls.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="260.1" y="126.0" width="184.0" height="273.2" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="514.3" y="126.0" width="184.0" height="273.2" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="86.0" y1="106.0" x2="86.0" y2="138.0" stroke="#707070" stroke-width="1"/>
+<polygon points="86.0,138.0 82.0,130.0 90.0,130.0" fill="#707070"/>
+<line x1="166.0" y1="188.0" x2="272.1" y2="188.0" stroke="#707070" stroke-width="1"/>
+<polygon points="272.1,188.0 264.1,192.0 264.1,184.0" fill="#707070"/>
+<line x1="352.1" y1="238.0" x2="352.1" y2="270.0" stroke="#707070" stroke-width="1"/>
+<polygon points="352.1,270.0 348.1,262.0 356.1,262.0" fill="#707070"/>
+<line x1="432.1" y1="188.0" x2="526.3" y2="188.0" stroke="#707070" stroke-width="1"/>
+<polygon points="526.3,188.0 518.3,192.0 518.3,184.0" fill="#707070"/>
+<line x1="686.3" y1="188.0" x2="780.4" y2="188.0" stroke="#707070" stroke-width="1"/>
+<polygon points="780.4,188.0 772.4,192.0 772.4,184.0" fill="#707070"/>
+<polyline points="432.1,229.6 440.1,229.6 440.1,278.4 526.3,278.4" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="526.3,278.4 518.3,282.4 518.3,274.4" fill="#707070"/>
+<rect x="6.0" y="34.0" width="160.0" height="72.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="86.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Customers</text>
+<text x="86.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Person]</text>
+<text x="86.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Nine countries</text>
+<rect x="6.0" y="138.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="86.0" y="180.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Edge provider</text>
+<text x="86.0" y="192.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="86.0" y="203.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Firewall, DDoS, cache</text>
+<rect x="272.1" y="138.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="352.1" y="180.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Solution services</text>
+<text x="352.1" y="192.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Production spoke]</text>
+<text x="352.1" y="203.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Three zones</text>
+<path d="M 272.1,282.0 L 272.1,358.0 A 80.0,12.0 0 0 0 432.1,358.0 L 432.1,282.0 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="352.1" cy="282.0" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="352.1" y="312.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Data services</text>
+<text x="352.1" y="324.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: Private endpoints]</text>
+<text x="352.1" y="335.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Public access off</text>
+<rect x="526.3" y="138.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="606.3" y="180.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Shared endpoints</text>
+<text x="606.3" y="192.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Transit hub]</text>
+<text x="606.3" y="203.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Keys, model gateway</text>
+<rect x="526.3" y="270.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="606.3" y="312.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Central firewalls</text>
+<text x="606.3" y="324.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Transit hub]</text>
+<text x="606.3" y="335.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Colocation, internet</text>
+<rect x="780.4" y="138.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="860.4" y="180.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Model providers</text>
+<text x="860.4" y="192.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="860.4" y="203.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Private endpoint</text>
+<circle cx="86.0" cy="20.0" r="14.0" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<rect x="71.0" y="112.0" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="86.0" y="121.5" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="173.7" y="182.0" width="82.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="215.1" y="191.5" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS, allow-list</text>
+<rect x="321.8" y="244.0" width="60.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="352.1" y="253.5" font-size="8.0" text-anchor="middle" fill="#222222">Private link</text>
+<rect x="448.8" y="182.0" width="60.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="479.2" y="191.5" font-size="8.0" text-anchor="middle" fill="#222222">Private link</text>
+<rect x="703.0" y="182.0" width="60.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="733.4" y="191.5" font-size="8.0" text-anchor="middle" fill="#222222">Private link</text>
+<rect x="463.8" y="272.4" width="38.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="483.2" y="281.9" font-size="8.0" text-anchor="middle" fill="#222222">Peering</text>
+<rect x="264.1" y="381.0" width="83.2" height="13.2" fill="#FFFFFF"/>
+<text x="266.1" y="393.2" font-size="9.0" text-anchor="start" fill="#444444">Production spoke</text>
+<rect x="518.3" y="381.0" width="58.5" height="13.2" fill="#FFFFFF"/>
+<text x="520.3" y="393.2" font-size="9.0" text-anchor="start" fill="#444444">Transit hub</text>
+<g class="diagram-legend">
+<rect x="20.0" y="413.2" width="26.0" height="8.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<circle cx="33.0" cy="409.8" r="2.5" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="51.0" y="417.2" font-size="8.0" text-anchor="start" fill="#444444">Person</text>
+<rect x="93.4" y="407.2" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="124.4" y="417.2" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="246.0" y="407.2" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="277.0" y="417.2" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 332.6,410.8 L 332.6,417.8 A 13.0,3.5 0 0 0 358.6,417.8 L 358.6,410.8 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="345.6" cy="410.8" rx="13.0" ry="3.5" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="363.6" y="417.2" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="414.8" y="408.2" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="445.8" y="417.2" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="497.0" y1="414.2" x2="523.0" y2="414.2" stroke="#707070" stroke-width="1"/>
+<polygon points="523.0,414.2 515.0,418.2 515.0,410.2" fill="#707070"/>
+<text x="528.0" y="417.2" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

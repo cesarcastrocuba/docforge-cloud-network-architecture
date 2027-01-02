@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890.0 312.0" width="890.0pt" height="312.0pt" role="img">
+<title>Diagram</title>
+<desc>The load generator drives the edge and the regional balancer at 1.5 times the planned peak. Checkout and payment services run in the two remaining zones with zone B drained. The payment adapter calls a stub inside the cluster instead of the payment provider; in production its calls leave through the NAT gateways of each zone to the provider.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="180.0" y1="70.0" x2="250.0" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="250.0,70.0 242.0,74.0 242.0,66.0" fill="#707070"/>
+<line x1="410.0" y1="70.0" x2="480.0" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="480.0,70.0 472.0,74.0 472.0,66.0" fill="#707070"/>
+<line x1="560.0" y1="120.0" x2="560.0" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,170.0 556.0,162.0 564.0,162.0" fill="#707070"/>
+<line x1="640.0" y1="70.0" x2="710.0" y2="70.0" stroke="#707070" stroke-width="1"/>
+<polygon points="710.0,70.0 702.0,74.0 702.0,66.0" fill="#707070"/>
+<line x1="790.0" y1="120.0" x2="790.0" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="790.0,170.0 786.0,162.0 794.0,162.0" fill="#707070"/>
+<rect x="20.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Load generator</text>
+<text x="100.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Test account]</text>
+<text x="100.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">1.5 times the peak</text>
+<rect x="250.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Web shop and checkout</text>
+<text x="330.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Shared cluster]</text>
+<text x="330.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Zones A and C, B drained</text>
+<rect x="480.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="560.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Payment adapter</text>
+<text x="560.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Shared cluster]</text>
+<text x="560.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Calls the provider</text>
+<rect x="480.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="560.0" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Provider stub</text>
+<text x="560.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Test namespace]</text>
+<text x="560.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Used in the load test</text>
+<rect x="710.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="790.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">NAT gateways</text>
+<text x="790.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: One per zone]</text>
+<text x="790.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Production egress</text>
+<rect x="710.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="790.0" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Payment provider</text>
+<text x="790.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="790.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Confirmed capacity in writing</text>
+<text x="215.0" y="56.0" font-size="8.0" text-anchor="middle" fill="#444444">Orders</text>
+<text x="215.0" y="64.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<text x="445.0" y="56.0" font-size="8.0" text-anchor="middle" fill="#444444">Authorize</text>
+<text x="445.0" y="64.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<text x="589.2" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">In the test</text>
+<text x="589.2" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<text x="666.6" y="46.0" font-size="8.0" text-anchor="middle" fill="#444444">In</text>
+<text x="666.6" y="56.0" font-size="8.0" text-anchor="middle" fill="#444444">production</text>
+<text x="666.6" y="64.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<text x="817.0" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Card calls</text>
+<text x="817.0" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="278.0" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="51.0" y="288.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="106.6" y="278.0" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="137.6" y="288.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<line x1="259.2" y1="285.0" x2="285.2" y2="285.0" stroke="#707070" stroke-width="1"/>
+<polygon points="285.2,285.0 277.2,289.0 277.2,281.0" fill="#707070"/>
+<text x="290.2" y="288.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

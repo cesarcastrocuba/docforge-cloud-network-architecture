@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660.0 312.0" width="660.0pt" height="312.0pt" role="img">
+<title>Diagram</title>
+<desc>The platform agent on the AI platform's cluster reads telemetry and requests one of six designed actions from the actions service. In production the actions service asks the on-call engineer for approval except for single-pod restarts, then acts on the shared cluster with the narrow permissions of that action. Every request and result goes to the audit log in the security account.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="100.0" y1="170.0" x2="100.0" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="100.0,120.0 104.0,128.0 96.0,128.0" fill="#707070"/>
+<line x1="180.0" y1="220.0" x2="250.0" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="250.0,220.0 242.0,224.0 242.0,216.0" fill="#707070"/>
+<line x1="410.0" y1="172.7" x2="499.1" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="499.1,120.0 494.3,127.5 490.2,120.6" fill="#707070"/>
+<line x1="410.0" y1="220.0" x2="480.0" y2="220.0" stroke="#707070" stroke-width="1"/>
+<polygon points="480.0,220.0 472.0,224.0 472.0,216.0" fill="#707070"/>
+<line x1="330.0" y1="170.0" x2="330.0" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,120.0 334.0,128.0 326.0,128.0" fill="#707070"/>
+<rect x="480.0" y="48.0" width="160.0" height="72.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="560.0" y="76.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">On-call engineer</text>
+<text x="560.0" y="88.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Person]</text>
+<text x="560.0" y="99.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Approves production actions</text>
+<rect x="20.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="201.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Platform agent</text>
+<text x="100.0" y="213.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: AI platform</text>
+<text x="100.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">cluster]</text>
+<text x="100.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Own identity per environment,</text>
+<text x="100.0" y="247.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">read only</text>
+<rect x="250.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Actions service</text>
+<text x="330.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Platform accounts]</text>
+<text x="330.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Six actions, limits, dry run</text>
+<rect x="480.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="560.0" y="212.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Shared clusters</text>
+<text x="560.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="560.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Production and non-production</text>
+<rect x="250.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Audit log</text>
+<text x="330.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Security account]</text>
+<text x="330.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Alert, reasoning, result</text>
+<rect x="20.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Telemetry</text>
+<text x="100.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Collectors]</text>
+<text x="100.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Metrics, logs, events</text>
+<circle cx="560.0" cy="34.0" r="14.0" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="124.4" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Reads</text>
+<text x="124.4" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[Query API]</text>
+<text x="215.0" y="196.0" font-size="8.0" text-anchor="middle" fill="#444444">Requests</text>
+<text x="215.0" y="206.0" font-size="8.0" text-anchor="middle" fill="#444444">action</text>
+<text x="215.0" y="214.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<text x="418.9" y="132.9" font-size="8.0" text-anchor="middle" fill="#444444">Asks approval</text>
+<text x="418.9" y="142.9" font-size="8.0" text-anchor="middle" fill="#444444">in production</text>
+<text x="445.0" y="194.0" font-size="8.0" text-anchor="middle" fill="#444444">Acts with</text>
+<text x="445.0" y="204.0" font-size="8.0" text-anchor="middle" fill="#444444">narrow</text>
+<text x="445.0" y="214.0" font-size="8.0" text-anchor="middle" fill="#444444">rights</text>
+<text x="274.4" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Logs request and result</text>
+<text x="274.4" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[Log stream]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="284.0" width="26.0" height="8.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<circle cx="33.0" cy="280.5" r="2.5" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="51.0" y="288.0" font-size="8.0" text-anchor="start" fill="#444444">Person</text>
+<rect x="93.4" y="278.0" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="124.4" y="288.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="180.0" y="278.0" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="211.0" y="288.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<line x1="332.6" y1="285.0" x2="358.6" y2="285.0" stroke="#707070" stroke-width="1"/>
+<polygon points="358.6,285.0 350.6,289.0 350.6,281.0" fill="#707070"/>
+<text x="363.6" y="288.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

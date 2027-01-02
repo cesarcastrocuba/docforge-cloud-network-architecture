@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 884.2 440.8" width="884.2pt" height="440.8pt" role="img">
+<title>Diagram</title>
+<desc>In the primary region, the regional load balancer routes to the order services on the production cluster in three zones, which use the order database, its standby in another zone and the session cache. A NAT gateway carries calls to the payment provider. In the second region, a warm standby cluster and the database replica wait; the replica is fed from the primary database. The transit hub in each region connects the platform to the data centre and the integration platform.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="6.0" y="6.0" width="642.8" height="273.5" fill="none" stroke="#444444" stroke-width="1"/>
+<rect x="694.2" y="6.0" width="184.0" height="273.5" fill="none" stroke="#444444" stroke-width="1"/>
+<line x1="178.0" y1="81.5" x2="247.4" y2="81.5" stroke="#707070" stroke-width="1"/>
+<polygon points="247.4,81.5 239.4,85.5 239.4,77.5" fill="#707070"/>
+<line x1="407.4" y1="85.5" x2="476.8" y2="85.5" stroke="#707070" stroke-width="1"/>
+<polygon points="476.8,85.5 468.8,89.5 468.8,81.5" fill="#707070"/>
+<line x1="327.4" y1="135.5" x2="327.4" y2="167.5" stroke="#707070" stroke-width="1"/>
+<polygon points="327.4,167.5 323.4,159.5 331.4,159.5" fill="#707070"/>
+<line x1="327.4" y1="267.5" x2="327.4" y2="312.8" stroke="#707070" stroke-width="1"/>
+<polygon points="327.4,312.8 323.4,304.8 331.4,304.8" fill="#707070"/>
+<polyline points="556.8,135.5 556.8,217.5 706.2,217.5" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="706.2,217.5 698.2,221.5 698.2,213.5" fill="#707070"/>
+<polyline points="178.0,217.5 186.0,217.5 186.0,89.5 247.4,89.5" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="247.4,89.5 239.4,93.5 239.4,85.5" fill="#707070"/>
+<rect x="18.0" y="35.5" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="98.0" y="78.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Load balancer</text>
+<text x="98.0" y="90.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Layer 7]</text>
+<text x="98.0" y="101.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Three zones</text>
+<rect x="247.4" y="35.5" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="327.4" y="72.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order services</text>
+<text x="327.4" y="84.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Production</text>
+<text x="327.4" y="95.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">cluster]</text>
+<text x="327.4" y="107.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Three zones</text>
+<path d="M 476.8,47.5 L 476.8,123.5 A 80.0,12.0 0 0 0 636.8,123.5 L 636.8,47.5 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="556.8" cy="47.5" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="556.8" y="78.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order database</text>
+<text x="556.8" y="90.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: Managed PostgreSQL]</text>
+<text x="556.8" y="101.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Standby in other zone</text>
+<rect x="247.4" y="167.5" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="327.4" y="210.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">NAT gateway</text>
+<text x="327.4" y="222.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Managed NAT]</text>
+<text x="327.4" y="233.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Payment egress</text>
+<rect x="18.0" y="167.5" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="98.0" y="210.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Transit hub</text>
+<text x="98.0" y="222.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Landing zone]</text>
+<text x="98.0" y="233.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Data centre, integration</text>
+<rect x="706.2" y="35.5" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="786.2" y="72.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Standby services</text>
+<text x="786.2" y="84.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Production</text>
+<text x="786.2" y="95.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">cluster]</text>
+<text x="786.2" y="107.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Warm standby</text>
+<path d="M 706.2,179.5 L 706.2,255.5 A 80.0,12.0 0 0 0 866.2,255.5 L 866.2,179.5 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="786.2" cy="179.5" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="786.2" y="210.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Database replica</text>
+<text x="786.2" y="222.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: Managed PostgreSQL]</text>
+<text x="786.2" y="233.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Asynchronous</text>
+<rect x="247.4" y="312.8" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="327.4" y="355.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Payment provider</text>
+<text x="327.4" y="367.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="327.4" y="378.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Internet</text>
+<rect x="197.7" y="75.5" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="212.7" y="85.0" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="431.5" y="79.5" width="21.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="442.1" y="89.0" font-size="8.0" text-anchor="middle" fill="#222222">SQL</text>
+<rect x="312.4" y="141.5" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="327.4" y="151.0" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="305.8" y="284.1" width="43.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="327.4" y="293.6" font-size="8.0" text-anchor="middle" fill="#222222">Internet</text>
+<rect x="585.1" y="211.5" width="60.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="615.5" y="221.0" font-size="8.0" text-anchor="middle" fill="#222222">Asynchronous</text>
+<rect x="166.6" y="147.5" width="38.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="186.0" y="157.0" font-size="8.0" text-anchor="middle" fill="#222222">Peering</text>
+<rect x="10.0" y="11.0" width="192.1" height="13.2" fill="#FFFFFF"/>
+<text x="12.0" y="21.0" font-size="9.0" text-anchor="start" fill="#444444">Primary EU region · Production account</text>
+<rect x="698.2" y="11.0" width="147.6" height="24.5" fill="#FFFFFF"/>
+<text x="700.2" y="21.0" font-size="9.0" text-anchor="start" fill="#444444">Second EU region · Production</text>
+<text x="700.2" y="32.2" font-size="9.0" text-anchor="start" fill="#444444">account</text>
+<g class="diagram-legend">
+<rect x="20.0" y="420.8" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="51.0" y="430.8" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 106.6,424.2 L 106.6,431.2 A 13.0,3.5 0 0 0 132.6,431.2 L 132.6,424.2 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="119.6" cy="424.2" rx="13.0" ry="3.5" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="137.6" y="430.8" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="188.8" y="420.8" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="219.8" y="430.8" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="341.4" y="421.8" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="372.4" y="430.8" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="454.4" y1="427.8" x2="480.4" y2="427.8" stroke="#707070" stroke-width="1"/>
+<polygon points="480.4,427.8 472.4,431.8 472.4,423.8" fill="#707070"/>
+<text x="485.4" y="430.8" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>
